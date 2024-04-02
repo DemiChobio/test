@@ -1,0 +1,683 @@
+/* CSIRO Branded CSS 
+––––––––––––––––––––––––––––––––––––––––––––––––––
+Created by: 
+- Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
+- Magda Guglielmo (IMT, Eveleigh) <magda.guglielmo@csiro.au>
+
+Copyright: CSIRO 2024
+
+Table of contents
+––––––––––––––––––––––––––––––––––––––––––––––––––
+- Base Styles
+- Typography
+- Links
+- CSIRO Branding
+- Buttons
+- Input Widgets
+- Dropdown Widgets
+- Form Control
+- DatePickerSingle and Range
+- Loading Spinner
+- Login Modal
+- Bootstrap Layout
+- Navbar
+- Page Layout
+- DataTables 
+- Plotly
+- Custom Image Sizing
+*/
+
+/* Base Styles
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+body {
+    font-family: "Open Sans", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1d2021; 
+    background: #FFFFFF;
+    font-size: 1.9em;
+}
+  
+/* Typography
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Montserrat";
+    margin-top: 0;
+    font-weight: 400; }
+  
+
+label {
+    font-family: "Montserrat";
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1.6;
+}
+  
+/* Links
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+a {
+    color:  #00596c; 
+    text-decoration: none;
+    cursor: pointer; }
+a:hover {
+    color: #005c97;
+    text-decoration: underline; }
+  
+/* CSIRO Branding
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.ct-button {
+    display: none;
+}
+@media (min-width: 580px) {
+    .ct-button {
+        display: block;
+    }
+}
+
+/* Buttons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.btn,
+.show > .btn-secondary.dropdown-toggle {
+    color: #fff;
+    border: 1px solid #004b87;
+    background-color: #004b87;
+    outline: 0;
+    border-radius: 4px;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    font-family:  "Open sans",sans-serif;
+    text-transform: none;
+    box-shadow: none;
+}
+
+.btn:not(:disabled):not(.disabled):hover, 
+.btn-secondary:not(:disabled):not(.disabled):focus,
+.btn:not(:disabled):not(.disabled):focus {
+    border-color: #f0f0f0 ;
+    color: #00313c;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.btn-secondary:not(:disabled):not(.disabled).active:focus, 
+.btn-secondary:not(:disabled):not(.disabled):active:focus,
+.btn-secondary:not(:disabled):not(.disabled).active, 
+.btn-secondary:not(:disabled):not(.disabled):active,
+.show > .btn-secondary.dropdown-toggle:active:focus{
+    border-color: #00313c;
+    box-shadow: none;
+}
+.btn-secondary[disabled]{
+    opacity: .2;
+    cursor: not-allowed;
+}
+
+/* Input Widgets
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+input[type="email"], input[type="number"], input[type="search"], 
+input[type="text"], input[type="tel"], input[type="url"], 
+input[type="password"], textarea, select {
+    color: #1d2021;
+    height: 38px;
+    padding: 6px 10px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: none;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+
+input[type="email"]:focus, input[type="number"]:focus, 
+input[type="search"]:focus, input[type="text"]:focus, 
+input[type="tel"]:focus, input[type="url"]:focus, 
+input[type="password"]:focus, textarea:focus, select:focus {
+    border: 1px solid #004b87;
+    outline: 0;
+ }
+
+input:invalid {
+    border: 1px solid #ff4019;
+    outline: 0;
+}
+
+input[disabled] {
+       
+    cursor: not-allowed;
+    background-color: #fff;
+    color: lightgray;
+}
+
+/* Dropdown Widgets
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.Select-control {
+    cursor: pointer;
+    position: relative;
+    font-family: "Open sans",sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: #1d2021;
+    outline: 0;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    height: 38px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    outline: 0;
+}
+
+.is-disabled > .Select-control {
+    cursor: not-allowed;
+}
+
+.is-open > .Select-control {
+    border: 1px solid #dee2e6;
+    background-color: rgb(255, 255, 255);
+    box-shadow: none;
+}
+
+.is-focused:not(.is-open) > .Select-control {
+    border: 1px solid #004b87;
+    box-shadow: none;
+}
+
+.Select--single > .Select-control .Select-value, .Select-placeholder {
+    bottom: 0;
+    color: #aaa;
+    left: 0;
+    line-height: 34px;
+    padding-left: 10px;
+    padding-right: 10px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.Select-menu-outer{
+    background: white;
+    border-bottom-right-radius:4px;
+    border-bottom-left-radius:4px;
+    border:1px solid #dee2e6;
+    border-top-color:#e6e6e6;
+    box-shadow: none;
+    box-sizing:border-box;
+    margin-top:-1px;
+    max-height:200px;position:absolute;
+    top:100%; width:100%;
+    z-index:1;
+    -webkit-overflow-scrolling: touch;
+    font-size: 1.6rem; 
+    line-height: 1.4; 
+}
+
+.has-value.Select--single > .Select-control .Select-value .Select-value-label, 
+.has-value.is-pseudo-focused.Select--single > .Select-control .Select-value .Select-value-label {
+    color: #00313c;
+}
+
+.Select-option.is-selected{
+    background-color:#f5faff;
+    background-color:#00A9CE04;
+    color:#00313c;
+}
+.Select-option.is-focused{
+    background-color:#ebf5ff;
+    background-color:rgba(0,126,255,.08);
+    color:#00313c;
+}
+
+/* Form Control
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.form-control {
+    display: block;
+    width: 100%;
+    height: calc(1.5em + .75rem + 2px);
+    padding: .375rem .75rem;
+    line-height: 1.6;
+    color: #1d2021;
+    opacity: 0.8;
+    background-color: rgb(202, 188, 188);
+    background-clip: padding-box;
+    border: 1px solid #d9d9d9;
+    border-radius: 0;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+/* DatePickerSingle and Range
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.CalendarDay__selected, .CalendarDay__selected:active, .CalendarDay__selected:hover {
+    background:#004B87;
+    border: 1px double #004B87;
+    color: #fff;
+}
+.CalendarDay__selected_span {
+    background: #004B87;
+    border: 1px double #004B87;
+    color: #fff;
+}
+.DayPickerKeyboardShortcuts_show__bottomRight::before {
+    border-top: 26px solid transparent;
+    border-right: 33px solid lightgrey;
+    bottom: 0;
+    right: 0
+  }
+  .DayPickerKeyboardShortcuts_show__bottomRight:hover::before {
+    border-right: 33px solid #004B87;
+  }
+  .DayPickerKeyboardShortcuts_show__topRight {
+    top: 0;
+    right: 0
+  }
+  .DayPickerKeyboardShortcuts_show__topRight::before {
+    border-bottom: 26px solid transparent;
+    border-right: 33px solid lightgrey;
+    top: 0;
+    right: 0
+  }
+  .DayPickerKeyboardShortcuts_show__topRight:hover::before {
+    border-right: 33px solid #004B87;
+  }
+
+  .SingleDatePickerInput__disabled {
+    background-color: transparent ;
+}
+.SingleDatePickerInput__disabled {
+    background-color: transparent ;
+}
+.SingleDatePickerInput__showClearDate {
+    padding-right: 35px;
+}
+.DateRangePickerInput__showClearDates {
+    padding-right: 40px;
+}
+.DateRangePickerInput__withBorder {
+    border-radius: 2px;
+    border: 1px solid transparent;
+}
+.DateRangePickerInput {
+    background-color: #fff;
+    display: inline-block;
+}
+ 
+.CalendarDay__hovered_span:active {
+    background:  #004B87;
+    border: 1px double  #004B87;
+    color: #fff
+  }
+ 
+
+  .CalendarDay__selected,
+  .CalendarDay__selected:active,
+  .CalendarDay__selected:hover {
+    background: #004B87;
+    border: 1px double #004B87;
+    color: #fff
+  }
+  .CalendarDay__hovered_span,
+  .CalendarDay__hovered_span:hover {
+    background: #004B87;
+    border: 1px double #004B87;
+    color: #fff
+  }
+  .CalendarDay__hovered_span:active {
+    background: #004B87;
+    border: 1px double #004B87;
+    color: #fff
+  }
+
+  .CalendarDay__selected_span:active, .CalendarDay__selected_span:hover {
+    background: #00A9CE;
+    border: 1px double #00A9CE;
+    color: #fff;
+}
+
+.form-control:focus {
+    opacity: 0.8;
+    font-weight: 200;
+    background-color: #fff;
+    border-color: #d9d9d9;
+    outline: 0;
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
+
+.login-input.form-control {
+    margin: 0 0 8px 0;
+}
+
+/* Loading Spinner
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.loading-text .dash-default-spinner {
+    font-size: 1.5rem !important;
+    opacity: 1 !important;
+    visibility: hidden;
+ 
+}
+
+.loading-text .dash-default-spinner::after {
+    display: inline-block !important;
+    font-size: 1.5rem;
+    content: "Loading data...";
+    position: relative;
+    width: 150px;
+    left: -50px;
+    visibility: visible;
+    /* top: -6.5rem; */
+}
+
+/* Login Modal
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.login-modal .modal-header {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    background-color: #142C3F;
+    color: #fff;
+    justify-content: center;
+    box-shadow: none;
+}
+
+.login-modal .modal-body {
+    position: relative;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+        flex-grow: 1;
+        flex-shrink: 1;
+        flex-basis: auto;
+    padding: 1rem;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+.login-modal .modal-footer {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: end;
+    justify-content: center;
+    padding: .75rem;
+    box-shadow: none;
+}
+
+.login-info {
+    color: #ff4019;
+    padding: .75rem;
+}
+    
+/* Bootstrap Layout
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.bg-dark {
+    background-color: #142C3F !important;
+}
+
+/* Navbar
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.navbar {
+    color: #fff;
+    padding: 0 2.5rem;
+    z-index: 2000
+}
+
+.navbar-nav {
+    flex-direction: row;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255,255,255,0.7);
+    transition: color 0.25s;
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    text-decoration: underline;
+}
+
+.navbar-dark .navbar-nav .nav-link:active,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: rgba(255,255,255);
+}
+
+.navbar-brand {
+    display: flex;
+    color: #fff;
+    font-size: 2.4rem;
+    width: 49rem;
+    justify-content: left;
+    min-height: 6.5rem;
+    margin: 0;
+    padding: 0;
+}
+/* @media (min-width: 30.35rem) {
+    .navbar-brand {
+        border-right: 1px solid rgba(255,255,255,0.6);
+    }
+} */
+
+.navbar-brand img {
+    vertical-align: top;
+    border-style: none;
+    padding-right: 2rem;
+}
+
+.navbar-dark .navbar-text {
+    color: rgba(255,255,255,1);
+    padding-left: 4rem;
+    cursor:default;
+}
+
+.navbar-collapse {
+    width: auto;
+}
+
+.navbar-sidebar-toggle {
+    padding-top: 1.8rem;
+    padding-left: 9rem;
+}
+
+.nav-item {
+    color: #fff;
+    font-size: 2.0rem;
+    margin-bottom: 0;
+    margin-right: 1rem;
+    position: relative;
+    /* border-top: 2px solid transparent; */
+}
+
+.navbar li::before {
+    box-sizing: inherit;
+    content: '';
+    position: absolute;
+    border-top: 2px solid transparent !important;
+    width: 0; 
+}
+
+.nav-item #btn-sign-out{
+    margin-right: 1rem;
+}
+
+.navbar-dark .navbar-nav .active-tab .nav-link {
+    color: rgba(255,255,255) !important;
+    text-decoration: none !important;
+}
+
+li.active-tab::before {
+    border-color: #00A9CE !important;
+    text-decoration: none !important;
+    width: 100%;
+    transition: border-color 0.25s, width 0.25s ease-in;
+}
+
+.navbar-dark .navbar-toggler{
+    border-color: transparent;
+}
+
+
+.navbar-dark .navbar-toggler-icon:hover {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Off canvas sidebar
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.offcanvas.offcanvas-start {
+  top: 6.5rem;
+  position: absolute;
+}
+
+.mantine-Paper-root {
+    top: 6.5rem;
+    position: absolute;
+  }
+
+/* Page layout
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.page-sidebar {
+    position: fixed;
+    top: 10.5rem;
+    left: 0;
+    bottom: 0;
+    width: 49rem;
+    padding: 2rem 1rem;
+    border-right: #aaa;
+    background-color: transparent !important;
+    overflow-x: hidden;
+    transition: all 0.5s; 
+}
+@media (min-width: 57.6rem) {
+    .page-sidebar {
+        top: 5.7rem;
+    }
+}
+
+.page-body {
+    position: relative; 
+    /* margin-left: 50.5rem; */
+    /* width: calc(100vw - 66.5rem); */
+    top: 10.5rem;
+    left: 0; 
+    bottom: 0;
+    padding: 2rem 3rem; 
+    background-color: transparent !important;
+    overflow-x: hidden;
+    transition: all 0.5s; 
+}
+@media (min-width: 57.6rem) {
+    .page-body {
+        top: 5.7rem;
+    }
+}
+
+/* DataTables
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner table {
+    font-family: "Open Sans", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+     
+    --accent: #004B87 !important;
+    --border: lightgrey !important;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td{    
+    border-top-color: rgb(211, 211, 211) !important;
+    border-bottom-color: rgb(211, 211, 211) !important;
+    margin-left:5px;
+    text-align:left;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td, .dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner th {
+    white-space: normal !important;
+    text-align: left !important;
+}
+
+/* selected cell */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td.cell--selected{
+     
+    background-color: rgba(3, 85, 148, 0.2)!important;
+     
+    text-align: left !important;
+}
+
+/* pagination buttons */
+.dash-table-container .previous-next-container button.previous-page:focus, 
+.dash-table-container .previous-next-container button.next-page:focus, 
+.dash-table-container .previous-next-container button.first-page:focus, 
+.dash-table-container .previous-next-container button.last-page:focus,
+.dash-table-container .previous-next-container button.previous-page:active, 
+.dash-table-container .previous-next-container button.next-page:active, 
+.dash-table-container .previous-next-container button.first-page:active, 
+.dash-table-container .previous-next-container button.last-page:active,
+.dash-table-container .previous-next-container button.previous-page, 
+.dash-table-container .previous-next-container button.next-page, 
+.dash-table-container .previous-next-container button.first-page, 
+.dash-table-container .previous-next-container button.last-page {
+    color: #fff !important;
+    border: 1px solid #004b87 !important;
+    background-color: #004b87 !important;
+}
+
+.dash-table-container .previous-next-container button.previous-page:hover, 
+.dash-table-container .previous-next-container button.next-page:hover, 
+.dash-table-container .previous-next-container button.first-page:hover,
+.dash-table-container .previous-next-container button.last-page:hover {
+    color: #00313c !important;
+    border-color: #f0f0f0 !important;
+    background-color: #f0f0f0 !important;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.dash-table-container .previous-next-container button.previous-page:active:focus, 
+.dash-table-container .previous-next-container button.next-page:active:focus,
+.dash-table-container .previous-next-container button.first-page:active:focus, 
+.dash-table-container .previous-next-container button.last-page:active:focus,
+.dash-table-container .previous-next-container button.previous-page.active:focus, 
+.dash-table-container .previous-next-container button.next-page.active:focus,
+.dash-table-container .previous-next-container button.first-page.active:focus, 
+.dash-table-container .previous-next-container button.last-page.active:focus {
+    border-color: #00313c !important;
+    box-shadow: none;
+}
+
+.dash-table-container .previous-next-container button.previous-page[disabled], 
+.dash-table-container .previous-next-container button.next-page[disabled], 
+.dash-table-container .previous-next-container button.first-page[disabled], 
+.dash-table-container .previous-next-container button.last-page[disabled] {
+  cursor: not-allowed !important;
+  opacity: .2 !important;
+  color: #fff !important;
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+}
+
+/* Plotly
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+.js-plotly-plot .plotly .drag  {
+    cursor: pointer;
+}
+
