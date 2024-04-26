@@ -28,20 +28,24 @@
 
 
 # 1. Libraries ------------------------------
-# import logging
 # 1.1. Dash imports -------------------------
-from dash import dcc, html
+import dash
+from dash import html, dcc
 import dash_bootstrap_components as dbc    
 import dash_mantine_components as dmc 
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-from pages import home as lt1
-from pages import example_page as lt2
-
-# log = logging.getLogger(__name__)
+from pages import sidebar as sb
 
 # 2. Navbar layout --------------------------
+
+# 2.1. Define navbar page link list ---------
+# print(dash.page_registry.values())
+navlink_list_page = []
+for page in dash.page_registry.values():
+    navlink_list_page.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href=page["relative_path"])))
+
 navbar = dbc.Navbar(
     [
         dbc.Row(
@@ -62,16 +66,7 @@ navbar = dbc.Navbar(
                 dbc.Collapse(
                     [
                         dbc.Nav(
-                            [
-                                dbc.NavItem(
-                                    dbc.NavLink(html.I(className='fas fa-bars', style={"display": 'inline-block'}), id="open-sidebar", n_clicks=0)),
-                                dbc.NavItem(
-                                    dbc.NavLink(gv.TAB_NAMES[0], id="btn-home", href=gv.APP_URL+gv.TAB_URLS[0]),
-                                    id="tab-home"),
-                                dbc.NavItem(
-                                    dbc.NavLink(gv.TAB_NAMES[1], id="btn-example", href=gv.APP_URL+gv.TAB_URLS[1]),
-                                    id="tab-example"),
-                            ],
+                            navlink_list_page,
                             className="ml-auto", 
                             navbar=True),    
                     ],                
@@ -87,28 +82,22 @@ navbar = dbc.Navbar(
     color="dark",
     dark=True,
     fixed="top",
+    class_name = "relative-top",
 )
 
 # 3. Dashboard content ----------------------
-content = dbc.Container(
+content = html.Div(
     [
         dcc.Location(id='url', refresh=False),
+
         dmc.Drawer(
             children = [
                 html.Div(
                     [
-                        lt1.sidebar,
+                        sb.sidebar
                     ],
-                    id = 'home-sidebar',
                     style = {"display": "block"}
-                ),
-                html.Div(
-                    [
-                        lt2.sidebar,
-                    ],
-                    id = 'example-sidebar',
-                    style = {"display": "none"}
-                ),
+                )
             ],
             id="sidebar",
             size=gv.SIDEBAR_WIDTH,
@@ -118,26 +107,22 @@ content = dbc.Container(
             opened=True,
             zIndex=1000,
         ),
+
         html.Div(
             [
-                html.Div(
-                    [
-                        lt1.body,
-                    ],
-                    id = 'home-content',
-                    style = {"display": "block"}
-                ),
-                html.Div(
-                    [
-                        lt2.body,
-                    ],
-                    id = 'example-content',
-                    style = {"display": "none"}
-                ),
+                html.Button(html.I(className='fas fa-angle-left'), 
+                    style={"display": 'inline-block', "margin-left": gv.SIDEBAR_WIDTH - 40}, 
+                    id='toggle-button', n_clicks=0),
+            ],
+            id='toggle-div'
+        ),
+
+        html.Div(
+            [
+                dash.page_container,
             ],
             id = "page-content",
-            style = {"margin-left": gv.SIDEBAR_WIDTH},
-        ),
-    ],
-    fluid=True,)
-
+            style = {"marginLeft": gv.SIDEBAR_WIDTH}
+        )
+    ]
+)

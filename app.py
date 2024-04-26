@@ -1,17 +1,16 @@
 ##
-# @mainpage Dash Application
+# @mainpage CSIRO branded Dash Application
 #
 # @section app_description Description
 # A dashboard web-application.
 #
 ##
 # @file app.py
-# @brief Hydraspectra web application definition
-#
+# @brief CSIRO branded web application definition
 #
 # @section app_dependences Libraries/Modules
 # @subsection app_dep_ Plotly dash imports
-# - dash
+# - dash, dash.dcc, dash.Dash, dash.html
 # - dash_bootstrap_components
 # @subsection app_dep_loc Local imports
 # - scope \link global_vars \endlink
@@ -58,30 +57,14 @@
 # -------------------------------------------
 # 1. Libraries
 # -------------------------------------------
-import json
-# import logging.config
-# import logging
 
 # 1.1. Plotly dash imports -------------------
-import dash
-from dash import dcc  
-from dash import html
+from dash import dcc, Dash, html
 import dash_bootstrap_components as dbc     
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-
-from layout import layout_frame as lf
-# from layout import layout_login as ll
-# from layout import reactive_data as rd
-
-# from callbacks.login_callbacks import cbmanager as login_cbmanager
-from callbacks.navbar_callbacks import cbmanager as navbar_cbmanager
-
-# from callbacks.widget_callbacks import cbmanager as widget_cbmanager
-# from callbacks.plotly_callbacks import cbmanager as plotly_cbmanager
-# from callbacks.download_callbacks import cbmanager as download_cbmanager
-# from callbacks.obs_callbacks import cbmanager as obs_cbmanager
+from layout import reactive_data as rd
 
 # -------------------------------------------
 # 2. App environment
@@ -100,21 +83,11 @@ external_scripts = [
     'https://www.csiro.au/themes/default/js/csirotab.min.js'
     ]
 
-
-# with open('logging.conf.json') as reader:
-#     logging_conf = json.load(reader)
-# logging.config.dictConfig(logging_conf)
-
-# _log_root = logging.getLogger()
-
-# log = logging.getLogger(__name__)
-# LOG_LEVEL = log.level
-# log_handler = log.handlers[0]
-
 # 2.3. Dash app -----------------------------
-app = dash.Dash(
-    __name__,
-    # use_pages=True,
+app = Dash(
+    __package__,
+    # __name__,
+    use_pages=True,
     external_stylesheets=external_stylesheets,
     external_scripts=external_scripts,
     suppress_callback_exceptions=True,
@@ -126,38 +99,17 @@ app = dash.Dash(
     ],
 )
 
-# app.logger.removeHandler(app.logger.handlers[-1])
-# app.logger.addHandler(log_handler)
-# app.logger.setLevel(LOG_LEVEL)
+# 2.4. Import layout amd callbacks ----------
+# These need to be after app is declared so that the page registry is passed to the layout
 
-# app.logger.info(f'{app.title} app')
-
-# app.logger.debug('app logger debug')
-# app.logger.info('app logger info')
-# app.logger.warning('app logger warning')
-# app.logger.error('app logger error')
-# app.logger.critical('app logger critical')
-
-# _log_root.info('root logger info')
-# _log_root.debug('root logger debug')
-# _log_root.warning('root logger warning')
-# _log_root.error('root logger error')
-# _log_root.critical('root logger critical')
-
-# 2.4. Attach callbacks to app---------------
-# login_cbmanager.attach_to_app(app)
+from layout import layout_frame as lf
+from callbacks.navbar_callbacks import cbmanager as navbar_cbmanager
 navbar_cbmanager.attach_to_app(app)
 
-# widget_cbmanager.attach_to_app(app) 
-# plotly_cbmanager.attach_to_app(app) 
-# download_cbmanager.attach_to_app(app)
-# obs_cbmanager.attach_to_app(app)
-
-
-# 2.5. App layout  --------------------------
-# # Code to combine all layout defined in the local layout module
+# 2.6. App layout ---------------------------
+# Code to combine all layout defined in the local layout module
 app.layout = html.Div([
-    lf.navbar,  
+    lf.navbar,
     lf.content, 
     # The dbc spinner is the only visible loading graphic;
     # The dcc loading spinner is hidden in the css and visible
@@ -190,21 +142,6 @@ if __name__ == '__main__':
     # @parameter port : host port
     # @parameter host : IP address
 
-    # _log_root.critical(f'logging: logger={_log_root.name} | level={logging.getLevelName(_log_root.level)}')
-
-    # # Manually hack the root logger level
-    # LOG_LEVEL = logging.DEBUG
-    # _log_root.setLevel(LOG_LEVEL)
-    # _log_root.error(f'error message check: name={_log_root.name} | level={logging.getLevelName(_log_root.level)}')
-    # _log_root.warning(f'warning message check: name={_log_root.name} | level={logging.getLevelName(_log_root.level)}')
-    # _log_root.info(f'info message check: name={_log_root.name} | level={logging.getLevelName(_log_root.level)}')
-    # _log_root.debug(f'debug message check: name={_log_root.name} | level={logging.getLevelName(_log_root.level)}')
-
-    # # Manually hack the Dash 'werkzeug' logger level
-    # _log_werkzeug = logging.getLogger('werkzeug')
-    # _log_werkzeug.setLevel('WARN')
-
-    # app.logger.critical(f'app logger check: name={app.logger.name} | level={logging.getLevelName(app.logger.level)}')
     app.run_server(
         debug=True,
         port=5001, host='0.0.0.0',

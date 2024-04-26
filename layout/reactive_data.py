@@ -1,0 +1,40 @@
+##
+# @file reactive_data.py
+# @brief Reactive data
+# Reactive data used dynamically by the app is stored in a hidden html div.
+#@section reac_dependencies Libraries/Modules
+#@subsection lay_dwl_imports Plotly dash imports
+# - dash_html_components
+# - dash_core_components
+# - dash_bootstrap_components
+#@section reac_object Data stored
+# - Login data stores
+# - Global data stores
+#   - Platforms id (retrieved by senaps_reqs.request_platform_ids \endlink)
+#   - Deployment Location  
+#   - Metadata (senaps_reqs.request_meta_data \endlink)
+# - Filtered data stores
+# - Current reactive values (from dropdown and click events)
+# - Recorded current platform/location change (triggers data update)
+# - Current observations
+# - Stored state of displayed image so the the spinner is active until images are loaded
+#@section reac_author Author(s)
+# - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
+# - Date: 16/08/2021
+# - Last updated by: Louise Ord
+# - Last update date: 16/12/2021
+# Copyright: CSIRO 2021
+
+# 1. Libraries --------------------------
+import logging
+from dash import dcc  
+from dash import html
+
+log = logging.getLogger(__name__)
+
+# 2. Reactive data ----------------------
+rdata = html.Div(
+    [
+        # Current page data store
+        dcc.Store(id = 'foo')       
+    ])

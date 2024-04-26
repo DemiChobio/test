@@ -17,8 +17,7 @@
 # 1. App design ----------------
 APP_NAME = "Dash Application"
 APP_URL = "/dash-app"
-TAB_NAMES = ["Home", "Example"]
-TAB_URLS = ["/home", "/example"]
+SIDEBAR_INDEX = []
 SIDEBAR_WIDTH = 320
 
 # 2. Colour palettes ----------------

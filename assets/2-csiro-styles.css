@@ -11,6 +11,7 @@ Table of contents
 - Base Styles
 - Typography
 - Links
+- Code
 - CSIRO Branding
 - Buttons
 - Input Widgets
@@ -21,10 +22,10 @@ Table of contents
 - Login Modal
 - Bootstrap Layout
 - Navbar
+- Off Canvas Sidebar
 - Page Layout
 - DataTables 
 - Plotly
-- Custom Image Sizing
 */
 
 /* Base Styles
@@ -62,6 +63,15 @@ a {
 a:hover {
     color: #005c97;
     text-decoration: underline; }
+
+/* Code
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+code {
+    padding: 4px 8px;
+    border-radius: 3px;
+    color: #1d2021;
+    background-color: #eaebeb;
+}
   
 /* CSIRO Branding
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
@@ -442,26 +452,6 @@ input[disabled] {
     z-index: 2000
 }
 
-.navbar-nav {
-    flex-direction: row;
-}
-
-.navbar-dark .navbar-nav .nav-link {
-    color: rgba(255,255,255,0.7);
-    transition: color 0.25s;
-    padding-right: 1rem;
-    padding-left: 1rem;
-}
-
-.navbar-dark .navbar-nav .nav-link:hover {
-    text-decoration: underline;
-}
-
-.navbar-dark .navbar-nav .nav-link:active,
-.navbar-dark .navbar-nav .nav-link:focus {
-    color: rgba(255,255,255);
-}
-
 .navbar-brand {
     display: flex;
     color: #fff;
@@ -477,6 +467,47 @@ input[disabled] {
         border-right: 1px solid rgba(255,255,255,0.6);
     }
 } */
+
+.navbar-nav {
+    flex-direction: row;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.25s;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    text-decoration: none;
+    color: rgba(255, 255, 255) !important;
+}
+
+.nav-link:active,
+.nav-link:focus {
+    color: rgba(255,255,255);
+}
+
+.nav-item {
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s ease-in;
+    font-size: 2.0rem;
+    margin-bottom: 0;
+    margin-right: 1rem;
+    position: relative;
+}
+.nav-item:active,
+.nav-item:focus {
+    border-color: #00A9CE;
+}
+
+/*.navbar-nav .nav-item:first-child {
+    border-color: #00A9CE;
+}
+
+.navbar-nav .nav-item:first-child .nav-link {
+    color: rgba(255,255,255);
+}*/
 
 .navbar-brand img {
     vertical-align: top;
@@ -494,26 +525,30 @@ input[disabled] {
     width: auto;
 }
 
+.button, button, input[type="submit"], input[type="reset"], input[type="button"] {
+    display: inline-block;
+    height: 38px;
+    padding: 0 30px;
+    color: #555;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 38px;
+    letter-spacing: .1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: #282b38;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
 .navbar-sidebar-toggle {
+    border-color: transparent !important;
     padding-top: 1.8rem;
     padding-left: 9rem;
-}
-
-.nav-item {
-    color: #fff;
-    font-size: 2.0rem;
-    margin-bottom: 0;
-    margin-right: 1rem;
-    position: relative;
-    /* border-top: 2px solid transparent; */
-}
-
-.navbar li::before {
-    box-sizing: inherit;
-    content: '';
-    position: absolute;
-    border-top: 2px solid transparent !important;
-    width: 0; 
 }
 
 .nav-item #btn-sign-out{
@@ -525,13 +560,6 @@ input[disabled] {
     text-decoration: none !important;
 }
 
-li.active-tab::before {
-    border-color: #00A9CE !important;
-    text-decoration: none !important;
-    width: 100%;
-    transition: border-color 0.25s, width 0.25s ease-in;
-}
-
 .navbar-dark .navbar-toggler{
     border-color: transparent;
 }
@@ -541,57 +569,114 @@ li.active-tab::before {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-/* Off canvas sidebar
+.relative-top {
+    position: relative;
+}
+
+/* Off Canvas Sidebar
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 
 .offcanvas.offcanvas-start {
   top: 6.5rem;
-  position: absolute;
+  position: fixed;
 }
 
 .mantine-Paper-root {
     top: 6.5rem;
+    position: fixed;
+}
+
+.mantine-al42ur {
+    color: inherit;
+    box-shadow: none;
+    border-right: #E8EAEC 2px solid;
+}
+
+/* toggle open/close sidebar button */
+#toggle-button {
     position: absolute;
-  }
+    z-index: 2000;
+    margin-top: 10px;
+    margin-left: 50px;
+    font-size: 16px;
+    color:rgb(134, 142, 150);
+    height: 28px;
+    min-height: 28px;
+    width: 28px;
+    min-width: 28px; 
+    padding: 0;
+    line-height: 1;
+    background-color: transparent;
+    border: transparent 2px solid;
+    /* transition: margin-left 0.4s ease */
+}
+
+#toggle-button:hover {
+    background-color: rgb(248, 249, 250);
+    border: #f0f0f0 2px solid;
+
+}
+
+#sidebar-body {
+    position: absolute;
+    top: 30px;
+}
+@media (min-width: 57.6rem) {
+    #sidebar-body {
+        position: absolute;
+        top: 30px;
+    }
+}
+
 
 /* Page layout
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 
-.page-sidebar {
-    position: fixed;
-    top: 10.5rem;
-    left: 0;
+#_pages_content {
+    position: relative; 
+    top: 0;
+    left: 0; 
     bottom: 0;
-    width: 49rem;
-    padding: 2rem 1rem;
-    border-right: #aaa;
+    padding: 2rem 4rem; 
     background-color: transparent !important;
     overflow-x: hidden;
-    transition: all 0.5s; 
 }
 @media (min-width: 57.6rem) {
-    .page-sidebar {
-        top: 5.7rem;
+    #_pages_content {
+        position: relative; 
+        top: 0;
+        left: 0; 
+        bottom: 0;
+        padding: 2rem 4rem; 
+        background-color: transparent !important;
+        overflow-x: hidden;
     }
 }
 
-.page-body {
-    position: relative; 
-    /* margin-left: 50.5rem; */
-    /* width: calc(100vw - 66.5rem); */
-    top: 10.5rem;
-    left: 0; 
-    bottom: 0;
-    padding: 2rem 3rem; 
-    background-color: transparent !important;
-    overflow-x: hidden;
-    transition: all 0.5s; 
+/* Buttons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.button, button, input[type="submit"], input[type="reset"], input[type="button"] {
+    background-color: #004b87;
+    border-color: #004b87;
+    color: #ffffff;
+    border-radius: 4px;
+    transition:.2s background-color,.2s border,.3s padding;
+    box-shadow: none;
 }
-@media (min-width: 57.6rem) {
-    .page-body {
-        top: 5.7rem;
-    }
+
+.button:hover, button:hover {
+    color: #00313c;
+    border-color: #f0f0f0;
+    background-color: #f0f0f0;
+    box-shadow: none;
 }
+
+.button:active:focus {
+    border-color: #004b87 !important;
+}
+
+
 
 /* DataTables
 –––––––––––––––––––––––––––––––––––––––––––––––––– */

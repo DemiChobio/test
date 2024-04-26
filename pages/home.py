@@ -40,6 +40,7 @@
 # log = logging.getLogger(__name__)
 
 # 1.1. Plotly dash imports -------------------
+import dash
 from dash import html
 import dash_bootstrap_components as dbc  
 
@@ -52,25 +53,14 @@ from scope import global_vars as gv
 # -------------------------------------------
 
 # 2.1. Register this page -----------------
-# dash.register_page(__name__, page='/')
+dash.register_page(__name__, path='/', order = 0)
 
-# 2.2. Homepage sidebar -----------------
-sidebar = html.Div(
+# 2.2. Home page body ------------------
+layout = html.Div(
     [
-        html.P("home page sidebar")
+        html.H1('This is our Home page'),
+        html.Div('This is our Home page content.'),
     ]
- 
 )
 
-# 2.3. Homepage body ------------------
-body = html.Div(
-    [
-        dbc.Row(
-            [
-                html.Label('This is the body of the homepage'),
-            ]          
-        ),
-    ],
-   id="home-body",    
-   className="page-body"
-)
+

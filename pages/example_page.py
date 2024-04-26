@@ -1,6 +1,6 @@
 ##
 # @file layout_example_page.py
-# @brief Creates the html layout for Example Page content.
+# @brief Creates the html layout for Example page content.
 # @section lay_example_page_dependencies Libraries/Modules
 # @subsection lay_example_page_imports_plotly Plotly dash imports
 # - dash
@@ -11,11 +11,11 @@
 # - \link scope.global_vars \endlink
 #
 # @section lay_example_page_content Example page content
-# Placeholders for the example page. 
-# @subsection lay_example_page_content_1 Example page sidebar 
+# Placeholders for the example page. This page 
+# @subsection lay_example_page_content_1 Example page declaration 
 # Example page sidebar. The styling is defined by the page-sidebar class which is declared in the 2-csiro-styles.css asset file.
 # @subsection lay_example_page_content_2 Example page body
-# Example page body. The styling is defined by the page-body class which is declared in the 2-csiro-styles.css asset file.
+# Example page body.
 #
 # @section lay_example_page_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
@@ -34,6 +34,7 @@
 # log = logging.getLogger(__name__)
 
 # 1.1. Plotly dash imports -------------------
+import dash
 from dash import html
 import dash_bootstrap_components as dbc     
 
@@ -46,26 +47,12 @@ from scope import global_vars as gv
 # -------------------------------------------
 
 # 2.1. Register this page -----------------
-# dash.register_page(__name__, page='/example-page')
+dash.register_page(__name__, location="page", order=1)
 
-# 2.2. Example page sidebar -----------------
-sidebar = html.Div(
+# 2.2. Example page body ------------------
+layout = html.Div(
     [
-        html.P("example page sidebar")
-    ]
- 
-)
-
-# 2.3. Example page body ------------------
-body = html.Div( 
-    [
-        dbc.Row(
-            [
-                html.Label('This is the body of the example page'),
-            ]          
-        ),
+        html.H1('This is our Example page'),
+        html.Div('This is our Example page content.'),
     ],
-    id="example-body",
-    className="page-body"
 )
-
