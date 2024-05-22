@@ -44,7 +44,7 @@ from pages import sidebar as sb
 # print(dash.page_registry.values())
 navlink_list_page = []
 for page in dash.page_registry.values():
-    navlink_list_page.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href=page["relative_path"])))
+    navlink_list_page.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href = page["relative_path"])))
 
 navbar = dbc.Navbar(
     [
@@ -112,7 +112,7 @@ content = html.Div(
             [
                 html.Button(html.I(className='fas fa-angle-left'), 
                     style={"display": 'inline-block', "margin-left": gv.SIDEBAR_WIDTH - 40}, 
-                    id='toggle-button', n_clicks=0),
+                    id='toggle-button', className = "sb-toggle", n_clicks=0),
             ],
             id='toggle-div'
         ),

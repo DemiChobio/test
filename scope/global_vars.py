@@ -16,9 +16,9 @@
 
 # 1. App design ----------------
 APP_NAME = "Dash Application"
-APP_URL = "/dash-app"
-SIDEBAR_INDEX = []
-SIDEBAR_WIDTH = 320
+APP_PATH = ""
+SIDEBAR_WIDTH = 500
+
 
 # 2. Colour palettes ----------------
 # CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia, Fuchsia, CSIRO primary dark

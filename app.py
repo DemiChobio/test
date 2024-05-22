@@ -25,6 +25,8 @@
 #   - \link plotly_callbacks \endlink 
 #   - \link download_callbacks \endlink 
 #   - \link obs_callbacks \endlink 
+# @subsection app_dep_loc Python imports
+#   - os
 #
 # @section app_enviroment App environment
 # The following sections defines the style, layout and callbacks of the
@@ -61,10 +63,14 @@
 # 1.1. Plotly dash imports -------------------
 from dash import dcc, Dash, html
 import dash_bootstrap_components as dbc     
+from dash.dependencies import Input, Output
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
 from layout import reactive_data as rd
+
+# 1.3. Python imports -------------------
+import os
 
 # -------------------------------------------
 # 2. App environment
@@ -79,23 +85,23 @@ external_stylesheets = [
                   
 # 2.2. External JavaScript files ------------
 external_scripts = [
-    "http://code.jquery.com/jquery-3.4.1.min.js",
-    'https://www.csiro.au/themes/default/js/csirotab.min.js'
+    "https://code.jquery.com/jquery-3.4.1.min.js",
+    'https://www.csiro.au/themes/default/js/csirotab.min.js',
     ]
 
 # 2.3. Dash app -----------------------------
 app = Dash(
-    __package__,
-    # __name__,
+    # __package__,
+    __name__,
     use_pages=True,
     external_stylesheets=external_stylesheets,
     external_scripts=external_scripts,
     suppress_callback_exceptions=True,
     prevent_initial_callbacks=True,
-    title="Dash Application",
+    title=gv.APP_NAME,
     meta_tags=[
         {"name": "viewport",
-            "content": "width=device-width, initial-scale=1.0"}
+         "content": "width=device-width, initial-scale=1.0"}
     ],
 )
 
@@ -136,12 +142,10 @@ app.layout = html.Div([
 # -------------------------------------------
 # # Main: Connect app to server
 if __name__ == '__main__':
-    #   
     # @brief Connect to local or remote server
     # @parameter debug boolean
     # @parameter port : host port
     # @parameter host : IP address
-
     app.run_server(
         debug=True,
         port=5001, host='0.0.0.0',

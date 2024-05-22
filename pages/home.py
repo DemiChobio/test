@@ -53,7 +53,7 @@ from scope import global_vars as gv
 # -------------------------------------------
 
 # 2.1. Register this page -----------------
-dash.register_page(__name__, path='/', order = 0)
+dash.register_page(__name__, title = gv.APP_NAME, path=gv.APP_PATH + '/', order = 0)
 
 # 2.2. Home page body ------------------
 layout = html.Div(

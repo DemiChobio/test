@@ -49,44 +49,31 @@ from scope import global_vars as gv
 
 # 2.1. Relate sidebars to pages -------------
 
-print("*** Inside sidebar layout ****")
-# sys.path.append('pages')
 sidebar_content = []
 sidebar_index = []
 pages = dash.page_registry.values()
-print(pages)
+
 for page in pages:
     sidebar_module = os.path.splitext(page['module'])[1][1:]
-    print(sidebar_module)
 
     try:
         sb = importlib.import_module("pages.sidebar_" + sidebar_module)
-        #imp.find_module(sidebar_module)
         found = True
     except ImportError:
         found = False
 
-    print("found: " + str(found))
-
     if found:
         if hasattr(sb, 'sidebar'):
-            print(sb.sidebar)
             sidebar_content.append(html.Div(sb.sidebar, id="sb_" + sidebar_module))
             sidebar_index.append("sb_" + sidebar_module)
         elif hasattr(sb, 'sidebar_rep'):
-            print("duplicate sidebar: " + sb.sidebar_rep)
             sidebar_index.append("sb_" + sb.sidebar_rep)
     else:
         sidebar_index.append("Missing")
-
-print(sidebar_content)
-print(sidebar_index)
 
 # 2.2. Sidebar UI ---------------------------
 sidebar = html.Div(
         sidebar_content
 )
-
-print(sidebar_index)
 
 

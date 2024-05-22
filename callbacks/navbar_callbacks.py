@@ -48,8 +48,6 @@ from scope import global_vars as gv
 from pages import sidebar as sb
 
 from callbacks.callback_manager import CallbackManager
-print("SIDEBAR INDEX:")
-print(sb.sidebar_index)
 cbmanager = CallbackManager()
 
 # -------------------------------------------
@@ -70,22 +68,13 @@ def display_sidebar(curr_path):
     When a navbar button is clicked on, it changes the application path url. This callback defines what content subsequently 
     displayed in the application sidebar.
     """
-    print("*** Activate sidebar callback ***")
-
-    print(np.unique(sb.sidebar_index[sb.sidebar_index != "Missing"]))
 
     sb_style = np.repeat({"display": "none"}, len(np.unique(sb.sidebar_index[sb.sidebar_index != "Missing"]))).tolist()
-    print(sb_style)
-    # curr_module = dash.page_registry.values()[:]["module"][dash.page_registry.values()[:]["relative_path"] ==  curr_path]
-    # print(curr_module)
 
     i = 0
     for page in dash.page_registry.values():
-        print("VALUES")
-        print(page["relative_path"])
         if page["relative_path"] ==  curr_path:
             curr_module = os.path.splitext(page['module'])[1][1:]
-            print(curr_module)
             if (sb.sidebar_index[i] == "Missing"):
                 toggle_style = {"display": "none"}
             else:
@@ -93,8 +82,6 @@ def display_sidebar(curr_path):
                 sb_style[sb_style == curr_module] = {"display": "inherit"}
         i=i+1
     sb_style.append(toggle_style)
-
-    print(tuple(sb_style))
         
     return tuple(sb_style)
 
@@ -111,10 +98,14 @@ def display_sidebar(curr_path):
     [State("sidebar", "opened")],
     prevent_initial_call=True,
 )
-def toggle_draw(curr_path, n_clicks, opened):
+def toggle_draw(curr_path, n_clicks, sb_opened):
     """Sidebar Toggle
-    When the Open Menu button is pressed, the sidebar toggled between opened/closed. This callback defines what content subsequently 
-    displayed in the application user interface. 
+    When the sidebar toggle button is pressed, the sidebar is toggled between opened/closed. 
+    This callback defines the style of the sidebar and toggle button and also what content is 
+    subsequently displayed in the sidebar in the application user interface.
+    The sidebar content is also defined by the currently linked page so, since an element
+    can only be the output of a single callback, a page location change will also trigger this 
+    callback.
     Input:  open-sidebar: Number of toggle button clicks (int)
     Output: sidebar: toggled sidebar state (bool)
     Output: page-content: left-margin css style to accommodate sidebar state (style list)
@@ -123,10 +114,9 @@ def toggle_draw(curr_path, n_clicks, opened):
     # Check which input triggered callback
     changed_id = [p['prop_id'] for p in dash.callback_context.triggered][0]
 
-    # If toggle button triggered the callback
     if 'toggle-button' in changed_id:
-
-        if opened:
+        # If toggle button triggered the callback
+        if sb_opened:
             left_margin = 0
             transition = "margin-left 0.35s ease, border-color 0.38s"
             toggle_icon = html.I(className='fas fa-angle-right')
@@ -137,17 +127,13 @@ def toggle_draw(curr_path, n_clicks, opened):
             transition = "margin-left 0.28s ease"
             toggle_icon = html.I(className='fas fa-angle-left')
             toggle_style = {"marginLeft": left_margin - 40, "borderColor": "transparent", "transition": transition}
-        return {"display": "inherit"}, not opened, {"marginLeft": left_margin, "transition": transition}, toggle_style, toggle_icon
+        return {"display": "inherit"}, not sb_opened, {"marginLeft": left_margin, "transition": transition}, toggle_style, toggle_icon
     
     else:
-
+        # If a navbar page change triggered the callback
         i = 0
         for page in dash.page_registry.values():
-            print("VALUES")
-            print(page["relative_path"])
             if page["relative_path"] ==  curr_path:
-                curr_module = os.path.splitext(page['module'])[1][1:]
-                print(curr_module)
                 if (sb.sidebar_index[i] == "Missing"):
                     sidebar_open = False
                     sidebar_style = {"display": "none"}

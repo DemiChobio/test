@@ -9,7 +9,6 @@
 
   /* Detect document nodes as apply stying as appropriate 
   ------------------------------------------------------- */ 
-
   var branding_observed = null;
   var page_content_observed = null;
   var currHeader = 0;
@@ -43,7 +42,7 @@
             }
           })
 
-          page_content_observed = 1;
+           page_content_observed = 1;
         }
 
         // Stop observing nodes
@@ -54,13 +53,25 @@
       }
     });
   });
+
+  // Observe the each node element as it is added to the document
+  $( document ).ready(function() {
+    observer.observe(document.body, {
+        childList: true, subtree: true, attributes: false, characterData: false
+    });
+  });
   
-  // Function to observe an element resize and send an input to Dash
+
+  // Function to observe an element resize
   const resizeObserver = new ResizeObserver(entries => {
+
     for (let entry of entries) { 
       var entryClass = $(entry.target).attr("class");
       var entryHeight = entry.contentBoxSize[0].blockSize;
+
+      // CSIRO branding banner resize adjusts sidebar top size
       if (entryClass == "ct-wrapper") {
+
             if (currHeader != entryHeight) {
                 const sidebar = document.getElementById("sidebar-body");
                 if (sidebar !== null) {
@@ -71,37 +82,48 @@
                 currHeader = entryHeight;
         }
       }   
+
     }
   });
   
-  // Observe the each node element as it is added to the document
-  $( document ).ready(function() {
-    observer.observe(document.body, {
-        childList: true, subtree: true, attributes: false, characterData: false
-    });
-  });
-
-  // Colour the navbar link elements on click
+  // Observe click event
   document.addEventListener("click",
   function(e) {       
+
+    // If click event is a navbar link
     if (e.target.classList.contains('nav-link')){
-        for (var i = 0; i < document.getElementsByClassName("nav-link").length; i++ ) {
-            document.getElementsByClassName("nav-link")[i].style.color='#FFFFFF70';
-            document.getElementsByClassName("nav-item")[i].style.borderColor='transparent';
+
+      // Colour the navbar link elements to indicate active element
+      for (var i = 0; i < document.getElementsByClassName("nav-link").length; i++ ) {
+          document.getElementsByClassName("nav-link")[i].style.color='#FFFFFF70';
+          document.getElementsByClassName("nav-item")[i].style.borderColor='transparent';
+      }
+      e.target.style.color='#FFFFFF';
+      e.target.closest('.nav-item').style.borderColor='#00A9CE';
+
+      setTimeout(function() {
+        // If a sidebar exists and the ct-wrapper is open, adjust the top style of the sidebar
+        const ct_wrapper = document.querySelector(".ct-wrapper");
+        const sidebar = document.getElementById("sidebar-body");
+        if (sidebar !== null) {         
+          sidebar.style.top = 30 + ct_wrapper.offsetHeight + "px";
         }
-        e.target.style.color='#FFFFFF';
-        e.target.closest('.nav-item').style.borderColor='#00A9CE';
-
-        setTimeout(function() {
-
-          // If a sidebar exists and the ct-wrapper is open, adjust the top style of the sidebar
-          const ct_wrapper = document.querySelector(".ct-wrapper");
-          const sidebar = document.getElementById("sidebar-body");
-          if (sidebar !== null) {         
-            sidebar.style.top = 30 + ct_wrapper.offsetHeight + "px";
-          }
-        }, 300);
-
+      }, 300);
             
     }
+
+    // If click event is the sidebar toggle
+    if (e.target.classList.contains('sb-toggle') | e.target.classList.contains('fa-angle-right') | e.target.classList.contains('fa-angle-left')){
+
+      setTimeout(function() {
+        // If a sidebar exists and the ct-wrapper is open, adjust the top style of the sidebar
+        const ct_wrapper = document.querySelector(".ct-wrapper");
+        const sidebar = document.getElementById("sidebar-body");
+        if (sidebar !== null) {         
+          sidebar.style.top = 30 + ct_wrapper.offsetHeight + "px";
+        }
+      }, 300);
+            
+    }
+
   });
