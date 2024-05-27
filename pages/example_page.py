@@ -47,7 +47,7 @@ from scope import global_vars as gv
 # -------------------------------------------
 
 # 2.1. Register this page -----------------
-dash.register_page(__name__, title = gv.APP_NAME, path=gv.APP_PATH + '/example_page', location="page", order=1)
+dash.register_page(__name__, title = gv.APP_NAME, path='/example_page', location="page", order=1)
 
 # 2.2. Example page body ------------------
 layout = html.Div(

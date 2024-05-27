@@ -16,7 +16,7 @@
 
 # 1. App design ----------------
 APP_NAME = "Dash Application"
-APP_PATH = ""
+APP_PATH = "/dash_app/"
 SIDEBAR_WIDTH = 500
 
 

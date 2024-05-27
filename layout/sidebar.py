@@ -1,31 +1,27 @@
 ##
 # @file sidebar.py
-# @brief Creates the html layout for Homepage sidebar.
+# @brief Creates the html layout for fthe ramework sidebar.
 #
-# @section lay_home_dependencies Libraries/Modules
-# @subsection lay_home_imports_logging Logging imports
-# - import logging
+# @section lay_sb_dependencies Libraries/Modules
+# @subsection lay_sb_imports_py Python imports
+# - os
+# - importlib
 #
-# @subsection lay_home_imports_plotly Plotly dash imports
+# @subsection lay_sb_imports_plotly Plotly dash imports
 # - dash
 # - from dash import html
-# - dash_bootstrap_components as dbc  
 #
-# @subsection lay_home_imports_local Local imports
-# - \link utils.plotly_fig \endlink
-# - \link scope.global_vars \endlink
+# @section lay_sb_build Build content
+# Relate sidebar to pages. 
 #
-# @section lay_home_sidebar Homepage sidebar content
-# Placeholders for the homepage. 
+# @subsection lay_sb_sidebar Sidebar UI
+# Framework sidebar contents.
 #
-# @subsection lay_home_sidebar_1 Homepage sidebar 
-# Homepage sidebar.
-#
-# @section lay_home_author Author(s)
+# @section lay_sb_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
 # - Date: 16/08/2021
 # - Last updated by: Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
-# - Last update date: 25/02/2024
+# - Last update date: 25/05/2024
 # Copyright: CSIRO 2024
 
 # -------------------------------------------
@@ -39,16 +35,12 @@ import os, importlib
 import dash
 from dash import html
 
-# 1.2. Local imports -------------------------
-# from utils import plotly_figs as pf
-from scope import global_vars as gv
-
 # -------------------------------------------
 # 2. Sidebar
 # -------------------------------------------
 
-# 2.1. Relate sidebars to pages -------------
-
+# 2.1. Build content ------------------------
+# Relate content to pages
 sidebar_content = []
 sidebar_index = []
 pages = dash.page_registry.values()
@@ -64,12 +56,19 @@ for page in pages:
 
     if found:
         if hasattr(sb, 'sidebar'):
-            sidebar_content.append(html.Div(sb.sidebar, id="sb_" + sidebar_module))
+            sidebar_content.append(
+                html.Div(
+                    sb.sidebar, 
+                    id="sb_" + sidebar_module,
+                    style = {"display": "none"}
+                )
+            )
             sidebar_index.append("sb_" + sidebar_module)
         elif hasattr(sb, 'sidebar_rep'):
             sidebar_index.append("sb_" + sb.sidebar_rep)
     else:
         sidebar_index.append("Missing")
+
 
 # 2.2. Sidebar UI ---------------------------
 sidebar = html.Div(

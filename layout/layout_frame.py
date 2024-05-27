@@ -8,14 +8,18 @@
 # - dash_core_components
 # - dash_html_components
 # - dash-bootstrap-components 0.3.0 or later
+# - dash_mantine_components
 # @subsection lay_frm_imports Local imports
 # - \link home.py \endlink
 # - \link example_page.py \endlink
 #
+# @section lay_frm_defs Page layout definitions
+# @subsection lay_frm_defs_s Python imports
+#
 # @section lay_frm_1 Layout for the navigation bar
 # Placeholder for the navigation bar (layout_frame.navbar)
 #
-# @section lay_frm_2 Layout for Dashboard component
+# @section lay_frm_2 Layout for dashboard content
 # The placeholder (layout_frame.content) combines all the layout objects
 #
 # @section lay_frm_author Author(s)
@@ -27,24 +31,27 @@
 
 
 
-# 1. Libraries ------------------------------
-# 1.1. Dash imports -------------------------
+# 1. Libraries --------------------------------
+
+# 1.1. Dash imports ---------------------------
 import dash
 from dash import html, dcc
 import dash_bootstrap_components as dbc    
 import dash_mantine_components as dmc 
 
-# 1.2. Local imports -------------------------
+# 1.2. Local imports ---------------------------
 from scope import global_vars as gv
-from pages import sidebar as sb
+from layout import sidebar as sb
+from layout import body as bd
 
-# 2. Navbar layout --------------------------
+# 2. Page definitions --------------------------
+# This framework doesn't using built in the dash 
+# page container because the relative links don't 
+# work with Posit Connect vanity urls.
 
-# 2.1. Define navbar page link list ---------
 # print(dash.page_registry.values())
-navlink_list_page = []
-for page in dash.page_registry.values():
-    navlink_list_page.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href = page["relative_path"])))
+
+# 3. Navigation bar (navbar)layout -------------
 
 navbar = dbc.Navbar(
     [
@@ -66,7 +73,7 @@ navbar = dbc.Navbar(
                 dbc.Collapse(
                     [
                         dbc.Nav(
-                            navlink_list_page,
+                            bd.navlink_list,
                             className="ml-auto", 
                             navbar=True),    
                     ],                
@@ -85,7 +92,7 @@ navbar = dbc.Navbar(
     class_name = "relative-top",
 )
 
-# 3. Dashboard content ----------------------
+# 4. Content layout ----------------------------
 content = html.Div(
     [
         dcc.Location(id='url', refresh=False),
@@ -120,6 +127,14 @@ content = html.Div(
         html.Div(
             [
                 dash.page_container,
+            ],
+            id = "page-error",
+            style = {"display": "none"}
+        ),
+
+        html.Div(
+            [
+                bd.body
             ],
             id = "page-content",
             style = {"marginLeft": gv.SIDEBAR_WIDTH}

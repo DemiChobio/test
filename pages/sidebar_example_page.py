@@ -52,4 +52,3 @@ from scope import global_vars as gv
 # This is the same as the homepage sidebar
 sidebar_rep = "home"
 
-

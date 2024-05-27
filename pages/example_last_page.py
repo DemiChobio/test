@@ -48,7 +48,7 @@ from scope import global_vars as gv
 # --------------------------------------------
 
 # 2.1. Register this page --------------------
-dash.register_page(__name__, title = gv.APP_NAME, path=gv.APP_PATH + '/example_last_page', location="page", order=2)
+dash.register_page(__name__, title = gv.APP_NAME, path='/example_last_page', location="page", order=2)
 
 # 2.2. Example last page body layout ---------
 

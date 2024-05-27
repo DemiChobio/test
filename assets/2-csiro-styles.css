@@ -632,7 +632,7 @@ input[disabled] {
 /* Page layout
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 
-#_pages_content {
+#_pages_content, #page-content {
     position: relative; 
     top: 0;
     left: 0; 
@@ -642,7 +642,7 @@ input[disabled] {
     overflow-x: hidden;
 }
 @media (min-width: 57.6rem) {
-    #_pages_content {
+    #_pages_content, #page-content {
         position: relative; 
         top: 0;
         left: 0; 
