@@ -79,6 +79,8 @@ def display_body(curr_path):
     """
 
     print("Whyyyyyyy")
+
+    print("current path")
     print(curr_path)
 
     sb_unique = list(np.unique(list(filter(("Missing").__ne__, sb.sidebar_index))))
@@ -92,9 +94,18 @@ def display_body(curr_path):
 
     for page in dash.page_registry.values():
 
-        print(page["relative_path"])
+        page_path = page["relative_path"].rsplit(', ', 1)       
+        if len(page_path) == 1:
+            page_path = page_path[0]
+        else:
+            page_path = page_path[1]
 
-        if page["relative_path"] ==  curr_path:
+
+        # if page["relative_path"] ==  curr_path:
+        if page_path ==  curr_path:
+
+            print("page path 3")
+            print(page_path)
 
             page_exists = True
 
@@ -171,7 +182,18 @@ def toggle_draw(curr_path, n_clicks, sb_opened):
                         "transition": transition}
 
         for page in dash.page_registry.values():
-            if page["relative_path"] ==  curr_path:
+
+            page_path = page["relative_path"].rsplit(', ', 1)
+            if len(page_path) == 1:
+                page_path = page_path[0]
+            else:
+                page_path = page_path[1]
+
+            if  page_path ==  curr_path:
+
+                print("page path 4")
+                print(page_path)
+ 
                 if (sb.sidebar_index[i] != "Missing"):
                     sidebar_open = True
                     sidebar_style = {"display": "inherit"}

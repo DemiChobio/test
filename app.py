@@ -98,6 +98,7 @@ app = Dash(
     external_scripts=external_scripts,
     suppress_callback_exceptions=True,
     prevent_initial_callbacks=True,
+    # url_base_pathname=gv.APP_PATH,
     title=gv.APP_NAME,
     meta_tags=[
         {"name": "viewport",
