@@ -126,14 +126,6 @@ content = html.Div(
 
         html.Div(
             [
-                dash.page_container,
-            ],
-            id = "page-error",
-            style = {"display": "none"}
-        ),
-
-        html.Div(
-            [
                 bd.body
             ],
             id = "page-content",

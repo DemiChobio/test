@@ -53,7 +53,6 @@ import numpy as np
 # 1.3. Local imports ------------------------
 from scope import global_vars as gv
 from layout import sidebar as sb
-from layout import body as bd
 
 from callbacks.callback_manager import CallbackManager
 cbmanager = CallbackManager()
@@ -65,10 +64,8 @@ cbmanager = CallbackManager()
 # 2.1. Change page content ------------------
 
 @cbmanager.callback(
-    [Output(pg, "style") for pg in bd.page_index],
     [Output(sb, "style") for sb in np.unique(list(filter(("Missing").__ne__, sb.sidebar_index)))],
     Output("toggle-div", 'style'),
-    Output("page-error", 'style'),
     [Input('url', 'pathname')]
     
 )
@@ -78,18 +75,10 @@ def display_body(curr_path):
     displayed in the body of the application.
     """
 
-    print("Whyyyyyyy")
-
-    print("current path")
-    print(curr_path)
-
     sb_unique = list(np.unique(list(filter(("Missing").__ne__, sb.sidebar_index))))
-
-    bd_style = np.repeat({"display": "none"}, len(bd.page_index)).tolist()
     sb_style = np.repeat({"display": "none"}, len(sb_unique)).tolist()
 
     i = 0
-    page_exists = False
     toggle_style = {"display": "none"}
 
     for page in dash.page_registry.values():
@@ -100,34 +89,19 @@ def display_body(curr_path):
         else:
             page_path = page_path[1]
 
-
-        # if page["relative_path"] ==  curr_path:
         if page_path ==  curr_path:
 
-            print("page path 3")
-            print(page_path)
-
-            page_exists = True
-
             if (sb.sidebar_index[i] == "Missing"):
-                toggle_style = {"display": "none"}
+                toggle_style = {"opacity": 0}
             else:
                 j = sb_unique.index(sb.sidebar_index[i])
-                toggle_style = {"display": "inherit"}
+                toggle_style = {"opacity": 1}
                 sb_style[j] = {"display": "inherit"}
-            bd_style[i] = {"display": "inherit"}
         i=i+1
-    bd_style.extend(sb_style)
-    bd_style.append(toggle_style)
-    bd_style.extend([{"display": "none"}])
 
-    if (page_exists):
-        return tuple(bd_style)
-    else:
-        n_elements = len(bd.page_index) + len(np.unique(list(filter(("Missing").__ne__, sb.sidebar_index)))) + 1
-        return_style = np.repeat({"display": "none"}, n_elements).tolist()
-        return_style.extend([{"display": "inherit"}])
-        return return_style
+    sb_style.append(toggle_style)
+
+    return tuple(sb_style)
 
 # 2.2. Sidebar Toggle -------------------
 @cbmanager.callback(
@@ -190,9 +164,6 @@ def toggle_draw(curr_path, n_clicks, sb_opened):
                 page_path = page_path[1]
 
             if  page_path ==  curr_path:
-
-                print("page path 4")
-                print(page_path)
  
                 if (sb.sidebar_index[i] != "Missing"):
                     sidebar_open = True

@@ -608,7 +608,6 @@ input[disabled] {
     line-height: 1;
     background-color: transparent;
     border: transparent 2px solid;
-    /* transition: margin-left 0.4s ease */
 }
 
 #toggle-button:hover {

@@ -49,41 +49,23 @@ from scope import global_vars as gv
 
 # 2.1. Define navlink and page list -----------
 navlink_list = []
-page_index = []
 
-# 2.2. Define page container ------------------
-page_container = []
-
-# 2.3. Populate navlinks and page container ---
+# 2.2. Populate navlinks and page container ---
 for page in dash.page_registry.values():
 
     page_path = page["relative_path"].rsplit(', ', 1)
-    print("page path 1")
-    print(page_path)
     if len(page_path) == 1:
         page_path = page_path[0]
     else:
         page_path = page_path[1]
-    print("page path 2")
-    print(page_path)
 
-
-    page_index.append("bd_" + os.path.splitext(page['module'])[1][1:])
-    # navlink_list.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href = page["relative_path"])))
     navlink_list.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href =  page_path)))
-    page_container.append(
-        html.Div(
-            page["layout"], 
-            id="bd_" + os.path.splitext(page['module'])[1][1:], 
-            style = {"display": "none"}
-        )
-    )
 
 # ---------------------------------------------
 # 3. Body UI 
 # ---------------------------------------------
 
 body = html.Div(
-    page_container
+    dash.page_container
 )
 
