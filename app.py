@@ -149,7 +149,7 @@ if __name__ == '__main__':
     # @parameter host : IP address
     app.run_server(
         debug=True,
-        port=5001, host='0.0.0.0',
+        port=5001,
         dev_tools_hot_reload=True,
         dev_tools_silence_routes_logging=True
     )
