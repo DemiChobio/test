@@ -18,7 +18,9 @@ pandas==2.2.2
 plotly==5.19.0
 python-dateutil==2.9.0.post0
 pytz==2024.1
+setuptools==69.5.1
 six==1.16.0
 tenacity==8.2.3
 tzdata==2024.1
 Werkzeug==2.0.3
+wheel==0.43.0
