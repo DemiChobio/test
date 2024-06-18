@@ -26,9 +26,9 @@ All Rights (including copyright) CSIRO 2024.
 
 ### Create
 
-This creates the environment for the dash framework using python version 3.12.3.:
+This creates the environment for the dash framework using python version 3.10.9.:
 ```
-conda create --yes -n framework_dash python=3.12.3.
+conda create --yes -n framework_dash python=3.10.9.
 ```
 
 ### Activate

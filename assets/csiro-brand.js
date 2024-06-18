@@ -142,7 +142,7 @@
         if (sidebar !== null) {         
           sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 35 + "px";
         }
-      }, 50);
+      }, 100);
             
     }
 
@@ -154,11 +154,10 @@
         const ct_wrapper = document.querySelector(".ct-wrapper");
         const sidebar = document.getElementById("sidebar-body");
         const navbar = document.querySelector('.navbar');
-        if (sidebar !== null) {         
+        if (sidebar !== null) {  
           sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 35 + "px";
-          sidebar.style.color = "white";
         } 
-      }, 50);
+      }, 100);
             
     }
 

@@ -1,11 +1,12 @@
 {
     "https://rconnect.it.csiro.au/": {
         "server_url": "https://rconnect.it.csiro.au/",
-        "filename": "/Users/ord007/Visualisation/Toolbox/framework_dash",
-        "app_url": "https://rconnect.it.csiro.au/connect/#/apps/db71af3f-7ff9-47d5-a490-9e717a01f047",
+        "filename": "/Users/ord007/Visualisation/Frameworks/framework_dash",
+        "app_url": "https://rconnect.it.csiro.au/content/db71af3f-7ff9-47d5-a490-9e717a01f047/",
         "app_id": "db71af3f-7ff9-47d5-a490-9e717a01f047",
         "app_guid": "db71af3f-7ff9-47d5-a490-9e717a01f047",
         "title": "dash_app",
-        "app_mode": "python-dash"
+        "app_mode": "python-dash",
+        "app_store_version": 1
     }
 }
