@@ -10,8 +10,10 @@
   /* Detect document nodes as apply stying as appropriate 
   ------------------------------------------------------- */ 
   var branding_observed = null;
+  var navbar_observed = null;
   var page_content_observed = null;
   var currHeader = 0;
+  var currNavbar = 0;
   
   // Function to handle each new mutation to the document
   let observer = new MutationObserver((mutations) => {
@@ -29,7 +31,14 @@
           branding_observed = 1;
         }
 
-       // When the _pages_content exists, style the nav-link elements
+        // When the navbar exists observe navbar
+        navbar = document.querySelector('.navbar');
+        if (navbar !== null & navbar_observed === null) {
+          resizeObserver.observe(navbar);
+          navbar_observed = 1;
+        }
+
+        // When the _pages_content exists, style the nav-link elements
         page_content = document.querySelector('#_pages_content');
         if (page_content !== null & page_content_observed === null) {
 
@@ -46,8 +55,17 @@
         }
 
         // Stop observing nodes
-        if (branding_observed !== null & page_content_observed !== null) {
+        if (branding_observed !== null & navbar_observed !== null & page_content_observed !== null) {
           observer.disconnect();
+
+          // Initiate sidebar top according to height of navbar and ct-wrapper elements
+          const sidebar = document.getElementById("sidebar-body");
+          if (sidebar !== null) {
+            navbar = document.querySelector('.navbar');
+            branding = document.querySelector('.ct-wrapper');
+            const top = parseInt(getComputedStyle(branding).height) + parseInt(getComputedStyle(navbar).height) - 35;
+            sidebar.style.top = top+"px";
+          }
         }
 
       }
@@ -72,14 +90,29 @@
       // CSIRO branding banner resize adjusts sidebar top size
       if (entryClass == "ct-wrapper") {
 
-            if (currHeader != entryHeight) {
-                const sidebar = document.getElementById("sidebar-body");
-                if (sidebar !== null) {
-                  const style = getComputedStyle(sidebar);
-                  const top = 30 + entryHeight;
-                  sidebar.style.top = top+"px";
-                }
-                currHeader = entryHeight;
+        if (currHeader != entryHeight) {
+          const sidebar = document.getElementById("sidebar-body");
+          const navbar = document.querySelector('.navbar');
+          if (sidebar !== null & navbar !== null) {
+            const top = entryHeight + parseInt(getComputedStyle(navbar).height) - 35;
+            sidebar.style.top = top+"px";
+          }
+          currHeader = entryHeight;
+        }
+      }   
+
+      // CSIRO navbar resize adjusts sidebar top size
+      if (entryClass.includes("navbar")) {
+
+        if (currNavbar != entryHeight) {
+          const sidebar = document.getElementById("sidebar-body");
+          const branding = document.querySelector('.ct-wrapper');
+          if (sidebar !== null & branding !== null) {
+            const style = getComputedStyle(sidebar);
+            const top = entryHeight + parseInt(getComputedStyle(branding).height) - 35;
+            sidebar.style.top = top+"px";
+          }
+          currNavbar = entryHeight;
         }
       }   
 
@@ -103,12 +136,13 @@
 
       setTimeout(function() {
         // If a sidebar exists and the ct-wrapper is open, adjust the top style of the sidebar
-        const ct_wrapper = document.querySelector(".ct-wrapper");
+        const ct_wrapper = document.querySelector(".ct-wrapper");       
+        const navbar = document.querySelector('.navbar');
         const sidebar = document.getElementById("sidebar-body");
         if (sidebar !== null) {         
-          sidebar.style.top = 30 + ct_wrapper.offsetHeight + "px";
+          sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 35 + "px";
         }
-      }, 300);
+      }, 50);
             
     }
 
@@ -119,10 +153,12 @@
         // If a sidebar exists and the ct-wrapper is open, adjust the top style of the sidebar
         const ct_wrapper = document.querySelector(".ct-wrapper");
         const sidebar = document.getElementById("sidebar-body");
+        const navbar = document.querySelector('.navbar');
         if (sidebar !== null) {         
-          sidebar.style.top = 30 + ct_wrapper.offsetHeight + "px";
-        }
-      }, 300);
+          sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 35 + "px";
+          sidebar.style.color = "white";
+        } 
+      }, 50);
             
     }
 
