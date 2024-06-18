@@ -37,7 +37,7 @@
 # log = logging.getLogger(__name__)
 
 # 1.1. Plotly dash imports -------------------
-from dash import html
+from dash import dcc, html   
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
@@ -49,7 +49,9 @@ from scope import global_vars as gv
 
 # 2.1. Homepage sidebar -----------------
 sidebar = [
-    html.P("home page sidebar")
+    html.P("This sidebar is repeated on the example page where there is a plotly figure that responds to the dropdown selection."),
+    html.Br(),
+    dcc.Dropdown(gv.DF.country.unique(), 'Canada', id='dropdown-selection'),
 ]
 
 

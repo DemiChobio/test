@@ -96,7 +96,7 @@ def display_body(curr_path):
             else:
                 j = sb_unique.index(sb.sidebar_index[i])
                 toggle_style = {"opacity": 1}
-                sb_style[j] = {"display": "inherit"}
+                sb_style[j] = {"display": "inherit", "width": "100%"}
         i=i+1
 
     sb_style.append(toggle_style)

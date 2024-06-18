@@ -35,8 +35,7 @@
 
 # 1.1. Plotly dash imports -------------------
 import dash
-from dash import html
-import dash_bootstrap_components as dbc     
+from dash import dcc, html
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
@@ -47,12 +46,13 @@ from scope import global_vars as gv
 # -------------------------------------------
 
 # 2.1. Register this page -----------------
-dash.register_page(__name__, title = gv.APP_NAME, path='/example_page', location="page", order=1)
+dash.register_page(__name__, title = gv.APP_NAME, path='/example_page', order=1)
 
 # 2.2. Example page body ------------------
 layout = html.Div(
     [
-        html.H1('This is our Example page'),
-        html.Div('This is our Example page content.'),
+        html.H1('Interactive example page'),
+        html.P("The chart below will dynamically update when a selection is made using the dropdown menu in the sidebar."),
+        dcc.Graph(id='graph-content')
     ],
 )

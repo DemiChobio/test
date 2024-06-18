@@ -14,19 +14,6 @@
 # - dash_bootstrap_components
 # @subsection app_dep_loc Local imports
 # - scope \link global_vars \endlink
-# - layout:
-#   - \link layout_frame \endlink 
-#   - \link layout_login \endlink 
-#   - \link layout_reactive_data \endlink 
-# - callbacks:
-#   - \link login_callback \endlink 
-#   - \link navbar_callbacks \endlink 
-#   - \link widget_callbacks \endlink 
-#   - \link plotly_callbacks \endlink 
-#   - \link download_callbacks \endlink 
-#   - \link obs_callbacks \endlink 
-# @subsection app_dep_loc Python imports
-#   - os
 #
 # @section app_enviroment App environment
 # The following sections defines the style, layout and callbacks of the
@@ -40,9 +27,17 @@
 # but it can be created independently of and then attached to the app object. 
 # The code in this section makes sure that the app uses all defined callbacks.
 # All the callbacks for each page are attached to the app(see \link callbacks.py \endlink)
-# @subsection app_lay App layout
+# - callbacks:
+#   - \link navbar_callbacks \endlink 
+#   - \link plotly_callback \endlink 
+# @subsection app_lay Import app layout
 # As with the callbacks, layout components are saved in different files.
 # The code in this section combines these layouts to define the final app layout. 
+# - layout:
+#   - \link layout_frame \endlink 
+#   - \link body \endlink 
+#   - \link sidbar \endlink 
+#   - \link layout_reactive_data \endlink 
 #
 # @section app_connect Server connection
 # Connect to the local or remote server. 
@@ -68,9 +63,8 @@ from dash.dependencies import Input, Output
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
 from layout import reactive_data as rd
+# Note that the locally defined layout and callbacks are defined after the page registry is declared
 
-# 1.3. Python imports -------------------
-import os
 
 # -------------------------------------------
 # 2. App environment
@@ -97,8 +91,7 @@ app = Dash(
     external_stylesheets=external_stylesheets,
     external_scripts=external_scripts,
     suppress_callback_exceptions=True,
-    prevent_initial_callbacks=True,
-    # url_base_pathname=gv.APP_PATH,
+    prevent_initial_callbacks=False,
     title=gv.APP_NAME,
     meta_tags=[
         {"name": "viewport",
@@ -106,12 +99,15 @@ app = Dash(
     ],
 )
 
-# 2.4. Import layout amd callbacks ----------
+# 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
-
-from layout import layout_frame as lf
 from callbacks.navbar_callbacks import cbmanager as navbar_cbmanager
+from callbacks.plotly_example_callback import cbmanager as plotly_cbmanager
 navbar_cbmanager.attach_to_app(app)
+plotly_cbmanager.attach_to_app(app)
+
+# 2.5. Import app layout --------------------
+from layout import layout_frame as lf
 
 # 2.6. App layout ---------------------------
 # Code to combine all layout defined in the local layout module

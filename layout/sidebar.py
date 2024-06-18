@@ -72,7 +72,7 @@ for page in pages:
 
 # 2.2. Sidebar UI ---------------------------
 sidebar = html.Div(
-        sidebar_content
+    sidebar_content
 )
 
 
