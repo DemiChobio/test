@@ -14,12 +14,28 @@
 
 # log = logging.getLogger(__name__)
 
-# 1. App design ----------------
+# -------------------------------------------
+# 1. Libraries/Modules
+# -------------------------------------------
+
+# 1.1 Python imports ------------------------
+import pandas as pd
+
+# -------------------------------------------
+# 2. Global definitions
+# -------------------------------------------
+
+# 2.1. App design ---------------------------
 APP_NAME = "Dash Application"
-APP_PATH = "/dash_app/"
-SIDEBAR_WIDTH = 500
+SIDEBAR_WIDTH = 575
 
-
-# 2. Colour palettes ----------------
+# 2.2. Colour palettes ----------------------
 # CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia, Fuchsia, CSIRO primary dark
 CSIRO_PAL = ["#1E22AA", "#2dccd3", "#007377", "#71CC98", "#6D2077", "#9faee5", "#8f005b", "#DC1894", "#142C3F"]
+
+# 2.3. Example user defined global vars -----
+# These can be commented out when not using the example pages
+DF = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv')
+
+# 2.4. User defined global vars -------------
+# Add global definitions here

@@ -22,6 +22,20 @@ The code for the CSIRO Shiny Template has not been licensed for use outside the 
 
 All Rights (including copyright) CSIRO 2024.
 
+## Cloning this framework as an application
+
+This framework has two branches: "framework" and "framework_dev". An application that is built from this framework should use a different development branch. To set up a repository for your project team to develop an application from this framework:
+
+* Fork the framework in Bitbucket and give your fork an appropriate name that is not the default framework name (e.g. my_app)
+* Create a "main" (or alternative) branch is in your forked repo off the "framework_dev" branch
+* In the repository settings, set the default branch to this "main" branch
+* In the repository settings, set branch permission restrictions to prevent any change to the "framework" branch
+* In the repository settings, set branch permission restrictions to limit any change to the "framework_dev" branch to named framework developers only
+* Your project team will build your application in the new main branch of their project repository (making development branches off it as required)
+* Changes to the framework made by the project team (with framework development permissions) should be made in the framework_dev branch - these changes will sync with the fork origin
+* These changes that are made to the "framework_dev" branch can be merged back into the main branch
+* Changes made by remote members of the framework developer team that have been merged into the "framework" branch will auto sync through to the fork and can be pulled and merged into the project
+
 ## Environment setup
 
 ### Create
@@ -55,6 +69,31 @@ Install the package using `python3 -m pip install <module>` and then add the pac
 ```
 pip freeze > requirements.txt
 ```
+
+## Developing an application
+
+### Global settings
+
+In the `scope` directory, there is a `global_vars.py` file in which global variables are declared, including:
+
+* `APP_NAME`: The name of the application
+* `SIDEBAR_WIDTH`: The width of page sidebars
+* `CSIRO_PAL`: A CSIRO branded colour palette
+
+There is also example data read in this global scope that is used for the example plot - this line can be commented out / deleted.
+
+Global variables can be added to this file.
+
+### Adding application pages
+
+All pages are defined in the `pages` directory of the app. To remove the example pages and add a new page to your application:
+
+* Comment out the lines that declare the `dash.register_page()` function in each of the example page files (`home.py`, `example_page.py`, `example_last_page.py`)
+* Create a copy of one of the example pages and give it a name, e.g. `my_page.py`.
+* Edit the `layout` of the page using standard [Dash](https://dash.plotly.com/) elements.
+* Optionally, a `sidebar` can be defined by creating a file with the same name as your page file but prefixed with `sidebar_`, e.g. `sidebar_my_page.py`. If `sidebar_rep` is set to the name of an existing page that has a sidebar, the sidebar for that page will be replicated for this new page. Note that checks aren't yet in place to test for the existence and correct declaration of the page and its replicated sidebar.
+* Make sure the `dash.register_page()` function is declared at the top of the page file and that the `path` to the page has been set and optionally an `order` has been defined, e.g. `dash.register_page(__name__, title = gv.APP_NAME, path='/my_page/', order = 3)`.
+
 
 ## Posit Connect Deployment
 

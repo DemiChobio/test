@@ -38,7 +38,7 @@
 # log = logging.getLogger(__name__)
 
 # 1.1. Plotly dash imports -------------------
-from dash import html
+from dash import dcc, html   
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
@@ -51,4 +51,3 @@ from scope import global_vars as gv
 # 2.1. Example page sidebar -----------------
 # This is the same as the homepage sidebar
 sidebar_rep = "home"
-
