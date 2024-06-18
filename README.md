@@ -94,6 +94,25 @@ All pages are defined in the `pages` directory of the app. To remove the example
 * Optionally, a `sidebar` can be defined by creating a file with the same name as your page file but prefixed with `sidebar_`, e.g. `sidebar_my_page.py`. If `sidebar_rep` is set to the name of an existing page that has a sidebar, the sidebar for that page will be replicated for this new page. Note that checks aren't yet in place to test for the existence and correct declaration of the page and its replicated sidebar.
 * Make sure the `dash.register_page()` function is declared at the top of the page file and that the `path` to the page has been set and optionally an `order` has been defined, e.g. `dash.register_page(__name__, title = gv.APP_NAME, path='/my_page/', order = 3)`.
 
+### Adding callbacks
+
+Callbacks reside in the `callbacks` directory and are declared in exactly the same way as in standard Dash apps, except we have defined a `CallbackManager` class in `callback_manager.py` to enable the components of an app to be modularised. To use the callback manager:
+
+* At the top of your callback file (e.g. `my_callbacks.py`), add the following lines of code:
+
+```
+from callbacks.callback_manager import CallbackManager
+cbmanager = CallbackManager()
+```
+
+* You can then define your callback using `@cbmanager.callback()` instead of Dash's `@callback()` function.
+* In section 2.4. of `app.py` ("Attach callbacks to app"), add your callback to the app:
+
+```
+from callbacks.my_callbacks import cbmanager as my_cbmanager
+my_cbmanager.attach_to_app(app)
+```
+
 
 ## Posit Connect Deployment
 
