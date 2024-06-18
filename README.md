@@ -22,21 +22,21 @@ The code for the CSIRO Shiny Template has not been licensed for use outside the 
 
 All Rights (including copyright) CSIRO 2024.
 
-## Cloning this framework as an application
+## Forking the Framework
 
 This framework has two branches: "framework" and "framework_dev". An application that is built from this framework should use a different development branch. To set up a repository for your project team to develop an application from this framework:
 
-* Fork the framework in Bitbucket and give your fork an appropriate name that is not the default framework name (e.g. my_app)
+* Fork the framework in Bitbucket and give your fork an appropriate name that is not the default framework name (e.g. my_app) and enable branch syncing
 * Create a "main" (or alternative) branch is in your forked repo off the "framework_dev" branch
 * In the repository settings, set the default branch to this "main" branch
 * In the repository settings, set branch permission restrictions to prevent any change to the "framework" branch
 * In the repository settings, set branch permission restrictions to limit any change to the "framework_dev" branch to named framework developers only
-* Your project team will build your application in the new main branch of their project repository (making development branches off it as required)
-* Changes to the framework made by the project team (with framework development permissions) should be made in the framework_dev branch - these changes will sync with the fork origin
-* These changes that are made to the "framework_dev" branch can be merged back into the main branch
-* Changes made by remote members of the framework developer team that have been merged into the "framework" branch will auto sync through to the fork and can be pulled and merged into the project
+* Your project team will build your application in the new main branch of the project repository (making development branches off it as required)
+* Changes to the framework made by the project team (with framework development permissions) should be made in the framework_dev branch - a pull request can be made to the fork origin to implement the changes in the framework_dev branch
+* These changes that are made to the "framework_dev" branch can be merged back into the main branch of your application
+* Changes made by other members of the framework developer team that have been merged into the "framework" and "framework_dev" branches will auto sync to these branches of your fork and can be pulled and merged into the project
 
-## Environment setup
+## Environment Setup
 
 ### Create
 
@@ -70,7 +70,7 @@ Install the package using `python3 -m pip install <module>` and then add the pac
 pip freeze > requirements.txt
 ```
 
-## Developing an application
+## Application Development
 
 ### Global settings
 
