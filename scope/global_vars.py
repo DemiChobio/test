@@ -28,9 +28,6 @@ from scope import sys_path
 # 2. Global definitions
 # -------------------------------------------
 
-# 2.0. System path --------------------------
-SYS_PATH = sys_path.SYS_PATH
-
 # 2.1. App design ---------------------------
 APP_NAME = "Dash Application"
 SIDEBAR_WIDTH = 575
@@ -41,7 +38,12 @@ CSIRO_PAL = ["#1E22AA", "#2dccd3", "#007377", "#71CC98", "#6D2077", "#9faee5", "
 
 # 2.3. Example user defined global vars -----
 # These can be commented out when not using the example pages
+
+# e.g. data frame
 DF = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv')
+
+# e.g. system path
+SYS_PATH = sys_path.sys_path("bowen-drive-name")
 
 # 2.4. User defined global vars -------------
 # Add global definitions here
