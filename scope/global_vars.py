@@ -10,16 +10,13 @@
 # - Last update date: 25/02/2024
 # Copyright: CSIRO 2024
 
-# import logging
-
-# log = logging.getLogger(__name__)
-
 # -------------------------------------------
 # 1. Libraries/Modules
 # -------------------------------------------
 
 # 1.1 Python imports ------------------------
 import pandas as pd
+import os
 
 # 1.2 Local imports ------------------------
 from scope import sys_path
