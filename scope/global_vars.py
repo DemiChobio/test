@@ -21,6 +21,9 @@
 # 1.1 Python imports ------------------------
 import pandas as pd
 
+# 1.2 Local imports ------------------------
+from scope import sys_path
+
 # -------------------------------------------
 # 2. Global definitions
 # -------------------------------------------
