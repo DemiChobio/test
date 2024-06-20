@@ -28,6 +28,9 @@ from scope import sys_path
 # 2. Global definitions
 # -------------------------------------------
 
+# 2.0. System path --------------------------
+SYS_PATH = sys_path.SYS_PATH
+
 # 2.1. App design ---------------------------
 APP_NAME = "Dash Application"
 SIDEBAR_WIDTH = 575
