@@ -117,7 +117,7 @@ content = html.Div(
         html.Div(
             [
                 html.Button(html.I(className='fas fa-angle-left'), 
-                    style={"display": 'inline-block', "margin-left": gv.SIDEBAR_WIDTH - 40}, 
+                    style={"display": 'inline-block', "margin-left": sb.sb_width - 40}, 
                     id='toggle-button', className = "sb-toggle", n_clicks=0),
             ],
             id='toggle-div'
@@ -128,7 +128,7 @@ content = html.Div(
                 bd.body
             ],
             id = "page-content",
-            style = {"marginLeft": gv.SIDEBAR_WIDTH}
+            style = {"marginLeft": sb.sb_width}
         )
     ]
 )

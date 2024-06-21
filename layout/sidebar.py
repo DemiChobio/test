@@ -33,7 +33,10 @@ import os, importlib
 
 # 1.1. Plotly dash imports -------------------
 import dash
-from dash import html
+from dash import html, dcc
+
+# 1.2. Local imports
+from scope import global_vars as gv
 
 # -------------------------------------------
 # 2. Sidebar
@@ -44,12 +47,15 @@ from dash import html
 sidebar_content = []
 sidebar_index = []
 pages = dash.page_registry.values()
+sb_width = 0
 
 for page in pages:
     sidebar_module = os.path.splitext(page['module'])[1][1:]
 
     try:
         sb = importlib.import_module("pages.sidebar_" + sidebar_module)
+        if page["relative_path"] == "/":
+            sb_width = gv.SIDEBAR_WIDTH
         found = True
     except ImportError:
         found = False
@@ -68,7 +74,6 @@ for page in pages:
             sidebar_index.append("sb_" + sb.sidebar_rep)
     else:
         sidebar_index.append("Missing")
-
 
 # 2.2. Sidebar UI ---------------------------
 sidebar = html.Div(

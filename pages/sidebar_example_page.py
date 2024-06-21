@@ -49,5 +49,5 @@ from scope import global_vars as gv
 # -------------------------------------------
 
 # 2.1. Example page sidebar -----------------
-# This is the same as the homepage sidebar
-sidebar_rep = "home"
+# This is the same as the example homepage sidebar
+sidebar_rep = "example_home"
