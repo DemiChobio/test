@@ -39,7 +39,7 @@ CSIRO_PAL = ["#1E22AA", "#2dccd3", "#007377", "#71CC98", "#6D2077", "#9faee5", "
 # e.g. data frame
 DF = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv')
 
-# e.g. system path
+# e.g. system path - pass the name of your Bowen Storage drive as the argument to the sys_path function
 SYS_PATH = sys_path.sys_path("bowen-drive-name")
 
 # 2.4. User defined global vars -------------
