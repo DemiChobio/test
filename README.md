@@ -40,10 +40,14 @@ This framework has two branches: "framework" and "framework_dev". An application
 
 ### Create
 
-This creates the environment for the dash framework using python version 3.10.9.:
+The environment for the dash framework is created using python version 3.10.9. so as to be compatible with CSIRO's Posit Connect server for hosting applications.
+
+If you are cloning the repository for the purposes of developing this framework, create a conda environment specifically for this purpose:
 ```
 conda create --yes -n framework_dash python=3.10.9.
 ```
+
+If instead you are forking the framework to use for the purposes of developing your own app, create a conda environment for that purpose and give it a different name, e.g. `myapp_dash`.
 
 ### Activate
 
@@ -119,7 +123,7 @@ my_cbmanager.attach_to_app(app)
 
 By default, Dash is unstyled. You can add cascading stylesheets (CSS) to your dash apps. There are two CSS files included in the framework that are in the `assets` directory:
 
-* `1-base-styles.css`: This is a [custom Dash CSS](https://codepen.io/chriddyp/pen/bWLwgP.css) shared on [CODEPEN](https://codepen.io) by [Chris P](https://codepen.io/chriddyp). This is used as the base style.
+* `1-base-styles.css`: This is [custom Dash CSS](https://codepen.io/chriddyp/pen/bWLwgP.css) shared on [CODEPEN](https://codepen.io) by [Chris P](https://codepen.io/chriddyp). This is used as the base style.
 * `2-csiro-styles.css`: This is additional CSS that styles elements of the application according to the [CSIRO Web Style Guide](https://content.csiro.au/Styleguide/style-uat.csiro.au/CSIROau/Get-started/How-to-use.html)
 
 Do not edit the above files or changes you make will conflict with any changes made to the framework.
