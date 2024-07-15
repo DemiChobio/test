@@ -115,6 +115,16 @@ from callbacks.my_callbacks import cbmanager as my_cbmanager
 my_cbmanager.attach_to_app(app)
 ```
 
+### Stylesheets
+
+By default, Dash is unstyled. You can add cascading stylesheets (CSS) to your dash apps. There are two CSS files included in the framework that are in the `assets` directory:
+
+* `1-base-styles.css`: This is a [custom Dash CSS](https://codepen.io/chriddyp/pen/bWLwgP.css) shared on [CODEPEN](https://codepen.io) by [Chris P](https://codepen.io/chriddyp). This is used as the base style.
+* `2-csiro-styles.css`: This is additional CSS that styles elements of the application according to the [CSIRO Web Style Guide](https://content.csiro.au/Styleguide/style-uat.csiro.au/CSIROau/Get-started/How-to-use.html)
+
+Do not edit the above files or changes you make will conflict with any changes made to the framework.
+
+If you would like to additionally style your application, add another CSS file to your `assets` directory and name it, e.g., `3-myapp-styles.css`.
 
 ## Posit Connect Deployment
 
