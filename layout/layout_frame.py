@@ -37,6 +37,7 @@
 from dash import html, dcc
 import dash_bootstrap_components as dbc    
 import dash_mantine_components as dmc 
+from dash_breakpoints import WindowBreakpoints
 
 # 1.2. Local imports ---------------------------
 from scope import global_vars as gv
@@ -95,20 +96,51 @@ navbar = dbc.Navbar(
 content = html.Div(
     [
         dcc.Location(id='url', refresh=False),
+        # This is so that window display size changes can trigger changes to the user interface
+        WindowBreakpoints(
+                id="breakpoints",
+                # Define the width breakpoint thresholds
+                widthBreakpointThresholdsPx=list(range(100, 3210, 10)),
+                # And their name, note that there is one more name than breakpoint thresholds
+                widthBreakpointNames=["br" + str(s) for s in list(range(1, 313))],
+                # Define the height breakpoint thresholds
+                heightBreakpointThresholdsPx=list(range(50, 3160, 10)),
+                # And their name, note that there is one more name than breakpoint thresholds
+                heightBreakpointNames=["br" + str(s) for s in list(range(1, 313))],
+
+        ),
 
         dmc.Drawer(
             children = [
-                html.Div(
-                    [
-                        sb.sidebar
-                    ],
-                    style = {"display": "block"}
+
+                dmc.ScrollArea(
+                    offsetScrollbars=True,
+                    type="scroll",
+                    id = "sidebar-scroll",
+                    h= 900,
+                    children = [
+
+                        html.Div(
+                            [
+                                sb.sidebar
+                            ],
+                            # style = {"display": "block"}
+                        )
+                    ]
                 )
+
+                # html.Div(
+                #     [
+                #         sb.sidebar
+                #     ],
+                #     style = {"display": "block"}
+                # )
             ],
             id="sidebar",
             size=gv.SIDEBAR_WIDTH,
             withOverlay = False,
             withCloseButton = False,
+            lockScroll=False,
             padding="md",
             opened=True,
             zIndex=1000,
@@ -117,18 +149,24 @@ content = html.Div(
         html.Div(
             [
                 html.Button(html.I(className='fas fa-angle-left'), 
-                    style={"display": 'inline-block', "margin-left": sb.sb_width - 40}, 
+                    style={"display": 'inline-block', "marginLeft": sb.sb_width - 40}, 
                     id='toggle-button', className = "sb-toggle", n_clicks=0),
             ],
             id='toggle-div'
         ),
 
-        html.Div(
-            [
-                bd.body
-            ],
-            id = "page-content",
-            style = {"marginLeft": sb.sb_width}
+        dmc.ScrollArea(
+            offsetScrollbars=True,
+            type="scroll",
+            id = "body-scroll",
+            h= 900,
+            children = [html.Div(
+                [
+                    bd.body
+                ],
+                id = "page-content",
+                style = {"marginLeft": sb.sb_width}
+            )]
         )
     ]
 )

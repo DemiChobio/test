@@ -618,14 +618,14 @@ input[disabled] {
 
 #sidebar-body {
     position: absolute;
-    width: calc(100% - 6.5rem);
-    top: 30px;
+    top: 45px;
+    width: calc(100% - 2.5rem);
 }
 @media (min-width: 57.6rem) {
     #sidebar-body {
+        top: 45px;
         position: absolute;
-        width: calc(100% - 6.5rem);
-        top: 30px;
+        width: calc(100% - 2.5rem);
     }
 }
 

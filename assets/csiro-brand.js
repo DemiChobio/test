@@ -63,7 +63,7 @@
           if (sidebar !== null) {
             navbar = document.querySelector('.navbar');
             branding = document.querySelector('.ct-wrapper');
-            const top = parseInt(getComputedStyle(branding).height) + parseInt(getComputedStyle(navbar).height) - 35;
+            const top = parseInt(getComputedStyle(branding).height) + parseInt(getComputedStyle(navbar).height) - 20;
             sidebar.style.top = top+"px";
           }
         }
@@ -94,7 +94,7 @@
           const sidebar = document.getElementById("sidebar-body");
           const navbar = document.querySelector('.navbar');
           if (sidebar !== null & navbar !== null) {
-            const top = entryHeight + parseInt(getComputedStyle(navbar).height) - 35;
+            const top = entryHeight + parseInt(getComputedStyle(navbar).height) - 20;
             sidebar.style.top = top+"px";
           }
           currHeader = entryHeight;
@@ -109,7 +109,7 @@
           const branding = document.querySelector('.ct-wrapper');
           if (sidebar !== null & branding !== null) {
             const style = getComputedStyle(sidebar);
-            const top = entryHeight + parseInt(getComputedStyle(branding).height) - 35;
+            const top = entryHeight + parseInt(getComputedStyle(branding).height) - 20;
             sidebar.style.top = top+"px";
           }
           currNavbar = entryHeight;
@@ -140,9 +140,9 @@
         const navbar = document.querySelector('.navbar');
         const sidebar = document.getElementById("sidebar-body");
         if (sidebar !== null) {         
-          sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 35 + "px";
+          sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 20 + "px";
         }
-      }, 100);
+      }, 200);
             
     }
 
@@ -155,10 +155,22 @@
         const sidebar = document.getElementById("sidebar-body");
         const navbar = document.querySelector('.navbar');
         if (sidebar !== null) {  
-          sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 35 + "px";
+          sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 20 + "px";
         } 
-      }, 100);
+      }, 200);
             
     }
 
   });
+
+// Client side functions
+window.dash_clientside = Object.assign({}, window.dash_clientside, {
+  clientside: {
+      detect_height: function(href) {
+        var w = window.innerWidth;
+        var h = document.documentElement.clientHeight;
+        console.log("trigger height change")
+        return h
+      }
+  }
+});

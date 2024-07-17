@@ -57,8 +57,8 @@
 
 # 1.1. Plotly dash imports -------------------
 from dash import dcc, Dash, html
-import dash_bootstrap_components as dbc     
-from dash.dependencies import Input, Output
+import dash_bootstrap_components as dbc
+from dash_extensions import EventListener
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
@@ -101,9 +101,9 @@ app = Dash(
 
 # 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
-from callbacks.navbar_callbacks import cbmanager as navbar_cbmanager
+from callbacks.framework_callbacks import cbmanager as framework_cbmanager
 from callbacks.plotly_example_callback import cbmanager as plotly_cbmanager
-navbar_cbmanager.attach_to_app(app)
+framework_cbmanager.attach_to_app(app)
 plotly_cbmanager.attach_to_app(app)
 
 # 2.5. Import app layout --------------------
@@ -112,30 +112,42 @@ from layout import layout_frame as lf
 # 2.6. App layout ---------------------------
 # Code to combine all layout defined in the local layout module
 app.layout = html.Div([
-    lf.navbar,
-    lf.content, 
-    # The dbc spinner is the only visible loading graphic;
-    # The dcc loading spinner is hidden in the css and visible
-    # "Loading data..." content has been added ::after.
-    dcc.Loading(
-        dbc.Spinner(
-            [
-                rd.rdata,
-            ],
-            id="loading-spinner",
-            delay_hide=250,  # time in ms to delay dismissal of spinner (reduces glitches)
-            fullscreen=True,
-            spinner_style={"color": gv.CSIRO_PAL[1], "width": "3rem", "height": "3rem"},
-            fullscreen_style={"background-color": "#ffffff80"}),
-        className="loading-text",
-        fullscreen=True,
-        color=gv.CSIRO_PAL[1],
-        style={"background-color": "transparent"}
-    )
+    # Uncomment EventListener to detect and respond to framework click events
+    # An example callback is in callbacks.framework_callbacks.py and the example events
+    # listened to is a click event that is defined in scope.global_fars.py
+    # EventListener([
+            lf.navbar,
+            lf.content, 
+            # The dbc spinner is the only visible loading graphic;
+            # The dcc loading spinner is hidden in the css and visible
+            # "Loading data..." content has been added ::after.
+            dcc.Loading(
+                dbc.Spinner(
+                    [
+                        # Note that no callback currently interacts with reactive data store below.
+                        # This example demonstrates how to create a spinner element that triggers 
+                        # when reactive data elements change which becomes useful for data processing 
+                        # callbacks that take time to complete.
+                        rd.rdata,
+                    ],
+                    id="loading-spinner",
+                    delay_hide=250,  # time in ms to delay dismissal of spinner (reduces glitches)
+                    fullscreen=True,
+                    spinner_style={"color": gv.CSIRO_PAL[1], "width": "3rem", "height": "3rem"},
+                    fullscreen_style={"background-color": "#ffffff80"}),
+                className="loading-text",
+                fullscreen=True,
+                color=gv.CSIRO_PAL[1],
+                style={"background-color": "transparent"}
+            ),
+    #     ],
+    #     events=[gv.event], logging=True, id="el",
+    # ),
 ])
 
+
 # -------------------------------------------
-# 3. Server connection
+# 4. Server connection
 # -------------------------------------------
 # # Main: Connect app to server
 if __name__ == '__main__':

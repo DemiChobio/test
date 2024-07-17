@@ -35,6 +35,8 @@ log = logging.getLogger(__name__)
 # 2. Reactive data ----------------------
 rdata = html.Div(
     [
-        # Current page data store
-        dcc.Store(id = 'foo')       
+        # Reactive data store
+        dcc.Store(id = 'rdata'),
+
+        # Add extra reactive data stores below this line [do not delete this line]
     ])

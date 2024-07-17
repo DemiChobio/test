@@ -58,7 +58,6 @@
 # -------------------------------------------
 
 # 1.1. Python standard libraries -----------------------
-import logging
 from dataclasses import dataclass, field
 from typing import Callable, List, Union
 
@@ -66,7 +65,6 @@ from typing import Callable, List, Union
 from dash.dependencies import handle_callback_args
 from dash.dependencies import Input, Output, State
 
-log = logging.getLogger(__name__)
 # -------------------------------------------
 # 2. Callback manager classes
 # -------------------------------------------

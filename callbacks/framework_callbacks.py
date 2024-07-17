@@ -1,40 +1,45 @@
 ##
-# @file navbar_callbacks.py
-# @brief Navbar callbacks:
+# @file framework_callbacks.py
+# @brief Framework callbacks:
 # Dash callbacks that respond to interactions with the application
-# navbar.
+# framework.
 #
-# @section navbar_callback_dependences Libraries/Modules
-# @subsection navbar_callback_plotly Plotly dash imports
+# @section framework_callback_dependences Libraries/Modules
+# @subsection framework_callback_plotly Plotly dash imports
 # - dash_html_components
 # - dash.dependencies
-# @subsection navbar_callback_python Python imports
+# @subsection framework_callback_python Python imports
 # - numpy
-# @subsection navbar_callback_local Local imports
+# @subsection framework_callback_local Local imports
 # - callbacks.callback_manager (\link callback_manager.py \endlink)
 # - global_vars
 # - pages sidebar
 # - pages body
 # 
-# @section navbar_callback_clb Navbar callbacks 
-# @subsection navbar_callback_clb_1 Change page content
+# @section framework_callback_clb framework callbacks 
+# @subsection framework_callback_clb_1 Framework click events
+# If the EventListener in app.py is uncommented, all click events in the 
+# UI are detected and printed
+# @subsection framework_callback_clb_2 Sidebar scroll height
+# Change sidebar scroll height when window size changes 
+# opened/closed. This callback defines what content subsequently 
+# displayed in the application user interface. The style of the toggle
+# button depends on whether the menu is open or closed as well as what 
+# page is currently selected in the framework menu.
+# @subsection framework_callback_clb_3 Change page content
 # Changes content shown and hidden in the UI sidebar and body of the page
-# @subsection navbar_callback_clb_2 Sidebar toggle
+# @subsection framework_callback_clb_4 Sidebar toggle
 # When the Menu button is pressed, the sidebar toggles between 
 # opened/closed. This callback defines what content subsequently 
 # displayed in the application user interface. The style of the toggle
 # button depends on whether the menu is open or closed as well as what 
-# page is currently selected in the navbar menu.
+# page is currently selected in the framework menu.
 #
-# @section navbar_callback_clb Body callbacks 
-# @subsection navbar_callback_clb_1 Change body
-# Changes page shown and hidden in the body
-#
-# @section navbar_callback_author Author(s)
+# @section framework_callback_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
 # - Date: 16/08/2021
 # - Last updated by: Louise Ord
-# - Last update date: 07/02/2022
+# - Last update date: 17/07/2024
 #
 # Copyright (c) 2021 CSIRO
 
@@ -46,6 +51,7 @@
 import dash
 from dash import html
 from dash.dependencies import Input, Output, State
+from dash_extensions import EventListener
 
 # 1.2. Python imports -----------------------
 import numpy as np 
@@ -58,10 +64,28 @@ from callbacks.callback_manager import CallbackManager
 cbmanager = CallbackManager()
 
 # -------------------------------------------
-# 2. Navbar callbacks 
+# 2. framework callbacks 
 # -------------------------------------------
 
-# 2.1. Change page content ------------------
+# 2.1. Framework click events ---------------
+@cbmanager.callback(
+    Input("el", "n_events"), 
+    [State("el", "event")])
+def click_event(n_events, e):
+    if e is not None:
+        print(",".join(f"{prop} is '{e[prop]}' " for prop in gv.event["props"]) + f" (number of clicks is {n_events})")
+
+# 2.2. Sidebar scroll height ----------------
+@cbmanager.callback(
+    Output("sidebar-scroll", "h"),
+    Output("body-scroll", "h"),
+    Input("breakpoints", "heightBreakpoint"),
+    State("breakpoints", "height"),
+)
+def show_current_breakpoint(breakpoint_name: str, window_height: int):
+    return window_height - 110, window_height - 65
+
+# 2.3. Change page content ------------------
 
 @cbmanager.callback(
     [Output(sb, "style") for sb in np.unique(list(filter(("Missing").__ne__, sb.sidebar_index)))],
@@ -71,7 +95,7 @@ cbmanager = CallbackManager()
 )
 def display_body(curr_path):
     """Hide/show pages in body content
-    When a navbar button is clicked on, it changes the application path url. This callback defines what content subsequently 
+    When a framework button is clicked on, it changes the application path url. This callback defines what content subsequently 
     displayed in the body of the application.
     """
 
@@ -103,7 +127,7 @@ def display_body(curr_path):
 
     return tuple(sb_style)
 
-# 2.2. Sidebar Toggle -------------------
+# 2.4. Sidebar Toggle -------------------
 @cbmanager.callback(
     Output("sidebar", "style"),
     Output("sidebar", "opened"),
@@ -144,7 +168,7 @@ def toggle_draw(curr_path, n_clicks, sb_opened):
         return {"display": "inherit"}, not sb_opened, {"marginLeft": left_margin, "transition": transition}, toggle_style, toggle_icon
     
     else:
-        # If a navbar page change triggered the callback
+        # If a framework page change triggered the callback
         i = 0
 
         sidebar_open = False
@@ -176,6 +200,3 @@ def toggle_draw(curr_path, n_clicks, sb_opened):
             i = i+1
             
         return sidebar_style, sidebar_open, {"marginLeft": left_margin, "transition": transition}, toggle_style, toggle_icon
-
-
-
