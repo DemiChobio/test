@@ -38,5 +38,12 @@ rdata = html.Div(
         # Reactive data store
         dcc.Store(id = 'rdata'),
 
+        # Reactive navbar + CSIRO banner height
+        dcc.Store(id = 'top-height'),
+        dcc.Store(id = 'top-trigger'),
+
+        # Reactive window height
+        dcc.Store(id = 'window-height'),
+
         # Add extra reactive data stores below this line [do not delete this line]
     ])

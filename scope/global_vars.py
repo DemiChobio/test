@@ -15,8 +15,8 @@
 # -------------------------------------------
 
 # 1.1 Python imports ------------------------
-import pandas as pd
 import os
+import pandas as pd
 
 # 1.2 Local imports ------------------------
 from scope import sys_path
@@ -41,6 +41,7 @@ DF = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapmi
 
 # e.g. system path - pass the name of your Bowen Storage drive as the argument to the sys_path function
 SYS_PATH = sys_path.sys_path("bowen-drive-name")
+WD_PATH = os.path.join(SYS_PATH, "work")
 
 # EventListener JavaScript event(s) that we want to listen to and what properties to collect
 event = {"event": "click", "props": ["srcElement.className", "srcElement.innerText"]}

@@ -93,6 +93,9 @@ navbar = dbc.Navbar(
 )
 
 # 4. Content layout ----------------------------
+# Thresholds for window resize
+width_thresholds = list(range(1, 9000, 2))
+height_thresholds = list(range(1, 9000, 2))
 content = html.Div(
     [
         dcc.Location(id='url', refresh=False),
@@ -100,14 +103,13 @@ content = html.Div(
         WindowBreakpoints(
                 id="breakpoints",
                 # Define the width breakpoint thresholds
-                widthBreakpointThresholdsPx=list(range(100, 3210, 10)),
+                widthBreakpointThresholdsPx=width_thresholds,
                 # And their name, note that there is one more name than breakpoint thresholds
-                widthBreakpointNames=["br" + str(s) for s in list(range(1, 313))],
+                widthBreakpointNames=["br" + str(s) for s in list(range(1, (len(width_thresholds) + 2)))],
                 # Define the height breakpoint thresholds
-                heightBreakpointThresholdsPx=list(range(50, 3160, 10)),
+                heightBreakpointThresholdsPx=height_thresholds,
                 # And their name, note that there is one more name than breakpoint thresholds
-                heightBreakpointNames=["br" + str(s) for s in list(range(1, 313))],
-
+                heightBreakpointNames=["br" + str(s) for s in list(range(1, len(height_thresholds) + 2))],
         ),
 
         dmc.Drawer(
@@ -124,17 +126,10 @@ content = html.Div(
                             [
                                 sb.sidebar
                             ],
-                            # style = {"display": "block"}
+                            style = {"width": (gv.SIDEBAR_WIDTH-35)}
                         )
                     ]
                 )
-
-                # html.Div(
-                #     [
-                #         sb.sidebar
-                #     ],
-                #     style = {"display": "block"}
-                # )
             ],
             id="sidebar",
             size=gv.SIDEBAR_WIDTH,

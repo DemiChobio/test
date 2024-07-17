@@ -58,14 +58,18 @@
         if (branding_observed !== null & navbar_observed !== null & page_content_observed !== null) {
           observer.disconnect();
 
+          navbar = document.querySelector('.navbar');
+          branding = document.querySelector('.ct-wrapper');
+          const top = parseInt(getComputedStyle(branding).height) + parseInt(getComputedStyle(navbar).height) - 20;
+
           // Initiate sidebar top according to height of navbar and ct-wrapper elements
           const sidebar = document.getElementById("sidebar-body");
           if (sidebar !== null) {
             navbar = document.querySelector('.navbar');
             branding = document.querySelector('.ct-wrapper');
-            const top = parseInt(getComputedStyle(branding).height) + parseInt(getComputedStyle(navbar).height) - 20;
             sidebar.style.top = top+"px";
           }
+
         }
 
       }
@@ -87,32 +91,71 @@
       var entryClass = $(entry.target).attr("class");
       var entryHeight = entry.contentBoxSize[0].blockSize;
 
-      // CSIRO branding banner resize adjusts sidebar top size
       if (entryClass == "ct-wrapper") {
 
+
+        console.log("branding_resize")
+
+        // CSIRO branding banner resize adjusts sidebar top size and sidebar and body scroll heights
         if (currHeader != entryHeight) {
-          const sidebar = document.getElementById("sidebar-body");
           const navbar = document.querySelector('.navbar');
-          if (sidebar !== null & navbar !== null) {
+
+          if (navbar !== null) { 
+
             const top = entryHeight + parseInt(getComputedStyle(navbar).height) - 20;
-            sidebar.style.top = top+"px";
+            const scroll_height = window.innerHeight - entryHeight - parseInt(getComputedStyle(navbar).height);
+
+            const sidebar = document.getElementById("sidebar-body");
+            if (sidebar !== null & navbar !== null) {
+              sidebar.style.top = top+"px";
+            }
+
+            const sidebar_scroll = document.getElementById("sidebar-scroll");
+            if (sidebar_scroll !== null & navbar !== null) {
+              sidebar_scroll.style.height = (scroll_height-45)+"px";
+            }
+
+            const body_scroll = document.getElementById("body-scroll");
+            if (body_scroll !== null & navbar !== null) {  
+              body_scroll.style.height = scroll_height+"px";
+            }
+
+            currHeader = entryHeight;
           }
-          currHeader = entryHeight;
         }
       }   
 
-      // CSIRO navbar resize adjusts sidebar top size
+      // CSIRO navbar resize adjusts sidebar top size and sidebar and body scroll heights
       if (entryClass.includes("navbar")) {
 
+        console.log("navbar_resize")
+
         if (currNavbar != entryHeight) {
-          const sidebar = document.getElementById("sidebar-body");
+
           const branding = document.querySelector('.ct-wrapper');
-          if (sidebar !== null & branding !== null) {
-            const style = getComputedStyle(sidebar);
+
+          if (branding !== null) { 
+
             const top = entryHeight + parseInt(getComputedStyle(branding).height) - 20;
-            sidebar.style.top = top+"px";
+            const scroll_height = window.innerHeight - entryHeight - parseInt(getComputedStyle(branding).height);
+
+            const sidebar = document.getElementById("sidebar-body");
+            if (sidebar !== null & branding !== null) {
+              sidebar.style.top = top+"px";
+            }
+
+            const sidebar_scroll = document.getElementById("sidebar-scroll");
+            if (sidebar_scroll !== null & navbar !== null) {
+              sidebar_scroll.style.height = (scroll_height-45)+"px";
+            }
+
+            const body_scroll = document.getElementById("body-scroll");
+            if (body_scroll !== null & navbar !== null) {  
+              body_scroll.style.height = scroll_height+"px";
+            }
+
+            currNavbar = entryHeight;
           }
-          currNavbar = entryHeight;
         }
       }   
 
@@ -166,11 +209,16 @@
 // Client side functions
 window.dash_clientside = Object.assign({}, window.dash_clientside, {
   clientside: {
-      detect_height: function(href) {
-        var w = window.innerWidth;
-        var h = document.documentElement.clientHeight;
-        console.log("trigger height change")
-        return h
+      detect_top_height: function(input) {
+        const navbar = document.querySelector('.navbar');
+        const branding = document.querySelector('.ct-wrapper');
+        if (branding !== null & navbar !== null) {  
+          navbar_height = parseInt(getComputedStyle(navbar).height);
+          branding_height = parseInt(getComputedStyle(branding).height);
+          top_height = branding_height + navbar_height;
+          return [top_height, Math.random()]
+        }
+        return [65, Math.random()]
       }
   }
 });

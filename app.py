@@ -56,7 +56,7 @@
 # -------------------------------------------
 
 # 1.1. Plotly dash imports -------------------
-from dash import dcc, Dash, html
+from dash import dcc, Dash, html, clientside_callback, ClientsideFunction, Input, Output, State
 import dash_bootstrap_components as dbc
 from dash_extensions import EventListener
 
@@ -145,6 +145,19 @@ app.layout = html.Div([
     # ),
 ])
 
+# -------------------------------------------
+# 3. Client side callbacks
+# -------------------------------------------
+clientside_callback(
+    ClientsideFunction(
+        namespace='clientside',
+        function_name='detect_top_height'
+    ),
+    Output("top-height", "data"),
+    Output("top-trigger", "data"),
+    Input("window-height", "data"),
+    prevent_initial_call=True,
+)
 
 # -------------------------------------------
 # 4. Server connection

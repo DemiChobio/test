@@ -75,15 +75,32 @@ def click_event(n_events, e):
     if e is not None:
         print(",".join(f"{prop} is '{e[prop]}' " for prop in gv.event["props"]) + f" (number of clicks is {n_events})")
 
+# 2.2. Window height store ------------------
+@cbmanager.callback(
+    Output("window-height", "data"),
+    Input("breakpoints", "heightBreakpoint"),
+    State("breakpoints", "height"),
+)
+def store_window_height(breakpoint_name: str, breakpoint_height: int):
+    if (breakpoint_name is None) or (breakpoint_height is None):
+        return dash.no_update
+    return breakpoint_height
+
 # 2.2. Sidebar scroll height ----------------
 @cbmanager.callback(
     Output("sidebar-scroll", "h"),
     Output("body-scroll", "h"),
-    Input("breakpoints", "heightBreakpoint"),
-    State("breakpoints", "height"),
+    Input("top-trigger", "data"),
+    State("top-height", "data"),
+    State("window-height", "data")
 )
-def show_current_breakpoint(breakpoint_name: str, window_height: int):
-    return window_height - 110, window_height - 65
+def sidebar_scroll_height(top_trigger: int, top_height: int, window_height: int):
+    if window_height is None:
+        window_height = breakpoint_height
+        top_height = 65
+    sidebar_scroll = window_height - top_height - 45
+    body_scroll = window_height - top_height
+    return sidebar_scroll, body_scroll
 
 # 2.3. Change page content ------------------
 

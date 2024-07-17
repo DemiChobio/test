@@ -638,7 +638,7 @@ input[disabled] {
     top: 0;
     left: 0; 
     bottom: 0;
-    padding: 2rem 4rem; 
+    padding: 2rem; 
     background-color: transparent !important;
     overflow-x: hidden;
 }
@@ -648,7 +648,7 @@ input[disabled] {
         top: 0;
         left: 0; 
         bottom: 0;
-        padding: 2rem 4rem; 
+        padding: 2rem; 
         background-color: transparent !important;
         overflow-x: hidden;
     }
