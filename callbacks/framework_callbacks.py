@@ -55,6 +55,7 @@ from dash_extensions import EventListener
 
 # 1.2. Python imports -----------------------
 import numpy as np 
+import time
 
 # 1.3. Local imports ------------------------
 from scope import global_vars as gv
@@ -82,6 +83,9 @@ def click_event(n_events, e):
     State("breakpoints", "height"),
 )
 def store_window_height(breakpoint_name: str, breakpoint_height: int):
+
+    time.sleep(0.75)
+
     if (breakpoint_name is None) or (breakpoint_height is None):
         return dash.no_update
     return breakpoint_height
