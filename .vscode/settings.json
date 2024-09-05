@@ -1,21 +1,29 @@
 {
     "cSpell.words": [
         "Begg",
+        "Blockquotes",
         "cbmanager",
         "clickmode",
         "clientside",
+        "cpath",
         "CSIRO",
+        "csvg",
         "customdata",
         "dataframe",
         "dropna",
         "endlink",
         "Eveleigh",
         "fullscreen",
+        "mantine",
         "mapbox",
+        "mapboxgl",
         "myapp",
+        "offcanvas",
+        "Plotly",
         "rdata",
         "seanps",
         "Senaps",
-        "SEQID"
+        "SEQID",
+        "toggler"
     ]
 }

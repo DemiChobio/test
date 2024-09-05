@@ -1,4 +1,4 @@
-###
+##
 # @mainpage CSIRO branded Dash Application
 #
 # @section app_description Description
@@ -50,19 +50,26 @@
 # - Last update date: 24/02/2024
 #
 # Copyright (c) 2024 CSIRO
-#
+
 # -------------------------------------------
 # 1. Libraries
 # -------------------------------------------
 
+# 1.1. Plotly dash imports -------------------
+from dash import (
+    dcc,
+    Dash,
+    html,
+    clientside_callback,
+    ClientsideFunction,
+    Input,
+    Output,
+)
 import dash_bootstrap_components as dbc
-from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
 
-from callbacks.framework_callbacks import cbmanager as framework_cbmanager
-from callbacks.plotly_example_callback import cbmanager as plotly_cbmanager
-from layout import layout_frame as lf
-from layout import reactive_data as rd
+# 1.2. Local imports -------------------------
 from scope import global_vars as gv
+from layout import reactive_data as rd
 
 # Note that the locally defined layout and callbacks are defined after the page registry is declared
 
@@ -76,6 +83,7 @@ external_stylesheets = [
     "https://fonts.googleapis.com/css?family=Open+Sans",
     "https://fonts.googleapis.com/css?family=Montserrat",
     dbc.icons.FONT_AWESOME,
+    "https://unpkg.com/maplibre-gl@^4.3.2/dist/maplibre-gl.css",
 ]
 
 # 2.2. External JavaScript files ------------
@@ -98,14 +106,17 @@ app = Dash(
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
 )
-application = app.server
 
 # 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
+from callbacks.framework_callbacks import cbmanager as framework_cbmanager
+from callbacks.plotly_example_callback import cbmanager as plotly_cbmanager
+
 framework_cbmanager.attach_to_app(app)
 plotly_cbmanager.attach_to_app(app)
 
 # 2.5. Import app layout --------------------
+from layout import layout_frame as lf
 
 # 2.6. App layout ---------------------------
 # Code to combine all layout defined in the local layout module

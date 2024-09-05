@@ -1,4 +1,4 @@
-"""define the first page of the TES application"""
+"""define the demo page of the TES application"""
 
 import base64
 import datetime
@@ -6,7 +6,6 @@ import io
 from pathlib import Path
 
 import dash
-import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
 from dash import dash_table, dcc, html
@@ -72,7 +71,7 @@ fig.update_traces(customdata=df["SEQID"])
 fig.update_layout(mapbox_style="open-street-map")
 fig.update_layout(clickmode="event+select")
 
-layout = dbc.Container(
+layout = html.Div(
     [
         # with with an upload section
         html.Div(
@@ -81,7 +80,12 @@ layout = dbc.Container(
                 className="col",
                 children=dcc.Upload(
                     id="upload-data",
-                    children=html.Div(["Drag and Drop or ", html.A("Select Files")]),
+                    children=html.Div(
+                        [
+                            "Drag and Drop or ",
+                            html.A("Select Files", className="link-underline-primary"),
+                        ]
+                    ),
                     # define the style for the upload area
                     style={
                         "width": "100%",
@@ -115,6 +119,8 @@ layout = dbc.Container(
                     columns=[{"name": i, "id": i} for i in df.columns],
                     data=df.to_dict("records"),
                     page_size=5,
+                    style_header={"font-size": 12},
+                    style_cell={"font-size": 12},
                 ),
             ),
         ),
@@ -122,7 +128,9 @@ layout = dbc.Container(
             className="row",
             children=html.Div(
                 className="col",
-                children=html.Button("Download CSV", id="btn_csv_table1"),
+                children=html.Button(
+                    "Download CSV", id="btn_csv_table1", className="mx-2 mt-3 mb-5"
+                ),
             ),
         ),
         # dcc.Download(id="download_dataframe_csv_table1"),
@@ -133,15 +141,20 @@ layout = dbc.Container(
                 children=dash_table.DataTable(
                     id="table2",
                     columns=[{"name": i, "id": i} for i in meta_df.columns],
-                    data=df.to_dict("records"),
+                    data=meta_df.to_dict("records"),
                     page_size=5,
+                    style_header={"font-size": 12},
+                    style_cell={"font-size": 12},
                 ),
             ),
         ),
         html.Div(
             className="row",
             children=html.Div(
-                className="col", children=html.Button("Download CSV", id="btn_csv")
+                className="col",
+                children=html.Button(
+                    "Download CSV", id="btn_csv", className="mx-2 mt-3 mb-5"
+                ),
             ),
         ),
         # dcc.Download(id="download_dataframe_csv"),

@@ -1,4 +1,6 @@
 [MESSAGES CONTROL]
 disable=invalid-name,
     anomalous-backslash-in-string,
-    missing-module-docstring
+    missing-module-docstring,
+    wrong-import-position,
+    ungrouped-imports
