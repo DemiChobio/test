@@ -1,6 +1,6 @@
 ##
-# @file layout_home.py
-# @brief Creates the html layout for Homepage content.
+# @file sidebar.py
+# @brief Creates the html layout for Homepage sidebar.
 #
 # @section lay_home_dependencies Libraries/Modules
 # @subsection lay_home_imports_logging Logging imports
@@ -9,20 +9,17 @@
 # @subsection lay_home_imports_plotly Plotly dash imports
 # - dash
 # - from dash import html
-# - dash_bootstrap_components as dbc  
+# - dash_bootstrap_components as dbc
 #
 # @subsection lay_home_imports_local Local imports
 # - \link utils.plotly_fig \endlink
 # - \link scope.global_vars \endlink
 #
-# @section lay_home_content Homepage content
-# Placeholders for the homepage. 
+# @section lay_home_sidebar Homepage sidebar content
+# Placeholders for the homepage.
 #
-# @subsection lay_home_content_1 Homepage sidebar 
-# Homepage sidebar. The styling is defined by the page-sidebar class which is declared in the 2-csiro-styles.css asset file.
-#
-# @subsection lay_home_content_2 Homepage body
-# Homepage body. The styling is defined by the page-body class which is declared in the 2-csiro-styles.css asset file.
+# @subsection lay_home_sidebar_1 Homepage sidebar
+# Homepage sidebar.
 #
 # @section lay_home_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
@@ -40,27 +37,24 @@
 # log = logging.getLogger(__name__)
 
 # 1.1. Plotly dash imports -------------------
-import dash
-from dash import html
-import dash_bootstrap_components as dbc  
+from dash import dcc, html
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
 from scope import global_vars as gv
 
 # -------------------------------------------
-# 2. Homepage content
+# 2. Homepage sidebar
 # -------------------------------------------
 
-# 2.1. Register this page -----------------
-dash.register_page(__name__, title = gv.APP_NAME, path='/', name = "Home", order = 0)
-
-# 2.2. Home page body ------------------
-layout = html.Div(
-    [
-        html.H1('This is our Home page'),
-        html.Div('This is our Home page content.'),
-    ]
-)
-
-
+# 2.1. Homepage sidebar -----------------
+sidebar = [
+    html.P(
+        (
+            "This sidebar is repeated on the example page where there is a plotly figure "
+            "that responds to the dropdown selection."
+        )
+    ),
+    html.Br(),
+    dcc.Dropdown(gv.DF.country.unique(), "Canada", id="dropdown-selection"),
+]

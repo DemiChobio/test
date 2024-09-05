@@ -26,20 +26,34 @@ from scope import sys_path
 # -------------------------------------------
 
 # 2.1. App design ---------------------------
-APP_NAME = "Dash Application"
-SIDEBAR_WIDTH = 575
+APP_NAME = "TES"
+SIDEBAR_WIDTH = 0
 
 # 2.2. Colour palettes ----------------------
-# CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia, Fuchsia, CSIRO primary dark
-CSIRO_PAL = ["#1E22AA", "#2dccd3", "#007377", "#71CC98", "#6D2077", "#9faee5", "#8f005b", "#DC1894", "#142C3F"]
+# CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia,
+# Fuchsia, CSIRO primary dark
+CSIRO_PAL = [
+    "#1E22AA",
+    "#2dccd3",
+    "#007377",
+    "#71CC98",
+    "#6D2077",
+    "#9faee5",
+    "#8f005b",
+    "#DC1894",
+    "#142C3F",
+]
 
 # 2.3. Example user defined global vars -----
 # These can be commented out when not using the examples
 
 # e.g. data frame
-DF = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv')
+DF = pd.read_csv(
+    "https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv"
+)
 
-# e.g. system path - pass the name of your Bowen Storage drive as the argument to the sys_path function
+# e.g. system path - pass the name of your Bowen Storage drive as the argument to the
+# sys_path function
 SYS_PATH = sys_path.sys_path("bowen-drive-name")
 WD_PATH = os.path.join(SYS_PATH, "work")
 
