@@ -2,23 +2,23 @@
 # @file reactive_data.py
 # @brief Reactive data
 # Reactive data used dynamically by the app is stored in a hidden html div.
-#@section reac_dependencies Libraries/Modules
-#@subsection lay_dwl_imports Plotly dash imports
+# @section reac_dependencies Libraries/Modules
+# @subsection lay_dwl_imports Plotly dash imports
 # - dash_html_components
 # - dash_core_components
 # - dash_bootstrap_components
-#@section reac_object Data stored
+# @section reac_object Data stored
 # - Login data stores
 # - Global data stores
 #   - Platforms id (retrieved by senaps_reqs.request_platform_ids \endlink)
-#   - Deployment Location  
+#   - Deployment Location
 #   - Metadata (senaps_reqs.request_meta_data \endlink)
 # - Filtered data stores
 # - Current reactive values (from dropdown and click events)
 # - Recorded current platform/location change (triggers data update)
 # - Current observations
 # - Stored state of displayed image so the the spinner is active until images are loaded
-#@section reac_author Author(s)
+# @section reac_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
 # - Date: 16/08/2021
 # - Last updated by: Louise Ord
@@ -27,8 +27,8 @@
 
 # 1. Libraries --------------------------
 import logging
-from dash import dcc  
-from dash import html
+
+from dash import dcc, html
 
 log = logging.getLogger(__name__)
 
@@ -36,14 +36,14 @@ log = logging.getLogger(__name__)
 rdata = html.Div(
     [
         # Reactive data store
-        dcc.Store(id = 'rdata'),
-
+        dcc.Store(id="rdata"),
         # Reactive navbar + CSIRO banner height
-        dcc.Store(id = 'top-height'),
-        dcc.Store(id = 'top-trigger'),
-
+        dcc.Store(id="top-height"),
+        dcc.Store(id="top-trigger"),
         # Reactive window height
-        dcc.Store(id = 'window-height'),
-
+        dcc.Store(id="window-height"),
         # Add extra reactive data stores below this line [do not delete this line]
-    ])
+        dcc.Store(id="df"),
+        dcc.Store(id="meta_df"),
+    ]
+)

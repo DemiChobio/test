@@ -55,21 +55,15 @@
 # 1. Libraries
 # -------------------------------------------
 
-# 1.1. Plotly dash imports -------------------
-from dash import (
-    dcc,
-    Dash,
-    html,
-    clientside_callback,
-    ClientsideFunction,
-    Input,
-    Output,
-)
 import dash_bootstrap_components as dbc
+
+# 1.1. Plotly dash imports -------------------
+from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
+
+from layout import reactive_data as rd
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-from layout import reactive_data as rd
 
 # Note that the locally defined layout and callbacks are defined after the page registry is declared
 
@@ -110,10 +104,7 @@ app = Dash(
 # 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
 from callbacks.framework_callbacks import cbmanager as framework_cbmanager
-from callbacks.plotly_example_callback import cbmanager as plotly_cbmanager
-
-framework_cbmanager.attach_to_app(app)
-plotly_cbmanager.attach_to_app(app)
+from callbacks.tes_callbacks import cbmanager as tes_cbmanager
 
 # 2.5. Import app layout --------------------
 from layout import layout_frame as lf
@@ -160,6 +151,9 @@ app.layout = html.Div(
         # ),
     ]
 )
+
+framework_cbmanager.attach_to_app(app)
+tes_cbmanager.attach_to_app(app)
 
 # -------------------------------------------
 # 3. Client side callbacks

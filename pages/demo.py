@@ -3,7 +3,6 @@
 import base64
 import datetime
 import io
-from pathlib import Path
 
 import dash
 import pandas as pd
@@ -14,65 +13,9 @@ from scope import global_vars as gv
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
 
-# Load data from CSV file
-script_path = Path(__file__).parent.absolute()
-df = pd.read_csv(script_path / "metadata.csv")
-meta_df = pd.read_csv(script_path / "sample.csv")
-# transposing meta_df
-meta_df_tran = pd.DataFrame(data=meta_df)
-selected_columns = (
-    meta_df_tran.filter(like="SE")
-    .columns.union(meta_df_tran.filter(like="Species").columns)
-    .union(meta_df_tran.filter(like="Fish code").columns)
-    .union(meta_df_tran.filter(like="GB Accession").columns)
-)
-
-selected_df = meta_df_tran[selected_columns]
-
-
-# selected_df.T
-# Convert 'S' coordinates to negative and remove trailing letter
-def process_coords(coord) -> float | None:
-    """process the coordinates converting S coordinates to negative"""
-    try:
-        if coord[-1] == "S":
-            return -float(coord[:-1])
-        # assuming all other coords are 'N'
-        return float(coord[:-1])
-    except ValueError as e:
-        print(f"Couldn't convert '{coord}': {e}")
-        return None
-
-
-# def function for long/lat data
-def longlat(this_df) -> pd.DataFrame:
-    """create the latitude and longitude columns"""
-    this_df["Latitude"] = this_df["Latitude"].apply(process_coords)
-    # Remove any rows with invalid lat/lon values
-    this_df = this_df.dropna(subset=["Latitude", "Longitude"])
-    # Assuming your data frame name is df and column name is "lon"
-    this_df["Longitude"] = this_df["Longitude"].apply(
-        lambda x: float(x.rstrip("E")) if isinstance(x, str) else x
-    )
-    this_df["Latitude"] = this_df["Latitude"].apply(
-        lambda x: float(x.rstrip("E")) if isinstance(x, str) else x
-    )
-    return this_df
-
-
-# Initialize your figure as before without 'customdata'
-fig = px.scatter_mapbox(
-    longlat(df), lat="Latitude", lon="Longitude", hover_name="SEQID", zoom=3
-)
-
-# Update traces with 'customdata'
-fig.update_traces(customdata=df["SEQID"])
-
-fig.update_layout(mapbox_style="open-street-map")
-fig.update_layout(clickmode="event+select")
-
 layout = html.Div(
-    [
+    id="main_div",
+    children=[
         # with with an upload section
         html.Div(
             className="row",
@@ -105,7 +48,7 @@ layout = html.Div(
         html.Div(
             className="row",
             children=html.Div(
-                className="col", children=dcc.Graph(id="map-graph", figure=fig)
+                className="col", children=dcc.Graph(id="map-graph")
             ),
         ),
         html.Div(
@@ -116,11 +59,7 @@ layout = html.Div(
                 # Add the output table below the map graph
                 dash_table.DataTable(
                     id="table1",
-                    columns=[{"name": i, "id": i} for i in df.columns],
-                    data=df.to_dict("records"),
                     page_size=5,
-                    style_header={"font-size": 12},
-                    style_cell={"font-size": 12},
                 ),
             ),
         ),
@@ -140,11 +79,7 @@ layout = html.Div(
                 className="col",
                 children=dash_table.DataTable(
                     id="table2",
-                    columns=[{"name": i, "id": i} for i in meta_df.columns],
-                    data=meta_df.to_dict("records"),
                     page_size=5,
-                    style_header={"font-size": 12},
-                    style_cell={"font-size": 12},
                 ),
             ),
         ),
@@ -158,7 +93,7 @@ layout = html.Div(
             ),
         ),
         # dcc.Download(id="download_dataframe_csv"),
-    ]
+    ],
 )
 
 
@@ -185,13 +120,13 @@ def parse_contents(contents, filename, date):
             html.H6(datetime.datetime.fromtimestamp(date)),
             dash_table.DataTable(
                 df_upload.to_dict("records"),
-                [{"name": i, "id": i} for i in df.columns],
+                # [{"name": i, "id": i} for i in df.columns],
                 page_size=5,
             ),
             dcc.Graph(
                 id="map-graph_upload",
                 figure=px.scatter_mapbox(
-                    longlat(df_upload),
+                    # longlat(df_upload),
                     lat="Latitude",
                     lon="Longitude",
                     hover_name="SEQID",
@@ -200,13 +135,6 @@ def parse_contents(contents, filename, date):
                     mapbox_style="open-street-map",
                 ),
             ),
-            html.Hr(),  # horizontal line
-            # # For debugging, display the raw contents provided by the web browser
-            # html.Div('Raw Content'),
-            # html.Pre(contents[0:200] + '...', style={
-            #     'whiteSpace': 'pre-wrap',
-            #     'wordBreak': 'break-all'
-            # })
         ]
     )
 

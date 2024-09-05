@@ -16,7 +16,6 @@
 
 # 1.1 Python imports ------------------------
 import os
-import pandas as pd
 
 # 1.2 Local imports ------------------------
 from scope import sys_path
@@ -46,11 +45,6 @@ CSIRO_PAL = [
 
 # 2.3. Example user defined global vars -----
 # These can be commented out when not using the examples
-
-# e.g. data frame
-DF = pd.read_csv(
-    "https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv"
-)
 
 # e.g. system path - pass the name of your Bowen Storage drive as the argument to the
 # sys_path function
