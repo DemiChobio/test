@@ -81,7 +81,10 @@ layout = html.Div(
             children=html.Div(
                 className="col",
                 children=html.Button(
-                    "Download CSV", id="btn_csv_table1", className="mx-2 mt-3 mb-5"
+                    "Download CSV",
+                    id="btn_csv_table1",
+                    className="mx-2 mt-3 mb-5",
+                    n_clicks=0,
                 ),
             ),
         ),
@@ -103,12 +106,11 @@ layout = html.Div(
             children=html.Div(
                 className="col",
                 children=html.Button(
-                    "Download CSV", id="btn_csv", className="mx-2 mt-3 mb-5"
+                    "Download CSV", id="btn_csv", className="mx-2 mt-3 mb-5", n_clicks=0
                 ),
             ),
         ),
         dcc.Download(id="download_dataframe_csv"),
-        html.Div(id="loaded_output"),
     ],
 )
 

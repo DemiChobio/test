@@ -56,7 +56,7 @@ SYS_PATH = sys_path.sys_path("bowen-drive-name")
 WD_PATH = os.path.join(SYS_PATH, "work")
 
 # EventListener JavaScript event(s) that we want to listen to and what properties to collect
-event = {"event": "click", "props": ["srcElement.className", "srcElement.innerText"]}
+event = {"event": "click", "props": ["target.id"]}
 
 # 2.4. User defined global vars -------------
 # Add global definitions here

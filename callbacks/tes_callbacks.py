@@ -34,17 +34,14 @@
 # -------------------------------------------
 
 import logging
-from io import StringIO
-from pathlib import Path
 from typing import Any
 
-import pandas as pd
-import plotly.express as px
+from dash import dcc
 from dash.dependencies import Input, Output
-from plotly.graph_objs._figure import Figure
+from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
-from utils.functions import longlat
+from utils.functions import get_df, get_meta_df
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)
@@ -53,16 +50,28 @@ logger = logging.getLogger(__name__)
 # -------------------------------------------
 
 
-# # download button for table1
-# @cbmanager.callback(
-#     Output("download_dataframe_csv_table1", "data"),
-#     Input("btn_csv_table1", "n_clicks"),
-#     State("df", "data"),
-#     prevent_initial_call=True,
-# )
-# def func(_n_clicks, df_json) -> Any:
-#     """download the first table when the button is pressed"""
-#     if df_json is None:
-#         return None
-#     df = pd.read_json(StringIO(df_json))
-#     return dcc.send_data_frame(df.to_csv, "sample_df.csv")
+# download button for table1
+@cbmanager.callback(
+    Output("download_dataframe_csv_table1", "data"),
+    Input("btn_csv_table1", "n_clicks"),
+    prevent_initial_call=True,
+)
+def button_1_pressed(n_clicks) -> Any:
+    """download the first table when the button is pressed"""
+    if n_clicks == 0:
+        raise PreventUpdate
+    logger.debug("button CSV table 1 pressed")
+    return dcc.send_data_frame(get_df().to_csv, "sample_df.csv")
+
+
+@cbmanager.callback(
+    Output("download_dataframe_csv", "data"),
+    Input("btn_csv", "n_clicks"),
+    prevent_initial_call=True,
+)
+def button_2_pressed(n_clicks):
+    """download the first table when the button is pressed"""
+    if n_clicks == 0:
+        raise PreventUpdate
+    logger.debug("button CSV table 2 pressed")
+    return dcc.send_data_frame(get_meta_df().to_csv, "MetaData_df.csv")
