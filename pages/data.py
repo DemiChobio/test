@@ -4,6 +4,7 @@ import dash
 from dash import dash_table, html
 
 from scope import global_vars as gv
+from utils.functions import columns_from_df, records_from_df, get_df
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/data", order=2)
 
@@ -20,6 +21,8 @@ layout = html.Div(
             sort_action="native",
             # Add filtering
             filter_action="native",
+            columns=columns_from_df(get_df()),
+            data=records_from_df(get_df()),
         ),
     ),
 )

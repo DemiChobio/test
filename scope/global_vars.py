@@ -15,7 +15,11 @@
 # -------------------------------------------
 
 # 1.1 Python imports ------------------------
+import logging
 import os
+from pathlib import Path
+
+import pandas as pd
 
 # 1.2 Local imports ------------------------
 from scope import sys_path
@@ -56,3 +60,7 @@ event = {"event": "click", "props": ["srcElement.className", "srcElement.innerTe
 
 # 2.4. User defined global vars -------------
 # Add global definitions here
+
+# define the two data frames used in this demo
+df = None
+meta_df = None

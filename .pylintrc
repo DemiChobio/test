@@ -3,4 +3,5 @@ disable=invalid-name,
     anomalous-backslash-in-string,
     missing-module-docstring,
     wrong-import-position,
-    ungrouped-imports
+    ungrouped-imports,
+    global-statement

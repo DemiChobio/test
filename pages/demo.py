@@ -3,6 +3,7 @@
 import base64
 import datetime
 import io
+import logging
 
 import dash
 import pandas as pd
@@ -10,6 +11,15 @@ import plotly.express as px
 from dash import dash_table, dcc, html
 
 from scope import global_vars as gv
+from utils.functions import (
+    columns_from_df,
+    figure_from_df,
+    get_df,
+    get_meta_df,
+    records_from_df,
+)
+
+logger = logging.getLogger(__name__)
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
 
@@ -48,7 +58,8 @@ layout = html.Div(
         html.Div(
             className="row",
             children=html.Div(
-                className="col", children=dcc.Graph(id="map-graph")
+                className="col",
+                children=dcc.Graph(id="map-graph", figure=figure_from_df(get_df())),
             ),
         ),
         html.Div(
@@ -60,6 +71,8 @@ layout = html.Div(
                 dash_table.DataTable(
                     id="table1",
                     page_size=5,
+                    columns=columns_from_df(get_df()),
+                    data=records_from_df(get_df()),
                 ),
             ),
         ),
@@ -72,7 +85,7 @@ layout = html.Div(
                 ),
             ),
         ),
-        # dcc.Download(id="download_dataframe_csv_table1"),
+        dcc.Download(id="download_dataframe_csv_table1"),
         html.Div(
             className="row",
             children=html.Div(
@@ -80,6 +93,8 @@ layout = html.Div(
                 children=dash_table.DataTable(
                     id="table2",
                     page_size=5,
+                    columns=columns_from_df(get_meta_df()),
+                    data=records_from_df(get_meta_df()),
                 ),
             ),
         ),
@@ -92,7 +107,8 @@ layout = html.Div(
                 ),
             ),
         ),
-        # dcc.Download(id="download_dataframe_csv"),
+        dcc.Download(id="download_dataframe_csv"),
+        html.Div(id="loaded_output"),
     ],
 )
 
@@ -177,16 +193,6 @@ def parse_contents(contents, filename, date):
 #         df1 = pd.DataFrame(meta_df_tran, columns=col).to_dict("records")
 #         # Return df1 as list of records (list of dictionaries)
 #         return df1
-
-
-# # download button for table1
-# @app.callback(
-#     Output("download_dataframe_csv_table1", "data"),
-#     Input("btn_csv_table1", "n_clicks"),
-#     prevent_initial_call=True,
-# )
-# def func(n_clicks):
-#     return dcc.send_data_frame(df.to_csv, "sample_df.csv")
 
 
 # # download button for table2

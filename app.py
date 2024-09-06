@@ -54,6 +54,7 @@
 # -------------------------------------------
 # 1. Libraries
 # -------------------------------------------
+import logging
 
 import dash_bootstrap_components as dbc
 
@@ -67,6 +68,7 @@ from scope import global_vars as gv
 
 # Note that the locally defined layout and callbacks are defined after the page registry is declared
 
+logging.basicConfig(level=logging.DEBUG)
 
 # -------------------------------------------
 # 2. App environment
@@ -104,10 +106,12 @@ app = Dash(
 # 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
 from callbacks.framework_callbacks import cbmanager as framework_cbmanager
-from callbacks.tes_callbacks import cbmanager as tes_cbmanager
 
 # 2.5. Import app layout --------------------
 from layout import layout_frame as lf
+
+# from callbacks.tes_callbacks import cbmanager as tes_cbmanager
+
 
 # 2.6. App layout ---------------------------
 # Code to combine all layout defined in the local layout module
@@ -146,14 +150,11 @@ app.layout = html.Div(
             color=gv.CSIRO_PAL[1],
             style={"background-color": "transparent"},
         ),
-        #     ],
-        #     events=[gv.event], logging=True, id="el",
-        # ),
     ]
 )
 
 framework_cbmanager.attach_to_app(app)
-tes_cbmanager.attach_to_app(app)
+# tes_cbmanager.attach_to_app(app)
 
 # -------------------------------------------
 # 3. Client side callbacks
