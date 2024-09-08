@@ -70,12 +70,13 @@ def button_1_pressed(n_clicks) -> Any:
     Input("btn_csv", "n_clicks"),
     prevent_initial_call=True,
 )
-def button_2_pressed(n_clicks)-> dict[str, Any | None]:
+def button_2_pressed(n_clicks) -> dict[str, Any | None]:
     """download the first table when the button is pressed"""
     if n_clicks == 0:
         raise PreventUpdate
     logger.debug("button CSV table 2 pressed")
     return dcc.send_data_frame(get_meta_df().to_csv, "MetaData_df.csv")
+
 
 @cbmanager.callback(
     Output("data-page", "data"),
@@ -95,6 +96,7 @@ def update_output(list_of_contents, list_of_names, list_of_dates) -> list[Div]:
         for c, n, d in zip(list_of_contents, list_of_names, list_of_dates)
     ]
 
+
 @cbmanager.callback(
     Output("output-data-upload", "children"),
     Input("data-page", "data"),
@@ -102,3 +104,39 @@ def update_output(list_of_contents, list_of_names, list_of_dates) -> list[Div]:
 def update_data_page(page_data):
     """update the data page"""
     return page_data
+
+
+# callback for table1
+@cbmanager.callback(Output("table1", "data"), Input("map-graph", "clickData"))
+def display_click_data_table1(clickData):
+    """define what happens when the map on the demo page is clicked"""
+    if clickData is None:
+        raise PreventUpdate
+    clicked_seqid = clickData["points"][0]["customdata"]
+    df = get_df()
+    df_row = df[df["SEQID"] == clicked_seqid].to_dict("records")
+    # Return df_row as list of records (list of dictionaries)
+    return df_row
+
+
+# # callback for table2
+# @app.callback(Output("table2", "data"), Input("map-graph", "clickData"))
+# def display_click_data_table2(clickData):
+#     if clickData is None:
+#         return meta_df.to_dict("records")
+#     else:
+#         clicked_seqid = clickData["points"][0]["customdata"]
+#         col = [clicked_seqid, "Species", "Fish code", "GB Accession"]
+#         df1 = pd.DataFrame(meta_df_tran, columns=col).to_dict("records")
+#         # Return df1 as list of records (list of dictionaries)
+#         return df1
+
+
+# # download button for table2
+# @app.callback(
+#     Output("download_dataframe_csv", "data"),
+#     Input("btn_csv", "n_clicks"),
+#     prevent_initial_call=True,
+# )
+# def func(n_clicks):
+#     return dcc.send_data_frame(df1.to_csv, "MetaData_df.csv")

@@ -97,36 +97,3 @@ layout = dbc.Container(
 )
 
 
-# # callback for table1
-# @app.callback(Output("table1", "data"), Input("map-graph", "clickData"))
-# def display_click_data_table1(clickData):
-#     if clickData is None:
-#         return df.to_dict("records")
-#     else:
-#         clicked_seqid = clickData["points"][0]["customdata"]
-#         df_row = df[df["SEQID"] == clicked_seqid].to_dict("records")
-#         # Return df_row as list of records (list of dictionaries)
-#         return df_row
-
-
-# # callback for table2
-# @app.callback(Output("table2", "data"), Input("map-graph", "clickData"))
-# def display_click_data_table2(clickData):
-#     if clickData is None:
-#         return meta_df.to_dict("records")
-#     else:
-#         clicked_seqid = clickData["points"][0]["customdata"]
-#         col = [clicked_seqid, "Species", "Fish code", "GB Accession"]
-#         df1 = pd.DataFrame(meta_df_tran, columns=col).to_dict("records")
-#         # Return df1 as list of records (list of dictionaries)
-#         return df1
-
-
-# # download button for table2
-# @app.callback(
-#     Output("download_dataframe_csv", "data"),
-#     Input("btn_csv", "n_clicks"),
-#     prevent_initial_call=True,
-# )
-# def func(n_clicks):
-#     return dcc.send_data_frame(df1.to_csv, "MetaData_df.csv")
