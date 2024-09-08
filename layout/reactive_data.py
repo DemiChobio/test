@@ -45,5 +45,6 @@ rdata = html.Div(
         # Add extra reactive data stores below this line [do not delete this line]
         dcc.Store(id="update_df"),
         dcc.Store(id="update_meta_df"),
+        dcc.Store(id="data-page"),
     ]
 )

@@ -1,5 +1,8 @@
 """define some functions to be used in other parts of the app"""
 
+import base64
+import datetime
+import io
 import logging
 from pathlib import Path
 from typing import Any, List
@@ -7,6 +10,7 @@ from venv import logger
 
 import pandas as pd
 import plotly.express as px
+from dash import dash_table, dcc, html
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
@@ -87,3 +91,53 @@ def longlat(this_df) -> pd.DataFrame:
         lambda x: float(x.rstrip("E")) if isinstance(x, str) else x
     )
     return this_df
+
+
+# def for upload file
+def parse_contents(contents, filename, date) -> html.Div:
+    """parse the contents of an uploaded file"""
+    logger.debug("Parsing input contents")
+
+    content_string = contents.split(",")[1]
+
+    decoded = base64.b64decode(content_string)
+    try:
+        if "csv" in filename:
+            # Assume that the user uploaded a CSV file
+            df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")))
+        elif "xls" in filename:
+            # Assume that the user uploaded an excel file
+            df_upload = pd.read_excel(io.BytesIO(decoded))
+    except OSError as e:
+        print(e)
+        return html.Div(["There was an error processing this file."])
+
+    return_value = html.Div(children=
+        [
+            html.H5(filename),
+            html.H6(datetime.datetime.fromtimestamp(date)),
+            dash_table.DataTable(
+                df_upload.to_dict("records"),
+                # [{"name": i, "id": i} for i in df.columns],
+                page_size=5,
+            ),
+        ]
+    )
+
+    # only include a map if there is a SEQID column
+    if "SEQID" in df_upload.columns:
+        return_value.children.append(
+            dcc.Graph(
+                id="map-graph_upload",
+                figure=px.scatter_mapbox(
+                    df_upload,
+                    lat="Latitude",
+                    lon="Longitude",
+                    hover_name="SEQID",
+                    zoom=3,
+                    height=600,
+                    mapbox_style="open-street-map",
+                ),
+            ),
+        )
+    return return_value

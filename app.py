@@ -53,11 +53,6 @@
 
 import logging
 
-# -------------------------------------------
-# 1. Libraries
-# -------------------------------------------
-from email.mime import application
-
 import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
@@ -67,6 +62,11 @@ from layout import reactive_data as rd
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
+
+# -------------------------------------------
+# 1. Libraries
+# -------------------------------------------
+
 
 # Note that the locally defined layout and callbacks are defined after the page registry is declared
 
@@ -109,8 +109,6 @@ app = Dash(
 # These need to be after app is declared so that the page registry is passed to the layout
 from callbacks.framework_callbacks import cbmanager as framework_cbmanager
 from callbacks.tes_callbacks import cbmanager as tes_cbmanager
-framework_cbmanager.attach_to_app(app)
-tes_cbmanager.attach_to_app(app)
 
 # 2.5. Import app layout --------------------
 from layout import layout_frame as lf
@@ -154,7 +152,12 @@ app.layout = html.Div(
         ),
     ]
 )
+# allow debugging
 application = app.server
+
+# attach the callbacks
+framework_cbmanager.attach_to_app(app)
+tes_cbmanager.attach_to_app(app)
 
 # -------------------------------------------
 # 3. Client side callbacks
