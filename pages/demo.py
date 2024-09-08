@@ -95,5 +95,3 @@ layout = dbc.Container(
         dcc.Download(id="download_dataframe_csv"),
     ],
 )
-
-
