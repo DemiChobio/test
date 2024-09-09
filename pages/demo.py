@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
 
 layout = dbc.Container(
+    fluid=True,
     children=[
         # with with an upload section
         dbc.Row(
