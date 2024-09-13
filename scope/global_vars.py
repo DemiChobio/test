@@ -15,10 +15,7 @@
 # -------------------------------------------
 
 # 1.1 Python imports ------------------------
-import logging
 import os
-from pathlib import Path
-
 import pandas as pd
 
 # 1.2 Local imports ------------------------
@@ -33,30 +30,21 @@ APP_NAME = "TES app"
 SIDEBAR_WIDTH = 200
 
 # 2.2. Colour palettes ----------------------
-# CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia,
-# Fuchsia, CSIRO primary dark
-CSIRO_PAL = [
-    "#1E22AA",
-    "#2dccd3",
-    "#007377",
-    "#71CC98",
-    "#6D2077",
-    "#9faee5",
-    "#8f005b",
-    "#DC1894",
-    "#142C3F",
-]
+# CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia, Fuchsia, CSIRO primary dark
+CSIRO_PAL = ["#1E22AA", "#2dccd3", "#007377", "#71CC98", "#6D2077", "#9faee5", "#8f005b", "#DC1894", "#142C3F"]
 
 # 2.3. Example user defined global vars -----
 # These can be commented out when not using the examples
 
-# e.g. system path - pass the name of your Bowen Storage drive as the argument to the
-# sys_path function
+# e.g. data frame
+# DF = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder_unfiltered.csv')
+
+# e.g. system path - pass the name of your Bowen Storage drive as the argument to the sys_path function
 SYS_PATH = sys_path.sys_path("bowen-drive-name")
 WD_PATH = os.path.join(SYS_PATH, "work")
 
 # EventListener JavaScript event(s) that we want to listen to and what properties to collect
-event = {"event": "click", "props": ["target.id"]}
+event = {"event": "click", "props": ["srcElement.className", "srcElement.innerText"]}
 
 # 2.4. User defined global vars -------------
 # Add global definitions here

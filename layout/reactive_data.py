@@ -43,6 +43,8 @@ rdata = html.Div(
         # Reactive window height
         dcc.Store(id="window-height"),
         # Add extra reactive data stores below this line [do not delete this line]
+
+        # define a data store used to hold data uploaded on one page and used in another
         dcc.Store(id="data-page"),
     ]
 )

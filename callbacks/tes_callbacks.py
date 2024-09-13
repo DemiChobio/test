@@ -1,40 +1,7 @@
 # pylint: disable=no-member
-# @file plotly_example_callback.py
-# @brief Plotly example callback
-# Example dash callback that responsively produce a plotly figure.
-#
-# @section plotly_callback_dependencies Libraries/Modules
-# @subsection plotly_callback_py Python imports
-# - pandas
-# - numpy
-# - datetime
-# @subsection plotly_callback_plotly Plotly dash imports
-# - dash
-# - dash.dependencies
-# - dash.exceptions
-# @subsection plotly_callback_local Local imports
-# - utils.plotly_figs (\link plotly_figs.py \endlink)
-# - scope.global_vars (\link global_vars.py \endlink)
-# - callbacks.callback_manager (\link callback_manager.py \endlink)
-#
-# @section Plotly figure callbacks
-# @subsection plotly_callback_fig_1 Example plot callback
-# Returns example plotly figure.
-#
-# @section navbar_callback_author Author(s)
-# - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
-# - Date: 18/06/2024
-# - Last updated by: Louise Ord
-# - Last update date: 18/06/2024
-#
-# Copyright (c) 2024 CSIRO
-
-# -------------------------------------------
-# 1. Libraries
-# -------------------------------------------
-
+"""callbacks used in the TES app"""
 import logging
-from typing import Any
+from typing import Any, Hashable
 
 import pandas as pd
 from dash import dcc
@@ -102,14 +69,14 @@ def update_output(list_of_contents, list_of_names, list_of_dates) -> list[Div]:
     Output("output-data-upload", "children"),
     Input("data-page", "data"),
 )
-def update_data_page(page_data):
+def update_data_page(page_data) -> Any:
     """update the data page"""
     return page_data
 
 
 # callback for table1
 @cbmanager.callback(Output("table1", "data"), Input("map-graph", "clickData"))
-def display_click_data_table1(clickData):
+def display_click_data_table1(clickData) -> Any:
     """define what happens when the map on the demo page is clicked"""
     if clickData is None:
         raise PreventUpdate
@@ -122,7 +89,7 @@ def display_click_data_table1(clickData):
 
 # callback for table2
 @cbmanager.callback(Output("table2", "data"), Input("map-graph", "clickData"))
-def display_click_data_table2(clickData):
+def display_click_data_table2(clickData) -> list[dict[Hashable, Any]]:
     """define what happens to table2 when the map on the demo page is clicked"""
     if clickData is None:
         raise PreventUpdate

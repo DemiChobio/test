@@ -18,8 +18,10 @@
         "mantine",
         "mapbox",
         "mapboxgl",
+        "mvenv",
         "myapp",
         "offcanvas",
+        "pipenv",
         "Plotly",
         "rdata",
         "reac",
@@ -27,6 +29,7 @@
         "seanps",
         "Senaps",
         "SEQID",
-        "toggler"
+        "toggler",
+        "venv"
     ]
 }
