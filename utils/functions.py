@@ -152,7 +152,7 @@ def footer() -> dbc.Row:
                 className="footer",
                 children=html.Div(
                     className="float-right",
-                    children="Version 0.0.1",
+                    children="Version 0.0.2",
                 ),
             ),
         )
