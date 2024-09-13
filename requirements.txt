@@ -2,6 +2,8 @@ annotated-types==0.7.0
 asttokens==2.4.1
 blinker==1.7.0
 Brotli==1.1.0
+bump2version==1.0.1
+bumpversion==0.6.0
 cachelib==0.9.0
 certifi==2024.7.4
 charset-normalizer==3.3.2
@@ -18,9 +20,11 @@ dash-mantine-components==0.12.1
 dash-table==5.0.0
 dataclass-wizard==0.22.3
 decorator==5.1.1
+distlib==0.3.8
 EditorConfig==0.12.4
 exceptiongroup==1.2.1
 executing==2.0.1
+filelock==3.16.0
 Flask==2.0.1
 Flask-Caching==2.3.0
 Flask-Compress==1.14
@@ -46,6 +50,8 @@ packaging==23.2
 pandas==2.2.2
 parso==0.8.4
 pexpect==4.9.0
+pipenv==2024.0.1
+platformdirs==4.3.2
 plotly==5.19.0
 prompt_toolkit==3.0.47
 ptyprocess==0.7.0
@@ -55,6 +61,7 @@ pydantic_core==2.20.1
 Pygments==2.18.0
 PyJWT==2.8.0
 python-dateutil==2.9.0.post0
+python-decouple==3.8
 pytz==2024.1
 PyYAML==6.0.1
 requests==2.32.3
@@ -64,7 +71,6 @@ ruff==0.4.10
 scikit-learn==1.5.0
 scipy==1.13.1
 semver==2.13.0
-setuptools==74.1.2
 shap==0.45.1
 six==1.16.0
 slicer==0.0.8
@@ -76,6 +82,7 @@ traitlets==5.14.3
 typing_extensions==4.12.2
 tzdata==2024.1
 urllib3==2.2.2
+virtualenv==20.26.4
 wcwidth==0.2.13
 Werkzeug==2.0.3
 widgetsnbextension==4.0.11

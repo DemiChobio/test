@@ -1,3 +1,7 @@
+:root {
+    --footer-height: 35px;
+}
+
 .dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner table {
     font-size: 0.7em;
 }
@@ -11,7 +15,7 @@ button,
 input[type="submit"],
 input[type="reset"],
 input[type="button"] {
-    background-color:rgba(0,0,0,0);
+    background-color: rgba(0, 0, 0, 0);
     color: black;
 }
 
@@ -68,4 +72,9 @@ input[type="button"] {
 
 .page-number {
     font-size: 0.7em;
+}
+
+footer {
+    height: var(--footer-height);
+    font-size: 0.5em;
 }
