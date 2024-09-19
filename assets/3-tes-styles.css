@@ -1,0 +1,80 @@
+:root {
+    --footer-height: 35px;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner table {
+    font-size: 0.7em;
+}
+
+.page-number {
+    font-size: 0.7em;
+}
+
+.button,
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+    background-color: rgba(0, 0, 0, 0);
+    color: black;
+}
+
+/* pagination buttons */
+.dash-table-container .previous-next-container button.previous-page:focus,
+.dash-table-container .previous-next-container button.next-page:focus,
+.dash-table-container .previous-next-container button.first-page:focus,
+.dash-table-container .previous-next-container button.last-page:focus,
+.dash-table-container .previous-next-container button.previous-page:active,
+.dash-table-container .previous-next-container button.next-page:active,
+.dash-table-container .previous-next-container button.first-page:active,
+.dash-table-container .previous-next-container button.last-page:active,
+.dash-table-container .previous-next-container button.previous-page,
+.dash-table-container .previous-next-container button.next-page,
+.dash-table-container .previous-next-container button.first-page,
+.dash-table-container .previous-next-container button.last-page {
+    color: black !important;
+    border: 1px solid white !important;
+    background-color: white !important;
+}
+
+.dash-table-container .previous-next-container button.previous-page:hover,
+.dash-table-container .previous-next-container button.next-page:hover,
+.dash-table-container .previous-next-container button.first-page:hover,
+.dash-table-container .previous-next-container button.last-page:hover {
+    background-color: white !important;
+    border-color: white !important;
+}
+
+.dash-table-container .previous-next-container button.previous-page:active:focus,
+.dash-table-container .previous-next-container button.next-page:active:focus,
+.dash-table-container .previous-next-container button.first-page:active:focus,
+.dash-table-container .previous-next-container button.last-page:active:focus,
+.dash-table-container .previous-next-container button.previous-page.active:focus,
+.dash-table-container .previous-next-container button.next-page.active:focus,
+.dash-table-container .previous-next-container button.first-page.active:focus,
+.dash-table-container .previous-next-container button.last-page.active:focus {
+    border-color: white !important;
+    box-shadow: none;
+}
+
+.dash-table-container .previous-next-container button.previous-page[disabled],
+.dash-table-container .previous-next-container button.next-page[disabled],
+.dash-table-container .previous-next-container button.first-page[disabled],
+.dash-table-container .previous-next-container button.last-page[disabled] {
+    background-color: white !important;
+    border-color: white !important;
+}
+
+/* fix the display of open street map contributors */
+.mapboxgl-ctrl-attrib-button {
+    display: none;
+}
+
+.page-number {
+    font-size: 0.7em;
+}
+
+footer {
+    height: var(--footer-height);
+    font-size: 0.5em;
+}

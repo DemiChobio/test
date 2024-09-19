@@ -1,6 +1,6 @@
 ##
 # @file sidebar.py
-# @brief Creates the html layout for the framework sidebar.
+# @brief Creates the html layout for fthe ramework sidebar.
 #
 # @section lay_sb_dependencies Libraries/Modules
 # @subsection lay_sb_imports_py Python imports
@@ -12,7 +12,7 @@
 # - from dash import html
 #
 # @section lay_sb_build Build content
-# Relate sidebar to pages.
+# Relate sidebar to pages. 
 #
 # @subsection lay_sb_sidebar Sidebar UI
 # Framework sidebar contents.
@@ -28,14 +28,12 @@
 # 1. Libraries/Modules
 # -------------------------------------------
 
-import importlib
-
 # 1.0. Python imports -------------------
-import os
+import os, importlib
 
 # 1.1. Plotly dash imports -------------------
 import dash
-from dash import html
+from dash import html, dcc
 
 # 1.2. Local imports
 from scope import global_vars as gv
@@ -52,7 +50,7 @@ pages = dash.page_registry.values()
 sb_width = 0
 
 for page in pages:
-    sidebar_module = os.path.splitext(page["module"])[1][1:]
+    sidebar_module = os.path.splitext(page['module'])[1][1:]
 
     try:
         sb = importlib.import_module("pages.sidebar_" + sidebar_module)
@@ -63,17 +61,23 @@ for page in pages:
         found = False
 
     if found:
-        if hasattr(sb, "sidebar"):
+        if hasattr(sb, 'sidebar'):
             sidebar_content.append(
                 html.Div(
-                    sb.sidebar, id="sb_" + sidebar_module, style={"display": "none"}
+                    sb.sidebar, 
+                    id="sb_" + sidebar_module,
+                    style = {"display": "none"}
                 )
             )
             sidebar_index.append("sb_" + sidebar_module)
-        elif hasattr(sb, "sidebar_rep"):
+        elif hasattr(sb, 'sidebar_rep'):
             sidebar_index.append("sb_" + sb.sidebar_rep)
     else:
         sidebar_index.append("Missing")
 
 # 2.2. Sidebar UI ---------------------------
-sidebar = html.Div(sidebar_content)
+sidebar = html.Div(
+    sidebar_content
+)
+
+

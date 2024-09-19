@@ -1,4 +1,7 @@
 __pycache__
 __init__.py
 docs
+
+# added for tes app
 .venv
+settings.ini

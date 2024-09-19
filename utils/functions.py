@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, List
 from venv import logger
 
+import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
 from dash import dash_table, dcc, html
@@ -112,8 +113,8 @@ def parse_contents(contents, filename, date) -> html.Div:
         print(e)
         return html.Div(["There was an error processing this file."])
 
-    return_value = html.Div(children=
-        [
+    return_value = html.Div(
+        children=[
             html.H5(filename),
             html.H6(datetime.datetime.fromtimestamp(date)),
             dash_table.DataTable(
@@ -141,3 +142,18 @@ def parse_contents(contents, filename, date) -> html.Div:
             ),
         )
     return return_value
+
+
+def footer() -> dbc.Row:
+    """define a footer to appear in the app which shows the version"""
+    return dbc.Row(
+        dbc.Col(
+            html.Footer(
+                className="footer",
+                children=html.Div(
+                    className="float-right",
+                    children="Version 0.0.2",
+                ),
+            ),
+        )
+    )

@@ -10,6 +10,7 @@ from scope import global_vars as gv
 from utils.functions import (
     columns_from_df,
     figure_from_df,
+    footer,
     get_df,
     get_meta_df,
     records_from_df,
@@ -94,5 +95,6 @@ layout = dbc.Container(
             ),
         ),
         dcc.Download(id="download_dataframe_csv"),
+        footer(),
     ],
 )
