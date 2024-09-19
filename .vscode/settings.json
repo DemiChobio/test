@@ -28,5 +28,6 @@
         "Senaps",
         "SEQID",
         "toggler"
-    ]
+    ],
+    "terminal.integrated.fontFamily": "MesloLGS NF"
 }
