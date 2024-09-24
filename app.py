@@ -160,6 +160,9 @@ clientside_callback(
     prevent_initial_call=True,
 )
 
+# for debugging in vscode
+application = app.server
+
 # -------------------------------------------
 # 4. Server connection
 # -------------------------------------------
