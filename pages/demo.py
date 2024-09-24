@@ -11,8 +11,8 @@ from utils.functions import (
     columns_from_df,
     figure_from_df,
     footer,
-    get_df,
-    get_meta_df,
+    get_sample_df,
+    get_species_df,
     records_from_df,
 )
 
@@ -23,6 +23,7 @@ dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
 layout = dbc.Container(
     fluid=True,
     children=[
+        dbc.Row(dbc.Col(html.H2("TES Demo", className="text-center"))),
         # with with an upload section
         dbc.Row(
             dbc.Col(
@@ -52,17 +53,17 @@ layout = dbc.Container(
         ),
         dbc.Row(
             dbc.Col(
-                dcc.Graph(id="map-graph", figure=figure_from_df(get_df())),
+                dcc.Graph(id="map-graph", figure=figure_from_df(get_sample_df())),
             ),
         ),
         dbc.Row(
             dbc.Col(
                 # Add the output table below the map graph
                 dash_table.DataTable(
-                    id="table1",
+                    id="sample_table",
                     page_size=5,
-                    columns=columns_from_df(get_df()),
-                    data=records_from_df(get_df()),
+                    columns=columns_from_df(get_sample_df()),
+                    data=records_from_df(get_sample_df()),
                 ),
             ),
         ),
@@ -70,20 +71,20 @@ layout = dbc.Container(
             dbc.Col(
                 html.Button(
                     "Download CSV",
-                    id="btn_csv_table1",
+                    id="btn_csv_sample",
                     className="mx-2 mt-3 mb-5",
                     n_clicks=0,
                 ),
             ),
         ),
-        dcc.Download(id="download_dataframe_csv_table1"),
+        dcc.Download(id="download_dataframe_csv_sample"),
         dbc.Row(
             dbc.Col(
                 dash_table.DataTable(
-                    id="table2",
+                    id="species",
                     page_size=5,
-                    columns=columns_from_df(get_meta_df()),
-                    data=records_from_df(get_meta_df()),
+                    columns=columns_from_df(get_species_df()),
+                    data=records_from_df(get_species_df()),
                 ),
             ),
         ),

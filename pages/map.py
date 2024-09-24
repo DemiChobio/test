@@ -5,7 +5,7 @@ import dash_bootstrap_components as dbc
 from dash import dcc, html
 
 from scope import global_vars as gv
-from utils.functions import figure_from_df, footer, get_df
+from utils.functions import figure_from_df, footer, get_sample_df
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/map", order=3)
 
@@ -15,7 +15,7 @@ layout = html.Div(
             dbc.Col(
                 dcc.Graph(
                     id="map-page-graph",
-                    figure=figure_from_df(get_df()),
+                    figure=figure_from_df(get_sample_df()),
                     style={"height": "80vh"},
                 ),
             ),

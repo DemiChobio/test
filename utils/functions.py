@@ -23,8 +23,8 @@ script_path = Path(__file__).parent.absolute()
 data_path = script_path.parent / "data"
 
 
-def get_df() -> pd.DataFrame:
-    """return the data frame generating if necessary"""
+def get_sample_df() -> pd.DataFrame:
+    """return the sample data frame generating if necessary"""
     global df
     if df is None:
         logger.debug("reading sample data")
@@ -33,7 +33,7 @@ def get_df() -> pd.DataFrame:
     return df
 
 
-def get_meta_df() -> pd.DataFrame:
+def get_species_df() -> pd.DataFrame:
     """return the data frame generating if necessary"""
     global meta_df
     if meta_df is None:
@@ -45,11 +45,13 @@ def get_meta_df() -> pd.DataFrame:
 def figure_from_df(this_df) -> Figure:
     """generate a figure from a data frame"""
     fig = px.scatter_mapbox(
-        this_df, lat="Latitude", lon="Longitude", hover_name="SEQID", zoom=3
+        this_df,
+        lat="Latitude",
+        lon="Longitude",
+        hover_name="SEQID",
+        hover_data="Site name",
+        custom_data="SEQID"
     )
-    # Update traces with 'customdata'
-    fig.update_traces(customdata=this_df["SEQID"])
-
     fig.update_layout(mapbox_style="open-street-map")
     fig.update_layout(clickmode="event+select")
     return fig
