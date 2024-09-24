@@ -29,7 +29,9 @@
         "seanps",
         "Senaps",
         "SEQID",
-        "toggler"
+        "toggler",
+        "venv"
     ],
-    "terminal.integrated.fontFamily": "MesloLGS NF"
+    "terminal.integrated.fontFamily": "MesloLGS NF",
+    "atlascode.jira.statusbar.showProduct": true
 }
