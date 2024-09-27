@@ -6,7 +6,7 @@ from collections.abc import Hashable
 from typing import Any
 
 import pandas as pd
-from dash import dcc
+from dash import ctx, dcc
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 from dash.html.Div import Div
@@ -49,7 +49,7 @@ def update_demo_samples_table(df_json, seqid):
     Input("demo_samples", "data"),
 )
 def update_demo_map_graph(df_json):
-    """define what happens when the demo samples data is changed"""
+    """define what happens to the demo map when the demo samples data is changed"""
     df = pd.read_json(io.StringIO(df_json))
     return figure_from_df(df)
 
@@ -58,10 +58,15 @@ def update_demo_map_graph(df_json):
     Output("demo_species_table", "columns"),
     Output("demo_species_table", "data"),
     Input("demo_species", "data"),
+    Input("demo_sample_selected", "data"),
 )
-def update_demo_species_data(df_json):
+def update_demo_species_data(df_json, seqid):
     """define what happens when the demo species data is changed"""
     df = pd.read_json(io.StringIO(df_json))
+
+    if seqid != "":
+        col = ["Species", "Fish code", "GB Accession", seqid]
+        df = pd.DataFrame(df, columns=col)
 
     return columns_from_df(df), records_from_df(df)
 
@@ -69,21 +74,18 @@ def update_demo_species_data(df_json):
 @cbmanager.callback(
     Output("demo_sample_selected", "data"),
     Input("demo_map_graph", "clickData"),
+    Input("reset_filters", "n_clicks"),
     prevent_initial_call=True,
 )
-def display_click_data_sample(clickData) -> Any:
+def display_click_data_sample(clickData, n_clicks) -> Any:
     """define what happens when the map on the demo page is clicked"""
-    if clickData is None:
+    if clickData is None and n_clicks is None:
         raise PreventUpdate
-    return clickData["points"][0]["customdata"][0]
-    # return df_row.to_json()
+    if ctx.triggered_id == "demo_map_graph":
+        return clickData["points"][0]["customdata"][0]
+    return ""
 
-
-@cbmanager.callback(Output("demo_samples", "data"), Input("demo_samples_tmp", "data"))
-def update_demo_samples_from_temp(data):
-    """update the real data from the temporary data"""
-    return data
-
+## working up to here
 
 # download button for sample table
 @cbmanager.callback(

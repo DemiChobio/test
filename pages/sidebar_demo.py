@@ -52,5 +52,5 @@ from dash import dcc, html
 sidebar = [
     html.H3("Filters"),
     dcc.DatePickerRange(className="my-3"),
-    dbc.Button("Reset filters", className="reset_button my-3"),
+    dbc.Button("Reset filters", id="reset_filters", className="reset_button my-3"),
 ]

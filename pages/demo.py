@@ -27,6 +27,7 @@ layout = dbc.Container(
                     id="demo_samples_table",
                     page_size=5,
                 ),
+                className="mb-4",
             ),
         ),
         dbc.Row(
