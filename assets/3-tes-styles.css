@@ -14,7 +14,8 @@
 button,
 input[type="submit"],
 input[type="reset"],
-input[type="button"] {
+input[type="button"],
+.reset_button {
     background-color: rgba(0, 0, 0, 0);
     color: black;
 }

@@ -15,7 +15,7 @@ from dash import dash_table, dcc, html
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
-from scope.global_vars import df, meta_df
+from scope.global_vars import samples_csv, samples_df, species_csv, species_df
 
 logger = logging.getLogger(__name__)
 # define some paths to use
@@ -23,23 +23,23 @@ script_path = Path(__file__).parent.absolute()
 data_path = script_path.parent / "data"
 
 
-def get_sample_df() -> pd.DataFrame:
+def get_samples_df() -> pd.DataFrame:
     """return the sample data frame generating if necessary"""
-    global df
-    if df is None:
+    global samples_df
+    if samples_df is None:
         logger.debug("reading sample data")
-        df = pd.read_csv(data_path / "metadata.csv")
-        df = longlat(df)
-    return df
+        samples_df = pd.read_csv(data_path / samples_csv)
+        samples_df = longlat(samples_df)
+    return samples_df
 
 
 def get_species_df() -> pd.DataFrame:
     """return the data frame generating if necessary"""
-    global meta_df
-    if meta_df is None:
+    global species_df
+    if species_df is None:
         logger.debug("reading second sample data")
-        meta_df = pd.read_csv(data_path / "sample.csv")
-    return meta_df
+        species_df = pd.read_csv(data_path / species_csv)
+    return species_df
 
 
 def figure_from_df(this_df) -> Figure:
@@ -50,7 +50,7 @@ def figure_from_df(this_df) -> Figure:
         lon="Longitude",
         hover_name="SEQID",
         hover_data="Site name",
-        custom_data="SEQID"
+        custom_data="SEQID",
     )
     fig.update_layout(mapbox_style="open-street-map")
     fig.update_layout(clickmode="event+select")
