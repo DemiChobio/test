@@ -32,10 +32,6 @@
 # 1. Libraries/Modules
 # -------------------------------------------
 
-# 1.0. Logging -------------------
-# import logging
-# log = logging.getLogger(__name__)
-
 import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
@@ -43,6 +39,12 @@ from dash import dcc, html
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
+from utils.functions import get_samples_df
+
+# 1.0. Logging -------------------
+# import logging
+# log = logging.getLogger(__name__)
+
 
 # -------------------------------------------
 # 2. Homepage sidebar
@@ -51,6 +53,11 @@ from dash import dcc, html
 # 2.1. Homepage sidebar -----------------
 sidebar = [
     html.H3("Filters"),
-    dcc.DatePickerRange(className="my-3"),
+    dcc.DatePickerRange(
+        id="date_picker",
+        className="my-3",
+        start_date=get_samples_df()["Collection date"].min(),
+        end_date=get_samples_df()["Collection date"].max(),
+    ),
     dbc.Button("Reset filters", id="reset_filters", className="reset_button my-3"),
 ]

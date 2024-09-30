@@ -19,6 +19,7 @@ from utils.functions import (
     get_species_df,
     parse_contents,
     records_from_df,
+    update_date_column
 )
 
 cbmanager = CallbackManager()
@@ -38,6 +39,7 @@ logger = logging.getLogger(__name__)
 def update_demo_samples_table(df_json, seqid):
     """define what happens when the demo samples data is changed"""
     df = pd.read_json(io.StringIO(df_json))
+    df = update_date_column(df)
     if seqid != "":
         df = df[df["SEQID"] == seqid]
 
