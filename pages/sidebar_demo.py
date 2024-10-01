@@ -32,7 +32,6 @@
 # 1. Libraries/Modules
 # -------------------------------------------
 
-import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
 from dash import dcc, html
@@ -60,6 +59,6 @@ sidebar = [
         max_date_allowed=get_samples_df_with_date()["date"].max(),
         start_date=get_samples_df_with_date()["date"].min(),
         end_date=get_samples_df_with_date()["date"].max(),
-        display_format="D/M/YYYY"
+        display_format="D/M/YYYY",
     ),
 ]
