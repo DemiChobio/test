@@ -98,9 +98,9 @@ def update_demo_species_data(df_json, seqid):
     State("date_picker", "end_date"),
     prevent_initial_call=True,
 )
-def display_click_data_sample(clickData, n_clicks, start_date, end_date) -> Any:
+def display_click_data_sample(clickData, _n_clicks, start_date, end_date) -> Any:
     """define what happens when the map on the demo page is clicked"""
-    if clickData is None and n_clicks is None:
+    if clickData is None:
         raise PreventUpdate
     if ctx.triggered_id == "demo_map_graph":
         return clickData["points"][0]["customdata"][0], start_date, end_date

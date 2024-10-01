@@ -41,14 +41,24 @@ layout = dbc.Container(
             ),
         ),
         dbc.Row(
-            dbc.Col(
-                html.Button(
-                    "Download Workbook",
-                    id="btn_download",
-                    className="mx-2 mt-3 mb-5",
-                    n_clicks=0,
+            [
+                dbc.Col(
+                    html.Button(
+                        "Download Workbook",
+                        id="btn_download",
+                        className="mx-2 mt-3 mb-5",
+                        n_clicks=0,
+                    ),
                 ),
-            ),
+                dbc.Col(
+                    dbc.Button(
+                        "Reset filters",
+                        id="reset_filters",
+                        className="reset_button my-3",
+                        n_clicks=0,
+                    ),
+                ),
+            ]
         ),
         dcc.Download(id="download_workbook"),
         footer(),
