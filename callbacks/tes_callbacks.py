@@ -2,6 +2,7 @@
 """callbacks used in the TES app"""
 import io
 import logging
+import tempfile
 from collections.abc import Hashable
 from datetime import datetime as dt
 from typing import Any
@@ -110,34 +111,32 @@ def display_click_data_sample(clickData, n_clicks, start_date, end_date) -> Any:
     )
 
 
-## working up to here
+# define the name of the download file
+download_file = "tes_demo.xlsx"
 
 
 # download button for sample table
 @cbmanager.callback(
-    Output("download_dataframe_csv_sample", "data"),
-    Input("btn_csv_sample", "n_clicks"),
+    Output("download_workbook", "data"),
+    Input("btn_download", "n_clicks"),
     prevent_initial_call=True,
 )
-def button_1_pressed(n_clicks) -> Any:
-    """download the first table when the button is pressed"""
+def download_workbook_pressed(n_clicks) -> Any:
+    """download the demo data into an Excel workbook"""
     if n_clicks == 0:
         raise PreventUpdate
-    logger.debug("button CSV table 1 pressed")
-    return dcc.send_data_frame(get_samples_df().to_csv, "sample_df.csv")
+
+    # write the demo data out to a temporary file so that it can be downloaded
+    with tempfile.TemporaryDirectory() as tmpdir:
+        download_path = f"{tmpdir}/{download_file}"
+        with pd.ExcelWriter(download_path) as writer:
+            df = get_samples_df().drop("date", axis=1)
+            df.to_excel(writer, sheet_name="samples")
+            get_species_df().to_excel(writer, sheet_name="species")
+        return dcc.send_file(download_path)
 
 
-@cbmanager.callback(
-    Output("download_dataframe_csv", "data"),
-    Input("btn_csv", "n_clicks"),
-    prevent_initial_call=True,
-)
-def button_2_pressed(n_clicks) -> dict[str, Any | None]:
-    """download the first table when the button is pressed"""
-    if n_clicks == 0:
-        raise PreventUpdate
-    logger.debug("button CSV table 2 pressed")
-    return dcc.send_data_frame(get_species_df().to_csv, "MetaData_df.csv")
+### working up to here
 
 
 @cbmanager.callback(
@@ -159,15 +158,6 @@ def update_output(list_of_contents, list_of_names, list_of_dates) -> list[Div]:
     ]
 
 
-@cbmanager.callback(
-    Output("output-data-upload", "children"),
-    Input("data-page", "data"),
-)
-def update_data_page(page_data) -> Any:
-    """update the data page"""
-    return page_data
-
-
 # callback for species table
 @cbmanager.callback(
     Output("species", "data"),
@@ -182,7 +172,6 @@ def display_click_data_species(clickData) -> list[dict[Hashable, Any]]:
     clicked_seqid = clickData["points"][0]["customdata"][0]
     col = [clicked_seqid, "Species", "Fish code", "GB Accession"]
     df1 = pd.DataFrame(get_species_df(), columns=col)
-    # Return df1 as list of records (list of dictionaries)
     return records_from_df(df1), columns_from_df(df1)
 
 
@@ -216,4 +205,3 @@ def update_map_table_clicked(active_cell):
     matching_samples = list(new_df[(new_df.astype(int) > 0).all(1)].columns)
     new_samples_df = sample_df[sample_df["SEQID"].isin(matching_samples)]
     return figure_from_df(new_samples_df)
-    # records_from_df(new_samples_df),
