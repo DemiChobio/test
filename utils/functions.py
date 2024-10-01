@@ -26,7 +26,7 @@ data_path = script_path.parent / "data"
 def update_date_column(df: pd.DataFrame) -> pd.DataFrame:
     """While moving a dataframe around it is necessary to reset the type of the date
     column"""
-    df["Collection date"] = pd.to_datetime(df["Collection date"], dayfirst=True)
+    df["date"] = pd.to_datetime(df["Collection date"], dayfirst=True)
     return df
 
 
@@ -37,9 +37,13 @@ def get_samples_df() -> pd.DataFrame:
         logger.debug("reading sample data")
         samples_df = pd.read_csv(data_path / samples_csv)
         samples_df = longlat(samples_df)
-        samples_df = update_date_column(samples_df)
     return samples_df
 
+def get_samples_df_with_date() -> pd.DataFrame:
+    """return a version of the samples data frame with a date column"""
+    df = get_samples_df()
+    update_date_column(df)
+    return df
 
 def get_species_df() -> pd.DataFrame:
     """return the data frame generating if necessary"""

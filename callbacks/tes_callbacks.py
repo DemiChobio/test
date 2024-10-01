@@ -3,6 +3,7 @@
 import io
 import logging
 from collections.abc import Hashable
+from datetime import datetime as dt
 from typing import Any
 
 import pandas as pd
@@ -19,7 +20,7 @@ from utils.functions import (
     get_species_df,
     parse_contents,
     records_from_df,
-    update_date_column
+    update_date_column,
 )
 
 cbmanager = CallbackManager()
@@ -35,11 +36,23 @@ logger = logging.getLogger(__name__)
     Output("demo_samples_table", "data"),
     Input("demo_samples", "data"),
     Input("demo_sample_selected", "data"),
+    Input("date_picker", "start_date"),
+    Input("date_picker", "end_date"),
 )
-def update_demo_samples_table(df_json, seqid):
+def update_demo_samples_table(df_json, seqid, start_date, end_date):
     """define what happens when the demo samples data is changed"""
     df = pd.read_json(io.StringIO(df_json))
+
+    # add the date column
     df = update_date_column(df)
+
+    # filter by date
+    start = dt.fromisoformat(start_date)
+    end = dt.fromisoformat(end_date)
+    df = df[(df["date"] >= start) & (df["date"] <= end)]
+    df = df.drop("date", axis=1)
+
+    # filter by sample if given
     if seqid != "":
         df = df[df["SEQID"] == seqid]
 
@@ -87,7 +100,9 @@ def display_click_data_sample(clickData, n_clicks) -> Any:
         return clickData["points"][0]["customdata"][0]
     return ""
 
+
 ## working up to here
+
 
 # download button for sample table
 @cbmanager.callback(

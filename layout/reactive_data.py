@@ -47,7 +47,7 @@ rdata = html.Div(
         dcc.Store(id="window-height"),
         # Add extra reactive data stores below this line [do not delete this line]
         # define data stores for the various tables and maps
-        dcc.Store(id="demo_samples", data=get_samples_df().to_json(date_format="iso")),
+        dcc.Store(id="demo_samples", data=get_samples_df().to_json()),
         dcc.Store(id="demo_species", data=get_species_df().to_json()),
         dcc.Store(id="demo_sample_selected", data="")
     ]
