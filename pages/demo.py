@@ -50,17 +50,10 @@ layout = dbc.Container(
                         n_clicks=0,
                     ),
                 ),
-                dbc.Col(
-                    dbc.Button(
-                        "Reset filters",
-                        id="reset_filters",
-                        className="reset_button my-3",
-                        n_clicks=0,
-                    ),
-                ),
             ]
         ),
         dcc.Download(id="download_workbook"),
+        dcc.Store(id="reset_clicks", data=0),
         footer(),
     ],
 )

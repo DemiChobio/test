@@ -93,7 +93,7 @@ def update_demo_species_data(df_json, seqid):
     Output("date_picker", "start_date"),
     Output("date_picker", "end_date"),
     Input("demo_map_graph", "clickData"),
-    Input("reset_filters", "n_clicks"),
+    Input("reset_clicks", "data"),
     State("date_picker", "start_date"),
     State("date_picker", "end_date"),
     prevent_initial_call=True,
@@ -109,6 +109,12 @@ def display_click_data_sample(clickData, _n_clicks, start_date, end_date) -> Any
         get_samples_df_with_date()["date"].min(),
         get_samples_df_with_date()["date"].max(),
     )
+
+
+@cbmanager.callback(Output("reset_clicks", "data"), Input("reset_filters", "n_clicks"))
+def reset_pressed(n_clicks):
+    """deal with the reset button being pressed"""
+    return n_clicks
 
 
 # define the name of the download file

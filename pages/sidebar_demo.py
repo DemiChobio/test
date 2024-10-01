@@ -61,4 +61,10 @@ sidebar = [
         end_date=get_samples_df_with_date()["date"].max(),
         display_format="D/M/YYYY",
     ),
+    html.Button(
+        "Reset filters",
+        id="reset_filters",
+        className="my-3",
+        n_clicks=0,
+    ),
 ]
