@@ -17,6 +17,7 @@ from utils.functions import (
     columns_from_df,
     figure_from_df,
     get_samples_df,
+    get_samples_df_with_date,
     get_species_df,
     parse_contents,
     records_from_df,
@@ -88,17 +89,25 @@ def update_demo_species_data(df_json, seqid):
 
 @cbmanager.callback(
     Output("demo_sample_selected", "data"),
+    Output("date_picker", "start_date"),
+    Output("date_picker", "end_date"),
     Input("demo_map_graph", "clickData"),
     Input("reset_filters", "n_clicks"),
+    State("date_picker", "start_date"),
+    State("date_picker", "end_date"),
     prevent_initial_call=True,
 )
-def display_click_data_sample(clickData, n_clicks) -> Any:
+def display_click_data_sample(clickData, n_clicks, start_date, end_date) -> Any:
     """define what happens when the map on the demo page is clicked"""
     if clickData is None and n_clicks is None:
         raise PreventUpdate
     if ctx.triggered_id == "demo_map_graph":
-        return clickData["points"][0]["customdata"][0]
-    return ""
+        return clickData["points"][0]["customdata"][0], start_date, end_date
+    return (
+        "",
+        get_samples_df_with_date()["date"].min(),
+        get_samples_df_with_date()["date"].max(),
+    )
 
 
 ## working up to here
