@@ -25,10 +25,13 @@
 # - Last update date: 16/12/2021
 # Copyright: CSIRO 2021
 
+
 # 1. Libraries --------------------------
 import logging
 
 from dash import dcc, html
+
+from utils.functions import get_samples_df, get_species_df
 
 log = logging.getLogger(__name__)
 
@@ -43,8 +46,9 @@ rdata = html.Div(
         # Reactive window height
         dcc.Store(id="window-height"),
         # Add extra reactive data stores below this line [do not delete this line]
-
-        # define a data store used to hold data uploaded on one page and used in another
-        dcc.Store(id="data-page"),
+        # define data stores for the various tables and maps
+        dcc.Store(id="demo_samples", data=get_samples_df().to_json()),
+        dcc.Store(id="demo_species", data=get_species_df().to_json()),
+        dcc.Store(id="demo_sample_selected", data="")
     ]
 )

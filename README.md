@@ -231,7 +231,7 @@ Refer to the documentation for confirmation.
 
 If the rsconnect directory containing the saved deployment data file exists, this will used by `rsconnect deploy` going forwards.
 
-If you want to update an existing deployment but don't have the saved deployment data, you need to provide the app's numeric ID or GUID on the command line. You need to be the owner or a collaborater for this to work, e.g.
+If you want to update an existing deployment but don't have the saved deployment data, you need to provide the app's numeric ID or GUID on the command line. You need to be the owner or a collaborator for this to work, e.g.
 
 ```
 rsconnect deploy dash -n rconnect --entrypoint app:app ../<app-directory> \
