@@ -31,7 +31,7 @@ import logging
 
 from dash import dcc, html
 
-from utils.functions import get_samples_df, get_species_df
+from utils.functions import get_locations_df, get_species_df
 
 log = logging.getLogger(__name__)
 
@@ -47,8 +47,8 @@ rdata = html.Div(
         dcc.Store(id="window-height"),
         # Add extra reactive data stores below this line [do not delete this line]
         # define data stores for the various tables and maps
-        dcc.Store(id="demo_samples", data=get_samples_df().to_json()),
+        dcc.Store(id="demo_locations", data=get_locations_df().to_json()),
         dcc.Store(id="demo_species", data=get_species_df().to_json()),
-        dcc.Store(id="demo_sample_selected", data="")
+        dcc.Store(id="demo_location_selected", data="")
     ]
 )
