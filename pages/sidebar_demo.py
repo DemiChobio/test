@@ -38,7 +38,7 @@ from dash import dcc, html
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
-from utils.functions import get_samples_df_with_date
+from utils.functions import get_locations_df_with_date
 
 # 1.0. Logging -------------------
 # import logging
@@ -55,10 +55,10 @@ sidebar = [
     dcc.DatePickerRange(
         id="date_picker",
         className="my-3",
-        min_date_allowed=get_samples_df_with_date()["date"].min(),
-        max_date_allowed=get_samples_df_with_date()["date"].max(),
-        start_date=get_samples_df_with_date()["date"].min(),
-        end_date=get_samples_df_with_date()["date"].max(),
+        min_date_allowed=get_locations_df_with_date()["date"].min(),
+        max_date_allowed=get_locations_df_with_date()["date"].max(),
+        start_date=get_locations_df_with_date()["date"].min(),
+        end_date=get_locations_df_with_date()["date"].max(),
         display_format="D/M/YYYY",
     ),
     html.Button(

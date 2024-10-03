@@ -24,11 +24,23 @@ layout = dbc.Container(
             dbc.Col(
                 # Add the output table below the map graph
                 dash_table.DataTable(
-                    id="demo_samples_table",
+                    id="demo_locations_table",
                     page_size=5,
                 ),
                 className="mb-4",
             ),
+        ),
+        dbc.Row(
+            [
+                dbc.Col(
+                    html.Button(
+                        "Download locations CSV",
+                        id="btn_download_locations",
+                        className="mx-2 mt-3 mb-5",
+                        n_clicks=0,
+                    ),
+                ),
+            ]
         ),
         dbc.Row(
             dbc.Col(
@@ -44,15 +56,16 @@ layout = dbc.Container(
             [
                 dbc.Col(
                     html.Button(
-                        "Download Workbook",
-                        id="btn_download",
+                        "Download species CSV",
+                        id="btn_download_species",
                         className="mx-2 mt-3 mb-5",
                         n_clicks=0,
                     ),
                 ),
             ]
         ),
-        dcc.Download(id="download_workbook"),
+        dcc.Download(id="download_locations"),
+        dcc.Download(id="download_species"),
         dcc.Store(id="reset_clicks", data=0),
         footer(),
     ],

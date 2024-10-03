@@ -64,7 +64,7 @@ event = {"event": "click", "props": ["srcElement.className", "srcElement.innerTe
 # Add global definitions here
 
 # define the two data frames used in this demo
-samples_df = None
+locations_df = None
 species_df = None
-samples_csv = "samples.csv"
+locations_csv = "locations.csv"
 species_csv = "species.csv"

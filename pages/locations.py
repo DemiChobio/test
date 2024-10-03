@@ -11,7 +11,7 @@ dash.register_page(__name__, title=gv.APP_NAME, path="/data", order=2)
 
 layout = html.Div(
     [
-        dbc.Row(dbc.Col(html.H3("Samples data", className="text-center"))),
+        dbc.Row(dbc.Col(html.H3("locations data", className="text-center"))),
         # with with an upload section
         dbc.Row(
             dbc.Col(

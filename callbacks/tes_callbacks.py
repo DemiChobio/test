@@ -17,8 +17,8 @@ from callbacks.callback_manager import CallbackManager
 from utils.functions import (
     columns_from_df,
     figure_from_df,
-    get_samples_df,
-    get_samples_df_with_date,
+    get_locations_df,
+    get_locations_df_with_date,
     get_species_df,
     parse_contents,
     records_from_df,
@@ -34,15 +34,15 @@ logger = logging.getLogger(__name__)
 
 # update demo tables and maps when data changes
 @cbmanager.callback(
-    Output("demo_samples_table", "columns"),
-    Output("demo_samples_table", "data"),
-    Input("demo_samples", "data"),
-    Input("demo_sample_selected", "data"),
+    Output("demo_locations_table", "columns"),
+    Output("demo_locations_table", "data"),
+    Input("demo_locations", "data"),
+    Input("demo_location_selected", "data"),
     Input("date_picker", "start_date"),
     Input("date_picker", "end_date"),
 )
-def update_demo_samples_table(df_json, seqid, start_date, end_date):
-    """define what happens when the demo samples data is changed"""
+def update_demo_locations_table(df_json, seqid, start_date, end_date):
+    """define what happens when the demo locations data is changed"""
     df = pd.read_json(io.StringIO(df_json))
 
     # add the date column
@@ -54,7 +54,7 @@ def update_demo_samples_table(df_json, seqid, start_date, end_date):
     df = df[(df["date"] >= start) & (df["date"] <= end)]
     df = df.drop("date", axis=1)
 
-    # filter by sample if given
+    # filter by location if given
     if seqid != "":
         df = df[df["SEQID"] == seqid]
 
@@ -63,10 +63,10 @@ def update_demo_samples_table(df_json, seqid, start_date, end_date):
 
 @cbmanager.callback(
     Output("demo_map_graph", "figure"),
-    Input("demo_samples", "data"),
+    Input("demo_locations", "data"),
 )
 def update_demo_map_graph(df_json):
-    """define what happens to the demo map when the demo samples data is changed"""
+    """define what happens to the demo map when the demo locations data is changed"""
     df = pd.read_json(io.StringIO(df_json))
     return figure_from_df(df)
 
@@ -75,7 +75,7 @@ def update_demo_map_graph(df_json):
     Output("demo_species_table", "columns"),
     Output("demo_species_table", "data"),
     Input("demo_species", "data"),
-    Input("demo_sample_selected", "data"),
+    Input("demo_location_selected", "data"),
 )
 def update_demo_species_data(df_json, seqid):
     """define what happens when the demo species data is changed"""
@@ -89,7 +89,7 @@ def update_demo_species_data(df_json, seqid):
 
 
 @cbmanager.callback(
-    Output("demo_sample_selected", "data"),
+    Output("demo_location_selected", "data"),
     Output("date_picker", "start_date"),
     Output("date_picker", "end_date"),
     Input("demo_map_graph", "clickData"),
@@ -98,7 +98,7 @@ def update_demo_species_data(df_json, seqid):
     State("date_picker", "end_date"),
     prevent_initial_call=True,
 )
-def display_click_data_sample(clickData, _n_clicks, start_date, end_date) -> Any:
+def display_click_data_location(clickData, _n_clicks, start_date, end_date) -> Any:
     """define what happens when the map on the demo page is clicked"""
     if clickData is None:
         raise PreventUpdate
@@ -106,8 +106,8 @@ def display_click_data_sample(clickData, _n_clicks, start_date, end_date) -> Any
         return clickData["points"][0]["customdata"][0], start_date, end_date
     return (
         "",
-        get_samples_df_with_date()["date"].min(),
-        get_samples_df_with_date()["date"].max(),
+        get_locations_df_with_date()["date"].min(),
+        get_locations_df_with_date()["date"].max(),
     )
 
 
@@ -117,29 +117,34 @@ def reset_pressed(n_clicks):
     return n_clicks
 
 
-# define the name of the download file
-download_file = "tes_demo.xlsx"
-
-
-# download button for sample table
+# download button for location table
 @cbmanager.callback(
-    Output("download_workbook", "data"),
-    Input("btn_download", "n_clicks"),
+    Output("download_locations", "data"),
+    Input("btn_download_locations", "n_clicks"),
     prevent_initial_call=True,
 )
-def download_workbook_pressed(n_clicks) -> Any:
+def download_locations_pressed(n_clicks) -> Any:
     """download the demo data into an Excel workbook"""
     if n_clicks == 0:
         raise PreventUpdate
+    df = get_locations_df().drop("date", axis=1)
 
-    # write the demo data out to a temporary file so that it can be downloaded
-    with tempfile.TemporaryDirectory() as tmpdir:
-        download_path = f"{tmpdir}/{download_file}"
-        with pd.ExcelWriter(download_path) as writer:
-            df = get_samples_df().drop("date", axis=1)
-            df.to_excel(writer, sheet_name="samples")
-            get_species_df().to_excel(writer, sheet_name="species")
-        return dcc.send_file(download_path)
+    return dcc.send_data_frame(df.to_csv, "locations_demo.csv")
+
+
+# download button for species table
+@cbmanager.callback(
+    Output("download_species", "data"),
+    Input("btn_download_species", "n_clicks"),
+    prevent_initial_call=True,
+)
+def download_species_pressed(n_clicks) -> Any:
+    """download the demo data into an Excel workbook"""
+    if n_clicks == 0:
+        raise PreventUpdate
+    df = get_species_df()
+
+    return dcc.send_data_frame(df.to_csv, "species_demo.csv")
 
 
 ### working up to here
@@ -187,27 +192,27 @@ threshold = 0
 
 @cbmanager.callback(
     Output("map-graph", "figure"),
-    # Output("sample_table", "data"),
+    # Output("location_table", "data"),
     Input("species", "active_cell"),
     prevent_initial_call=True,
 )
 def update_map_table_clicked(active_cell):
     """Update the map when the species table is clicked. We want to show the data where
-    the species is present. That is the samples where the number of reads is greater than
+    the species is present. That is the locations where the number of reads is greater than
     a threshold."""
     if active_cell is None:
         raise PreventUpdate
 
     # get the species clicked
     species_df = get_species_df()
-    sample_df = get_samples_df()
+    location_df = get_locations_df()
     species_row = species_df.iloc[[active_cell["row"]]]
 
-    # get just the sample columns
-    sample_cols = [col for col in species_row.columns if col.startswith("SE")]
+    # get just the location columns
+    location_cols = [col for col in species_row.columns if col.startswith("SE")]
 
-    # get the samples above the threshold
-    new_df = pd.DataFrame(species_row, columns=sample_cols)
-    matching_samples = list(new_df[(new_df.astype(int) > 0).all(1)].columns)
-    new_samples_df = sample_df[sample_df["SEQID"].isin(matching_samples)]
-    return figure_from_df(new_samples_df)
+    # get the locations above the threshold
+    new_df = pd.DataFrame(species_row, columns=location_cols)
+    matching_locations = list(new_df[(new_df.astype(int) > 0).all(1)].columns)
+    new_locations_df = location_df[location_df["SEQID"].isin(matching_locations)]
+    return figure_from_df(new_locations_df)

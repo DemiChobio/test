@@ -15,7 +15,7 @@ from dash import dash_table, dcc, html
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
-from scope.global_vars import samples_csv, samples_df, species_csv, species_df
+from scope.global_vars import locations_csv, locations_df, species_csv, species_df
 
 logger = logging.getLogger(__name__)
 # define some paths to use
@@ -30,18 +30,18 @@ def update_date_column(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def get_samples_df() -> pd.DataFrame:
-    """return the sample data frame generating if necessary"""
-    global samples_df
-    if samples_df is None:
-        logger.debug("reading sample data")
-        samples_df = pd.read_csv(data_path / samples_csv)
-        samples_df = longlat(samples_df)
-    return samples_df
+def get_locations_df() -> pd.DataFrame:
+    """return the location data frame generating if necessary"""
+    global locations_df
+    if locations_df is None:
+        logger.debug("reading location data")
+        locations_df = pd.read_csv(data_path / locations_csv)
+        locations_df = longlat(locations_df)
+    return locations_df
 
-def get_samples_df_with_date() -> pd.DataFrame:
-    """return a version of the samples data frame with a date column"""
-    df = get_samples_df()
+def get_locations_df_with_date() -> pd.DataFrame:
+    """return a version of the locations data frame with a date column"""
+    df = get_locations_df()
     update_date_column(df)
     return df
 
@@ -49,7 +49,7 @@ def get_species_df() -> pd.DataFrame:
     """return the data frame generating if necessary"""
     global species_df
     if species_df is None:
-        logger.debug("reading second sample data")
+        logger.debug("reading second location data")
         species_df = pd.read_csv(data_path / species_csv)
     return species_df
 
