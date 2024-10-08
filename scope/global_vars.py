@@ -26,7 +26,7 @@ from scope import sys_path
 
 # 2.1. App design ---------------------------
 APP_NAME = "TES app"
-SIDEBAR_WIDTH = 380
+SIDEBAR_WIDTH = 330
 
 # 2.2. Colour palettes ----------------------
 # CSIRO palette: Blueberry, Light teal, Teal, Light mint, Plum, Lavender, Dark Fuchsia,

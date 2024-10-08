@@ -2,15 +2,17 @@
 
 import dash
 import dash_bootstrap_components as dbc
-from dash import dcc, html
+from dash import dcc
 
 from scope import global_vars as gv
 from utils.functions import figure_from_df, footer, get_locations_df
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/map", order=3)
 
-layout = html.Div(
-    [
+layout = dbc.Container(
+    fluid=True,
+    style={"min-height": "90vh"},
+    children=[
         dbc.Row(
             dbc.Col(
                 dcc.Graph(
@@ -21,5 +23,5 @@ layout = html.Div(
             ),
         ),
         footer(),
-    ]
+    ],
 )

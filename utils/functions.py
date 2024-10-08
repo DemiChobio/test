@@ -39,11 +39,13 @@ def get_locations_df() -> pd.DataFrame:
         locations_df = longlat(locations_df)
     return locations_df
 
+
 def get_locations_df_with_date() -> pd.DataFrame:
     """return a version of the locations data frame with a date column"""
     df = get_locations_df()
     update_date_column(df)
     return df
+
 
 def get_species_df() -> pd.DataFrame:
     """return the data frame generating if necessary"""
@@ -162,10 +164,9 @@ def footer() -> dbc.Row:
     """define a footer to appear in the app which shows the version"""
     return dbc.Row(
         dbc.Col(
-            html.Footer(
-                className="footer",
+            html.Div(
                 children=html.Div(
-                    className="float-right",
+                    className="position-absolute bottom-0 end-0 fs-5",
                     children="Version 0.2.6",
                 ),
             ),

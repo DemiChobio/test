@@ -2,7 +2,6 @@
 """callbacks used in the TES app"""
 import io
 import logging
-import tempfile
 from collections.abc import Hashable
 from datetime import datetime as dt
 from typing import Any

@@ -54,7 +54,7 @@ sidebar = [
     html.H3("Filters"),
     dcc.DatePickerRange(
         id="date_picker",
-        className="my-3",
+        className="my-3 mx-0 px-0",
         min_date_allowed=get_locations_df_with_date()["date"].min(),
         max_date_allowed=get_locations_df_with_date()["date"].max(),
         start_date=get_locations_df_with_date()["date"].min(),
