@@ -47,8 +47,13 @@ rdata = html.Div(
         dcc.Store(id="window-height"),
         # Add extra reactive data stores below this line [do not delete this line]
         # define data stores for the various tables and maps
+        # the demo data is global so can be accessed from memory
         dcc.Store(id="demo_locations", data=get_locations_df().to_json()),
         dcc.Store(id="demo_species", data=get_species_df().to_json()),
-        dcc.Store(id="demo_location_selected", data="")
+        # other data depends on a user.  Use local storage so it persists.
+        dcc.Store(id="demo_location_selected", data="", storage_type="local"),
+        dcc.Store(id="locations", storage_type="local"),
+        dcc.Store(id="species", storage_type="local"),
+        dcc.Store(id="location_selected", data="", storage_type="local")
     ]
 )

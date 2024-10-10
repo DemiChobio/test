@@ -32,6 +32,8 @@
 # 1. Libraries/Modules
 # -------------------------------------------
 
+from utils.functions import get_sidebar
+
 # 1.0. Logging -------------------
 # import logging
 # log = logging.getLogger(__name__)
@@ -42,9 +44,15 @@
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
 
+# 1.0. Logging -------------------
+# import logging
+# log = logging.getLogger(__name__)
+
+
 # -------------------------------------------
 # 2. Homepage sidebar
 # -------------------------------------------
 
+
 # 2.1. Homepage sidebar -----------------
-sidebar_rep = "demo"
+sidebar = get_sidebar("locations", None)

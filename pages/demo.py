@@ -68,6 +68,6 @@ layout = dbc.Container(
         footer(),
         dcc.Download(id="download_locations"),
         dcc.Download(id="download_species"),
-        dcc.Store(id="reset_clicks", data=0),
+        dcc.Store(id="demo_reset_clicks", data=0),
     ],
 )

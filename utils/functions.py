@@ -1,23 +1,24 @@
 """define some functions to be used in other parts of the app"""
 
 import base64
-import datetime
 import io
 import logging
+from datetime import datetime as dt
 from pathlib import Path
 from typing import Any, List
-from venv import logger
 
 import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
-from dash import dash_table, dcc, html
+from dash import dcc, html
+from dash.exceptions import PreventUpdate
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
 from scope.global_vars import locations_csv, locations_df, species_csv, species_df
 
 logger = logging.getLogger(__name__)
+
 # define some paths to use
 script_path = Path(__file__).parent.absolute()
 data_path = script_path.parent / "data"
@@ -111,13 +112,14 @@ def longlat(this_df) -> pd.DataFrame:
 
 
 # def for upload file
-def parse_contents(contents, filename, date) -> html.Div:
+def parse_contents(contents, filename):
     """parse the contents of an uploaded file"""
     logger.debug("Parsing input contents")
 
     content_string = contents.split(",")[1]
 
     decoded = base64.b64decode(content_string)
+    df_upload = None
     try:
         if "csv" in filename:
             # Assume that the user uploaded a CSV file
@@ -125,39 +127,12 @@ def parse_contents(contents, filename, date) -> html.Div:
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
             df_upload = pd.read_excel(io.BytesIO(decoded))
+    # TODO: more comprehensive error handling
     except OSError as e:
-        print(e)
-        return html.Div(["There was an error processing this file."])
-
-    return_value = html.Div(
-        children=[
-            html.H5(filename),
-            html.H6(datetime.datetime.fromtimestamp(date)),
-            dash_table.DataTable(
-                df_upload.to_dict("records"),
-                # [{"name": i, "id": i} for i in df.columns],
-                page_size=5,
-            ),
-        ]
-    )
-
-    # only include a map if there is a SEQID column
-    if "SEQID" in df_upload.columns:
-        return_value.children.append(
-            dcc.Graph(
-                id="map-graph_upload",
-                figure=px.scatter_mapbox(
-                    df_upload,
-                    lat="Latitude",
-                    lon="Longitude",
-                    hover_name="SEQID",
-                    zoom=3,
-                    height=600,
-                    mapbox_style="open-street-map",
-                ),
-            ),
-        )
-    return return_value
+        logger.error(e)
+        return None
+    # TODO: data validation
+    return df_upload
 
 
 def footer() -> dbc.Row:
@@ -172,3 +147,69 @@ def footer() -> dbc.Row:
             ),
         )
     )
+
+
+def get_sidebar(prefix, df):
+    """create a sidebar with the prefix used for id"""
+    if df is None:
+        min_date_allowed = None
+        max_date_allowed = None
+        start_date = None
+        end_date = None
+    else:
+        min_date_allowed = df["date"].min()
+        max_date_allowed = df["date"].max()
+        start_date = df["date"].min()
+        end_date = df["date"].max()
+    return [
+        html.H3("Filters"),
+        dcc.DatePickerRange(
+            id=f"{prefix}_date_picker",
+            className="my-3 mx-0 px-0",
+            min_date_allowed=min_date_allowed,
+            max_date_allowed=max_date_allowed,
+            start_date=start_date,
+            end_date=end_date,
+            display_format="D/M/YYYY",
+        ),
+        html.Button(
+            "Reset filters",
+            id=f"{prefix}_reset_filters",
+            className="my-3",
+            n_clicks=0,
+        ),
+    ]
+
+
+def update_a_locations_table(df_json, seqid, start_date, end_date):
+    """define what happens when the locations data is changed"""
+    if df_json is None:
+        raise PreventUpdate
+    df = pd.read_json(io.StringIO(df_json))
+
+    # add the date column
+    df = update_date_column(df)
+
+    # filter by date
+    if start_date is not None and end_date is not None:
+        start = dt.fromisoformat(start_date)
+        end = dt.fromisoformat(end_date)
+        df = df[(df["date"] >= start) & (df["date"] <= end)]
+        df = df.drop("date", axis=1)
+
+    # filter by location if given
+    if seqid != "":
+        df = df[df["SEQID"] == seqid]
+
+    return columns_from_df(df), records_from_df(df)
+
+
+def update_species_data(df_json, seqid):
+    """define what happens when the demo species data is changed"""
+    df = pd.read_json(io.StringIO(df_json))
+
+    if seqid != "":
+        col = ["Species", "Fish code", "GB Accession", seqid]
+        df = pd.DataFrame(df, columns=col)
+
+    return columns_from_df(df), records_from_df(df)
