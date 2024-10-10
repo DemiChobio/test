@@ -66,6 +66,20 @@ def update_locations_locations_table(seqid, start_date, end_date, _timestamp, df
 
 
 @cbmanager.callback(
+    Output("species_locations_table", "columns"),
+    Output("species_locations_table", "data"),
+    Input("location_selected", "data"),
+    Input("locations_date_picker", "start_date"),
+    Input("locations_date_picker", "end_date"),
+    Input("locations", "modified_timestamp"),
+    State("locations", "data"),
+)
+def update_species_locations_table(seqid, start_date, end_date, _timestamp, df_json):
+    """define what happens when the demo locations data is changed"""
+    return update_a_locations_table(df_json, seqid, start_date, end_date)
+
+
+@cbmanager.callback(
     Output("demo_map_graph", "figure"),
     Input("demo_locations", "data"),
 )
@@ -81,7 +95,20 @@ def update_demo_map_graph(df_json):
     State("locations", "data"),
 )
 def update_locations_map_graph(_timestamp, df_json):
-    """define what happens to the demo map when the demo locations data is changed"""
+    """define what happens to the locations map when the demo locations data is changed"""
+    if df_json is None:
+        raise PreventUpdate
+    df = pd.read_json(io.StringIO(df_json))
+    return figure_from_df(df)
+
+
+@cbmanager.callback(
+    Output("species_map_graph", "figure"),
+    Input("locations", "modified_timestamp"),
+    State("locations", "data"),
+)
+def update_species_map_graph(_timestamp, df_json):
+    """define what happens to the species map when the demo locations data is changed"""
     if df_json is None:
         raise PreventUpdate
     df = pd.read_json(io.StringIO(df_json))
@@ -108,6 +135,21 @@ def update_demo_species_data(df_json, seqid):
     prevent_initial_call=True,
 )
 def update_locations_species_data(seqid, _timestamp, df_json):
+    """define what happens when the demo species data is changed"""
+    if df_json is None:
+        raise PreventUpdate
+    return update_species_data(df_json, seqid)
+
+
+@cbmanager.callback(
+    Output("species_species_table", "columns"),
+    Output("species_species_table", "data"),
+    Input("location_selected", "data"),
+    Input("species", "modified_timestamp"),
+    State("species", "data"),
+    prevent_initial_call=True,
+)
+def update_species_species_data(seqid, _timestamp, df_json):
     """define what happens when the demo species data is changed"""
     if df_json is None:
         raise PreventUpdate

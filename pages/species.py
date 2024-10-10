@@ -2,26 +2,46 @@
 
 import dash
 import dash_bootstrap_components as dbc
-from dash import dcc
+from dash import dash_table, dcc, html
 
 from scope import global_vars as gv
-from utils.functions import figure_from_df, footer, get_locations_df
+from utils.functions import footer
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/map", order=3)
+dash.register_page(__name__, title=gv.APP_NAME, path="/species", order=3)
 
 layout = dbc.Container(
     fluid=True,
     style={"min-height": "90vh"},
     children=[
+        dbc.Row(dbc.Col(html.H3("Species data", className="text-center"))),
+        # with with an upload section
         dbc.Row(
             dbc.Col(
                 dcc.Graph(
-                    id="map-page-graph",
-                    figure=figure_from_df(get_locations_df()),
-                    style={"height": "80vh"},
+                    id="species_map_graph",
+                ),
+            )
+        ),
+        dbc.Row(
+            dbc.Col(
+                dash_table.DataTable(
+                    id="species_species_table",
+                    page_size=5,
                 ),
             ),
         ),
+        dbc.Row(
+            dbc.Col(
+                # Add the output table below the map graph
+                dash_table.DataTable(
+                    id="species_locations_table",
+                    page_size=5,
+                ),
+                className="mb-4",
+            ),
+        ),
         footer(),
+        dcc.Store(id="species_reset_clicks", data=0),
+        dcc.Store(id="species_temp"),
     ],
 )

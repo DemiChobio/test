@@ -7,7 +7,7 @@ from dash import dash_table, dcc, html
 from scope import global_vars as gv
 from utils.functions import footer
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/data", order=2)
+dash.register_page(__name__, title=gv.APP_NAME, path="/locations", order=2)
 
 
 def upload_container(file_type, container_id):
