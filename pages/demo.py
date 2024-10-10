@@ -15,10 +15,11 @@ dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
 
 layout = dbc.Container(
     fluid=True,
+    style={"min-height": "90vh"},
     children=[
         dbc.Row(dbc.Col(html.H3("TES demonstration data", className="text-center"))),
         dbc.Row(
-            dbc.Col([dcc.Graph(id="demo_map_graph"), html.Div(id="clicked")]),
+            dbc.Col(dcc.Graph(id="demo_map_graph")),
         ),
         dbc.Row(
             dbc.Col(
@@ -64,9 +65,9 @@ layout = dbc.Container(
                 ),
             ]
         ),
+        footer(),
         dcc.Download(id="download_locations"),
         dcc.Download(id="download_species"),
-        dcc.Store(id="reset_clicks", data=0),
-        footer(),
+        dcc.Store(id="demo_reset_clicks", data=0),
     ],
 )

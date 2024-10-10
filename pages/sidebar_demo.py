@@ -34,11 +34,11 @@
 
 
 # 1.1. Plotly dash imports -------------------
-from dash import dcc, html
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
-from utils.functions import get_locations_df_with_date
+
+from utils.functions import get_locations_df_with_date, get_sidebar
 
 # 1.0. Logging -------------------
 # import logging
@@ -49,22 +49,6 @@ from utils.functions import get_locations_df_with_date
 # 2. Homepage sidebar
 # -------------------------------------------
 
+
 # 2.1. Homepage sidebar -----------------
-sidebar = [
-    html.H3("Filters"),
-    dcc.DatePickerRange(
-        id="date_picker",
-        className="my-3",
-        min_date_allowed=get_locations_df_with_date()["date"].min(),
-        max_date_allowed=get_locations_df_with_date()["date"].max(),
-        start_date=get_locations_df_with_date()["date"].min(),
-        end_date=get_locations_df_with_date()["date"].max(),
-        display_format="D/M/YYYY",
-    ),
-    html.Button(
-        "Reset filters",
-        id="reset_filters",
-        className="my-3",
-        n_clicks=0,
-    ),
-]
+sidebar = get_sidebar("demo", get_locations_df_with_date())
