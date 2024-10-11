@@ -47,6 +47,6 @@ layout = dbc.Container(
             ),
         ),
         footer(),
-        dcc.Store(id="species_reset_clicks", data=0),
+        dcc.Store(id="species_reset_clicks_temp", data=0),
     ],
 )

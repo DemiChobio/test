@@ -106,10 +106,12 @@ app = Dash(
 from callbacks.framework_callbacks import cbmanager as framework_cbmanager
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager
 from callbacks.locations_callbacks import cbmanager as locations_cbmanager
+from callbacks.species_callbacks import cbmanager as species_cbmanager
 
 framework_cbmanager.attach_to_app(app)
 demo_cbmanager.attach_to_app(app)
 locations_cbmanager.attach_to_app(app)
+species_cbmanager.attach_to_app(app)
 
 # 2.5. Import app layout --------------------
 from layout import layout_frame as lf
