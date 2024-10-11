@@ -54,6 +54,10 @@ def get_species_df() -> pd.DataFrame:
     if species_df is None:
         logger.debug("reading second location data")
         species_df = pd.read_csv(data_path / species_csv)
+        # drop columns which are completely empty
+        species_df.dropna(how="all", axis=1, inplace=True)
+        # drop the first row as its a label
+        species_df.drop(0, inplace=True)
     return species_df
 
 

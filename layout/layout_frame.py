@@ -30,23 +30,24 @@
 # Copyright: CSIRO 2021
 
 
-
 # 1. Libraries --------------------------------
 
+import dash_bootstrap_components as dbc
+import dash_mantine_components as dmc
+
 # 1.1. Dash imports ---------------------------
-from dash import html, dcc
-import dash_bootstrap_components as dbc    
-import dash_mantine_components as dmc 
+from dash import dcc, html
 from dash_breakpoints import WindowBreakpoints
+
+from layout import body as bd
+from layout import sidebar as sb
 
 # 1.2. Local imports ---------------------------
 from scope import global_vars as gv
-from layout import sidebar as sb
-from layout import body as bd
 
 # 2. Page definitions --------------------------
-# This framework doesn't using built in the dash 
-# page container because the relative links don't 
+# This framework doesn't using built in the dash
+# page container because the relative links don't
 # work with Posit Connect vanity urls.
 
 # print(dash.page_registry.values())
@@ -63,33 +64,30 @@ navbar = dbc.Navbar(
                             html.Div(
                                 [gv.APP_NAME],
                                 className="navbar-text",
-                            )     
+                            )
                         ],
                         align="center",
-                        className="g-0" # No gutter
+                        className="g-0",  # No gutter
                     ),
-                    style = {"width": str(gv.SIDEBAR_WIDTH) + "px"}
+                    style={"width": str(gv.SIDEBAR_WIDTH) + "px"},
                 ),
                 dbc.Collapse(
                     [
-                        dbc.Nav(
-                            bd.navlink_list,
-                            className="ml-auto", 
-                            navbar=True),    
-                    ],                
+                        dbc.Nav(bd.navlink_list, className="ml-auto", navbar=True),
+                    ],
                     id="navbar-collapse",
-                    navbar=True, 
-                    is_open=True,    
-                )
+                    navbar=True,
+                    is_open=True,
+                ),
             ],
             align="center",
-            className="g-0" # No gutter
-        ),      
+            className="g-0",  # No gutter
+        ),
     ],
     color="dark",
     dark=True,
     fixed="top",
-    class_name = "relative-top",
+    class_name="relative-top",
 )
 
 # 4. Content layout ----------------------------
@@ -98,70 +96,66 @@ width_thresholds = list(range(1, 9000, 2))
 height_thresholds = list(range(1, 9000, 2))
 content = html.Div(
     [
-        dcc.Location(id='url', refresh=False),
+        dcc.Location(id="url", refresh=False),
         # This is so that window display size changes can trigger changes to the user interface
         WindowBreakpoints(
-                id="breakpoints",
-                # Define the width breakpoint thresholds
-                widthBreakpointThresholdsPx=width_thresholds,
-                # And their name, note that there is one more name than breakpoint thresholds
-                widthBreakpointNames=["br" + str(s) for s in list(range(1, (len(width_thresholds) + 2)))],
-                # Define the height breakpoint thresholds
-                heightBreakpointThresholdsPx=height_thresholds,
-                # And their name, note that there is one more name than breakpoint thresholds
-                heightBreakpointNames=["br" + str(s) for s in list(range(1, len(height_thresholds) + 2))],
+            id="breakpoints",
+            # Define the width breakpoint thresholds
+            widthBreakpointThresholdsPx=width_thresholds,
+            # And their name, note that there is one more name than breakpoint thresholds
+            widthBreakpointNames=[
+                "br" + str(s) for s in list(range(1, (len(width_thresholds) + 2)))
+            ],
+            # Define the height breakpoint thresholds
+            heightBreakpointThresholdsPx=height_thresholds,
+            # And their name, note that there is one more name than breakpoint thresholds
+            heightBreakpointNames=[
+                "br" + str(s) for s in list(range(1, len(height_thresholds) + 2))
+            ],
         ),
-
         dmc.Drawer(
-            children = [
-
+            children=[
                 dmc.ScrollArea(
                     offsetScrollbars=True,
                     type="scroll",
-                    id = "sidebar-scroll",
-                    h= 900,
-                    children = [
-
-                        html.Div(
-                            [
-                                sb.sidebar
-                            ],
-                            style = {"width": (gv.SIDEBAR_WIDTH-35)}
-                        )
-                    ]
+                    id="sidebar-scroll",
+                    h=900,
+                    children=[
+                        html.Div([sb.sidebar], style={"width": (gv.SIDEBAR_WIDTH - 35)})
+                    ],
                 )
             ],
             id="sidebar",
             size=gv.SIDEBAR_WIDTH,
-            withOverlay = False,
-            withCloseButton = False,
+            withOverlay=False,
+            withCloseButton=False,
             lockScroll=False,
             padding="md",
             opened=True,
             zIndex=1000,
         ),
-
         html.Div(
             [
-                html.Button(html.I(className='fas fa-angle-left'), 
-                    style={"display": 'inline-block', "marginLeft": sb.sb_width - 40}, 
-                    id='toggle-button', className = "sb-toggle", n_clicks=0),
+                html.Button(
+                    html.I(className="fas fa-angle-left"),
+                    style={"display": "inline-block", "marginLeft": sb.sb_width - 40},
+                    id="toggle-button",
+                    className="sb-toggle",
+                    n_clicks=0,
+                ),
             ],
-            id='toggle-div'
+            id="toggle-div",
         ),
-
         dmc.ScrollArea(
             offsetScrollbars=True,
             type="scroll",
-            id = "body-scroll",
-            h= 900,
-            children = [html.Div(
-                [
-                    bd.body
-                ],
-                id = "page-content",
-                style = {"marginLeft": sb.sb_width}
-            )]
-        )
+            id="body-scroll",
+            h=900,
+            children=[
+                html.Div(
+                    [bd.body], id="page-content", style={"marginLeft": sb.sb_width}
+                )
+            ],
+        ),
     ]
 )

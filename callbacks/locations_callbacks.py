@@ -71,8 +71,8 @@ def update_locations_locations_table(seqid, start_date, end_date, _timestamp, df
     Input("location_selected", "data"),
     Input("locations_date_picker", "start_date"),
     Input("locations_date_picker", "end_date"),
-    Input("locations", "modified_timestamp"),
-    State("locations", "data"),
+    Input("species_locations_filtered", "modified_timestamp"),
+    State("species_locations_filtered", "data"),
 )
 def update_species_locations_table(seqid, start_date, end_date, _timestamp, df_json):
     """define what happens when the demo locations data is changed"""
@@ -104,15 +104,56 @@ def update_locations_map_graph(_timestamp, df_json):
 
 @cbmanager.callback(
     Output("species_map_graph", "figure"),
-    Input("locations", "modified_timestamp"),
-    State("locations", "data"),
+    Input("species_locations_filtered", "modified_timestamp"),
+    State("species_locations_filtered", "data"),
 )
 def update_species_map_graph(_timestamp, df_json):
-    """define what happens to the species map when the demo locations data is changed"""
+    """define what happens to the locations map when the demo locations data is changed"""
     if df_json is None:
         raise PreventUpdate
     df = pd.read_json(io.StringIO(df_json))
     return figure_from_df(df)
+
+
+@cbmanager.callback(
+    Output("species_locations_filtered", "data"),
+    Input("locations", "modified_timestamp"),
+    Input("species_selected", "modified_timestamp"),
+    State("locations", "data"),
+    State("species_selected", "data"),
+    State("species", "data"),
+)
+def update_species_locations_filtered(
+    _locations_timestamp,
+    _species_selected_timestamp,
+    locations_df_json,
+    species_selected,
+    species_df_json,
+):
+    """define what happens to the species map when the demo locations data is changed"""
+    if locations_df_json is None:
+        raise PreventUpdate
+    locations_df = pd.read_json(io.StringIO(locations_df_json))
+
+    if len(species_selected) > 0:
+        # if there are selected species filter according to them
+        species_df = pd.read_json(io.StringIO(species_df_json))
+
+        # get just the location columns
+        location_cols = [col for col in species_df.columns if col.startswith("SE")]
+        matching_locations = set()
+
+        for row in species_selected:
+            species_row = species_df.iloc[[row]]
+
+            # get the locations above the threshold
+            new_df = pd.DataFrame(species_row, columns=location_cols)
+            matching_locations.update(
+                list(new_df.loc[:, new_df.astype(int).gt(0).any()].columns)
+            )
+        locations_df = locations_df[locations_df["SEQID"].isin(matching_locations)]
+
+    return locations_df.to_json()
 
 
 @cbmanager.callback(
@@ -218,6 +259,29 @@ def display_locations_click_data_location(
 
 
 @cbmanager.callback(
+    Output("species_date_picker", "start_date"),
+    Output("species_date_picker", "end_date"),
+    Output("species_map_graph", "selected_rows"),
+    Input("species_reset_clicks", "modified_timestamp"),
+    Input("species_locations_filtered", "modified_timestamp"),
+    State("species_reset_clicks", "data"),
+    State("species_locations_filtered", "data"),
+    prevent_initial_call=True,
+)
+def display_species_locations(
+    _species_reset_clicks_timestamp,
+    _species_locations_filtered_timestamp,
+    _n_clicks,
+    locations_temp_df_json,
+) -> Any:
+    """define what happens when the map on the demo page is clicked"""
+    if locations_temp_df_json is None:
+        raise PreventUpdate
+    location_df = update_date_column(pd.read_json(io.StringIO(locations_temp_df_json)))
+    return (location_df["date"].min(), location_df["date"].max(), [])
+
+
+@cbmanager.callback(
     Output("demo_reset_clicks", "data"), Input("demo_reset_filters", "n_clicks")
 )
 def demo_reset_pressed(n_clicks):
@@ -304,21 +368,17 @@ def upload_species_data(contents, name):
     return parse_contents(contents, name).to_json()
 
 
-# # callback for species table
-# @cbmanager.callback(
-#     Output("species", "data"),
-#     Output("species", "columns"),
-#     Input("map-graph", "clickData"),
-#     prevent_initial_call=True,
-# )
-# def display_click_data_species(clickData) -> list[dict[Hashable, Any]]:
-#     """define what happens to the species table when the map on the demo page is clicked"""
-#     if clickData is None:
-#         raise PreventUpdate
-#     clicked_seqid = clickData["points"][0]["customdata"][0]
-#     col = [clicked_seqid, "Species", "Fish code", "GB Accession"]
-#     df1 = pd.DataFrame(get_species_df(), columns=col)
-#     return records_from_df(df1), columns_from_df(df1)
+# callback for species table
+@cbmanager.callback(
+    Output("species_selected", "data"),
+    Input("species_species_table", "selected_rows"),
+    prevent_initial_call=True,
+)
+def display_click_data_species(selected_rows):
+    """define what happens to the species table when the map on the demo page is clicked"""
+    if len(selected_rows) == 0:
+        raise PreventUpdate
+    return selected_rows
 
 
 # # define the threshold to use for displaying clicked species on the map

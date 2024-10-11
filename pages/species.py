@@ -27,8 +27,14 @@ layout = dbc.Container(
                 dash_table.DataTable(
                     id="species_species_table",
                     page_size=5,
+                    filter_action="native",
+                    sort_action="native",
+                    sort_mode="multi",
+                    row_selectable="multi",
+                    selected_rows=[],
                 ),
             ),
+            className="mb-3",
         ),
         dbc.Row(
             dbc.Col(
@@ -42,6 +48,5 @@ layout = dbc.Container(
         ),
         footer(),
         dcc.Store(id="species_reset_clicks", data=0),
-        dcc.Store(id="species_temp"),
     ],
 )
