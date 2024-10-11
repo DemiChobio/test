@@ -1,5 +1,5 @@
 # pylint: disable=no-member
-"""callbacks used in the TES app"""
+"""callbacks used for the demo page of the TES app"""
 import io
 import logging
 from typing import Any
