@@ -61,18 +61,29 @@ def get_species_df() -> pd.DataFrame:
     return species_df
 
 
-def figure_from_df(this_df) -> Figure:
+def figure_from_df(this_df_json) -> Figure:
     """generate a figure from a data frame"""
-    fig = px.scatter_mapbox(
-        this_df,
-        lat="Latitude",
-        lon="Longitude",
-        hover_name="SEQID",
-        hover_data="Site name",
-        custom_data="SEQID",
-    )
+    if this_df_json is None:
+        fig = px.scatter_mapbox(
+            pd.DataFrame(columns=["Latitude", "Longitude"]),
+            lat="Latitude",
+            lon="Longitude",
+            # show Australia by default
+            center={"lat": -25.2744, "lon": 133.7751},
+            zoom=2
+        )
+    else:
+        this_df = pd.read_json(io.StringIO(this_df_json))
+        fig = px.scatter_mapbox(
+            this_df,
+            lat="Latitude",
+            lon="Longitude",
+            hover_name="SEQID",
+            hover_data="Site name",
+            custom_data="SEQID",
+        )
+        fig.update_layout(clickmode="event+select")
     fig.update_layout(mapbox_style="open-street-map")
-    fig.update_layout(clickmode="event+select")
     return fig
 
 
@@ -131,11 +142,9 @@ def parse_contents(contents, filename):
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
             df_upload = pd.read_excel(io.BytesIO(decoded))
-    # TODO: more comprehensive error handling
     except OSError as e:
         logger.error(e)
         return None
-    # TODO: data validation
     return df_upload
 
 

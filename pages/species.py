@@ -34,6 +34,7 @@ layout = dbc.Container(
                     selected_rows=[],
                 ),
             ),
+            id="species_species_table_parent",
             className="mb-3",
         ),
         dbc.Row(

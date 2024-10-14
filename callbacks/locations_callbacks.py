@@ -5,16 +5,13 @@ import logging
 from typing import Any
 
 import pandas as pd
-from dash import ctx, dcc
+from dash import ctx
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from utils.functions import (
     figure_from_df,
-    get_locations_df,
-    get_locations_df_with_date,
-    get_species_df,
     parse_contents,
     update_a_locations_table,
     update_date_column,
@@ -51,10 +48,7 @@ def update_locations_locations_table(seqid, start_date, end_date, _timestamp, df
 )
 def update_locations_map_graph(_timestamp, df_json):
     """define what happens to the locations map when the demo locations data is changed"""
-    if df_json is None:
-        raise PreventUpdate
-    df = pd.read_json(io.StringIO(df_json))
-    return figure_from_df(df)
+    return figure_from_df(df_json)
 
 
 # update the species table on the locations page
