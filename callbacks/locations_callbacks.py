@@ -62,8 +62,6 @@ def update_locations_map_graph(_timestamp, df_json):
 )
 def update_locations_species_data(seqid, _timestamp, df_json):
     """define what happens when the demo species data is changed"""
-    if df_json is None:
-        raise PreventUpdate
     return update_species_data(df_json, seqid)
 
 
