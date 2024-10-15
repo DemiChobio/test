@@ -6,12 +6,12 @@ import logging
 from datetime import datetime as dt
 from pathlib import Path
 from typing import Any, List
+from xml.etree.ElementTree import ParseError
 
 import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.express as px
 from dash import dcc, html
-from dash.exceptions import PreventUpdate
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
@@ -106,8 +106,7 @@ def process_coords(coord) -> float | None:
         # assuming all other coords are 'N'
         return float(coord[:-1])
     except ValueError as e:
-        print(f"Couldn't convert '{coord}': {e}")
-        return None
+        raise ValueError(f"Couldn't convert coordinate'{coord}'") from e
 
 
 # def function for long/lat data
@@ -116,7 +115,6 @@ def longlat(this_df) -> pd.DataFrame:
     this_df["Latitude"] = this_df["Latitude"].apply(process_coords)
     # Remove any rows with invalid lat/lon values
     this_df = this_df.dropna(subset=["Latitude", "Longitude"])
-    # Assuming your data frame name is df and column name is "lon"
     this_df["Longitude"] = this_df["Longitude"].apply(
         lambda x: float(x.rstrip("E")) if isinstance(x, str) else x
     )
@@ -126,8 +124,14 @@ def longlat(this_df) -> pd.DataFrame:
     return this_df
 
 
+def get_location_columns(df):
+    """get the columns from a species table which are the locations"""
+    location_cols = [col for col in df.columns if col.startswith("SE")]
+    return location_cols
+
+
 # def for upload file
-def parse_contents(contents, filename):
+def parse_contents(contents, filename, min_columns):
     """parse the contents of an uploaded file"""
     logger.debug("Parsing input contents")
 
@@ -142,9 +146,41 @@ def parse_contents(contents, filename):
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
             df_upload = pd.read_excel(io.BytesIO(decoded))
+        else:
+            logger.error("Invalid file type %s", filename)
+            raise ValueError("Must be a csv or xls(x) file.")
     except OSError as e:
-        logger.error(e)
-        return None
+        logger.error("OS error %s", e)
+        raise e
+
+    # check the columns
+    uploaded_columns = df_upload.columns
+    if len(min_columns) > 0 and not set(min_columns).issubset(set(uploaded_columns)):
+        raise ValueError(
+            (
+                f"Uploaded columns {list(uploaded_columns)} does not include minimum "
+                f"columns {min_columns}"
+            ),
+        )
+
+    # tests for locations data
+    if "Collection date" in uploaded_columns:
+        # try converting the Collection date column
+        try:
+            update_date_column(df_upload)
+        except (ParseError, ValueError) as e:
+            raise ValueError("Problem with Collection date data") from e
+
+        # try processing coordinates
+        try:
+            df_upload = longlat(df_upload)
+        except (ValueError, TypeError) as e:
+            raise ValueError("Problem processing coordinates") from e
+    else:
+        # make sure there is at least one location
+        location_cols = get_location_columns(df_upload)
+        if len(location_cols) == 0:
+            raise ValueError("No location columns found. Must start with 'SE'.")
     return df_upload
 
 

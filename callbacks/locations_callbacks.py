@@ -10,6 +10,7 @@ from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
+from scope.global_vars import locations_columns, species_columns
 from utils.functions import (
     figure_from_df,
     parse_contents,
@@ -92,7 +93,11 @@ def display_locations_click_data_location(
     if clickData is None and locations_temp_df_json is None:
         raise PreventUpdate
     if ctx.triggered_id == "locations_map_graph":
-        return clickData["points"][0]["customdata"][0], start_date, end_date
+        return (
+            clickData["points"][0]["customdata"][0],
+            start_date,
+            end_date,
+        )
     location_df = update_date_column(pd.read_json(io.StringIO(locations_temp_df_json)))
     return (
         "",
@@ -129,6 +134,8 @@ def update_locations_temp(_timestamp, locations):
     Output("locations", "clear_data"),
     Output("species", "clear_data"),
     Output("locations_clear_data", "n_clicks"),
+    Output("locations_alert", "is_open"),
+    Output("locations_alert", "children"),
     Input("upload-locations-data", "contents"),
     Input("upload-species-data", "contents"),
     Input("locations_clear_data_clicks", "modified_timestamp"),
@@ -146,31 +153,45 @@ def upload_locations_n_species_data(
     n_clicks,
 ):
     """update the output page"""
-    if ctx.triggered_id == "upload-locations-data" and locations_contents is not None:
-        logger.debug("upload locations")
-        return (
-            parse_contents(locations_contents, locations_name).to_json(),
-            no_update,
-            False,
-            False,
-            no_update
-        )
-    if ctx.triggered_id == "upload-species-data" and species_contents is not None:
-        logger.debug("upload species")
-        return (
-            no_update,
-            parse_contents(species_contents, species_name).to_json(),
-            False,
-            False,
-            no_update
-        )
+    try:
+        if (
+            ctx.triggered_id == "upload-locations-data"
+            and locations_contents is not None
+        ):
+            logger.debug("upload locations")
+            return (
+                parse_contents(
+                    locations_contents, locations_name, locations_columns
+                ).to_json(),
+                no_update,
+                False,
+                False,
+                no_update,
+                no_update,
+                no_update,
+            )
+        if ctx.triggered_id == "upload-species-data" and species_contents is not None:
+            logger.debug("upload species")
+            return (
+                no_update,
+                parse_contents(
+                    species_contents, species_name, species_columns
+                ).to_json(),
+                False,
+                False,
+                no_update,
+                no_update,
+                no_update,
+            )
+    except (ValueError, IOError) as e:
+        return no_update, no_update, no_update, no_update, no_update, True, str(e)
     if (
         ctx.triggered_id == "locations_clear_data_clicks"
         and n_clicks is not None
         and n_clicks > 0
     ):
         logger.debug("clear data n_clicks: %s", n_clicks)
-        return no_update, no_update, True, True, 0
+        return no_update, no_update, True, True, 0, no_update, no_update
     raise PreventUpdate
 
 

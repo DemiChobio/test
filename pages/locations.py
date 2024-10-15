@@ -50,6 +50,21 @@ layout = dbc.Container(
             ]
         ),
         dbc.Row(
+            [
+                dbc.Col(class_name="col-4"),
+                dbc.Col(
+                    dbc.Alert(
+                        id="locations_alert",
+                        color="warning",
+                        dismissable=True,
+                        is_open=False,
+                    ),
+                    class_name="col-4",
+                ),
+                dbc.Col(class_name="col-5"),
+            ]
+        ),
+        dbc.Row(
             dbc.Col(
                 dcc.Graph(
                     id="locations_map_graph",
