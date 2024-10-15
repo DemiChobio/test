@@ -56,8 +56,7 @@ def update_demo_locations_table(
 )
 def update_demo_map_graph(df_json):
     """define what happens to the demo map when the demo locations data is changed"""
-    df = pd.read_json(io.StringIO(df_json))
-    return figure_from_df(df)
+    return figure_from_df(df_json)
 
 
 # update the demo species table

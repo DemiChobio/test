@@ -46,10 +46,7 @@ def update_species_locations_table(start_date, end_date, _timestamp, df_json):
 )
 def update_species_map_graph(_timestamp, df_json):
     """define what happens to the locations map when the demo locations data is changed"""
-    if df_json is None:
-        raise PreventUpdate
-    df = pd.read_json(io.StringIO(df_json))
-    return figure_from_df(df)
+    return figure_from_df(df_json)
 
 
 # update the filtered version of the species page locations table
@@ -70,7 +67,7 @@ def update_species_locations_filtered(
 ):
     """define what happens to the species map when the demo locations data is changed"""
     if locations_df_json is None:
-        raise PreventUpdate
+        return None
     locations_df = pd.read_json(io.StringIO(locations_df_json))
 
     if len(species_selected) > 0:
@@ -110,6 +107,18 @@ def update_species_species_data(seqid, _timestamp, df_json):
     return update_species_data(df_json, seqid)
 
 
+@cbmanager.callback(
+    Output("species_species_table_parent", "style"),
+    Input("species", "modified_timestamp"),
+    State("species", "data"),
+)
+def hide_species_data(_timestamp, df_json):
+    """hide the species data table if the data is empty"""
+    if df_json is None:
+        return {"display": "none"}
+    return {"display": "flex"}
+
+
 # update the species page filters
 @cbmanager.callback(
     Output("species_date_picker", "start_date"),
@@ -147,6 +156,7 @@ def display_click_data_species(selected_rows, _timestamp, _n_clicks):
         return selected_rows
     return []
 
+
 @cbmanager.callback(
     Output("species_reset_clicks", "data"),
     Input("species_reset_filters", "n_clicks"),
@@ -154,6 +164,7 @@ def display_click_data_species(selected_rows, _timestamp, _n_clicks):
 def update_species_reset_clicks(n_clicks):
     """use a temporary variable to support the callback chain"""
     return n_clicks
+
 
 @cbmanager.callback(
     Output("species_reset_clicks_temp", "data"),

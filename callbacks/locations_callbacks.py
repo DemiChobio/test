@@ -5,16 +5,13 @@ import logging
 from typing import Any
 
 import pandas as pd
-from dash import ctx, dcc
+from dash import ctx, no_update
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from utils.functions import (
     figure_from_df,
-    get_locations_df,
-    get_locations_df_with_date,
-    get_species_df,
     parse_contents,
     update_a_locations_table,
     update_date_column,
@@ -51,10 +48,7 @@ def update_locations_locations_table(seqid, start_date, end_date, _timestamp, df
 )
 def update_locations_map_graph(_timestamp, df_json):
     """define what happens to the locations map when the demo locations data is changed"""
-    if df_json is None:
-        raise PreventUpdate
-    df = pd.read_json(io.StringIO(df_json))
-    return figure_from_df(df)
+    return figure_from_df(df_json)
 
 
 # update the species table on the locations page
@@ -68,8 +62,6 @@ def update_locations_map_graph(_timestamp, df_json):
 )
 def update_locations_species_data(seqid, _timestamp, df_json):
     """define what happens when the demo species data is changed"""
-    if df_json is None:
-        raise PreventUpdate
     return update_species_data(df_json, seqid)
 
 
@@ -133,30 +125,61 @@ def update_locations_temp(_timestamp, locations):
 # implement locations data upload
 @cbmanager.callback(
     Output("locations", "data"),
-    Input("upload-locations-data", "contents"),
-    State("upload-locations-data", "filename"),
-    prevent_initial_call=True,
-)
-def upload_locations_data(contents, name):
-    """update the output page"""
-    logger.debug("File upload triggered")
-    if contents is None:
-        raise PreventUpdate
-    logger.debug("File uploaded")
-    return parse_contents(contents, name).to_json()
-
-
-# implement species data upload
-@cbmanager.callback(
     Output("species", "data"),
+    Output("locations", "clear_data"),
+    Output("species", "clear_data"),
+    Output("locations_clear_data", "n_clicks"),
+    Input("upload-locations-data", "contents"),
     Input("upload-species-data", "contents"),
+    Input("locations_clear_data_clicks", "modified_timestamp"),
+    State("upload-locations-data", "filename"),
     State("upload-species-data", "filename"),
+    State("locations_clear_data_clicks", "data"),
     prevent_initial_call=True,
 )
-def upload_species_data(contents, name):
+def upload_locations_n_species_data(
+    locations_contents,
+    species_contents,
+    _timestamp,
+    locations_name,
+    species_name,
+    n_clicks,
+):
     """update the output page"""
-    logger.debug("File upload triggered")
-    if contents is None:
-        raise PreventUpdate
-    logger.debug("File uploaded")
-    return parse_contents(contents, name).to_json()
+    if ctx.triggered_id == "upload-locations-data" and locations_contents is not None:
+        logger.debug("upload locations")
+        return (
+            parse_contents(locations_contents, locations_name).to_json(),
+            no_update,
+            False,
+            False,
+            no_update
+        )
+    if ctx.triggered_id == "upload-species-data" and species_contents is not None:
+        logger.debug("upload species")
+        return (
+            no_update,
+            parse_contents(species_contents, species_name).to_json(),
+            False,
+            False,
+            no_update
+        )
+    if (
+        ctx.triggered_id == "locations_clear_data_clicks"
+        and n_clicks is not None
+        and n_clicks > 0
+    ):
+        logger.debug("clear data n_clicks: %s", n_clicks)
+        return no_update, no_update, True, True, 0
+    raise PreventUpdate
+
+
+@cbmanager.callback(
+    Output("locations_clear_data_clicks", "data"),
+    Input("locations_clear_data", "n_clicks"),
+    prevent_initial_call=True,
+)
+def update_locations_clear_data_clicks(n_clicks):
+    """update the temporary locations clear data clicks variable"""
+    logger.debug("update locations clear data clicks %s", n_clicks)
+    return n_clicks
