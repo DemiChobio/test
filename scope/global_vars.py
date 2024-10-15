@@ -68,3 +68,14 @@ locations_df = None
 species_df = None
 locations_csv = "locations.csv"
 species_csv = "species.csv"
+
+# define the minimum columns for input files
+locations_columns = [
+    "Sample ID",
+    "SEQID",
+    "Site name",
+    "Latitude",
+    "Longitude",
+    "Collection date",
+]
+species_columns = ["Species", "Fish code", "GB Accession"]

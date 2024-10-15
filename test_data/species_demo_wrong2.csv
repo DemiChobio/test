@@ -1,0 +1,172 @@
+Species,Fish code,GB Accession,(1350M total reads),(>0 reads),(>10 reads),Confidence
+Bidyanus bidyanus (silver perch),CES-044,GCA_036024835.1,1271,25,8,+++
+Carassius auratus (goldfish),GB,GCA_003368295.1,675,26,17,++
+Craterocephalus amniculus (Darling hardyhead),CES-017,GCA_036024015.1,41,10,0,+
+Craterocephalus stercusmuscarum (unspecked hardyhead),CES-027,GCA_036025135.1,224,0,9,++
+Cyprinus carpio (carp),GB,GCA_018340385.1,72499,27,27,+++
+Gadopsis marmoratus (blackfish),CES-008,GCA_036023855.1,54,15,0,+
+Galaxias olidus complex (minnow),GB,GCA_026901105.3,112,23,4,++
+Gambusia holbrooki (mosquitofish),GB,GCA_009663075.1,2617879,27,17,+++++++
+Hypseleotris spp,,All,94738,27,27,+++++
+Hypseleotris acropinna (Murray-Darling CG)*,CES-034,GCA_036025515.1,568,19,5,+++
+Hypseleotris bucephala (Midgleys CG),CES-032,GCA_036025885.1,21021,27,26,++++
+Hypseleotris gymnocephala (Lakes CG),CES-506,GCA_036025235.1,1434,27,21,+++
+Hypseleotris klunzingeri (western CG),CES-805,GCA_036025195.1,806,23,3,+++
+Leiopotherapon unicolor (spangled perch),CES-046,GCA_036025355.1,121,10,4,++
+Maccullochella peelii peelii (cod),GB,GCA_002120245.1,1752,26,21,+++
+Macquaria ambigua (golden perch),GB,GCA_008360985.2,5141,27,24,++++
+Melanotaenia fluviatilis (rainbowfish),CES-028,GCA_036025615.1,185,21,8,++
+Nematalosa erebi (bream),CES-002,GCA_036025975.1,1,1,0,No
+Oncorhynchus mykiss (rainbow trout),GB,GCA_013265735.3,66,15,2,++
+Retropinna semoni (smelt),CES-035,GCA_036025375.1,54744,27,27,+++++
+Salmo trutta (brown trout),GB,GCA_901001165.2,16,7,0,No
+Tandanus tandanus (catfish),CES-052,GCA_036023675.1,1797,26,23,+++
+,,,0,0,0,
+Other MDB fish species,,,0,0,0,
+Ambassis agassizii (pennyfish),CES-807,GCA_036025115.1,1,1,0,No
+Anguilla australis (short-finned eel),CES-080,CSIRO-AGI-megahit,1,1,0,No
+Atherinosoma microstoma (small-mouth hardyhead),GB,GCA_037177055.1,0,0,0,No
+Craterocephalus fluviatilis (murray hardyhead)*,CES-007,GCA_036023975.1,2,2,0,No
+Gadosis bispinosus (2 spine blackfish),CES-009,GCA_036024995.1,1,1,0,No
+Galaxias brevipinnis (climbing galaxias),CES-010,GCA_036023535.1,1,1,0,No
+Galaxias maculatus (common galaxias),CES-087,CSIRO-AGI-megahit,5,1,0,No
+Galaxias rostratus (flat-head galaxias),CES-024,GCA_036024795.1,1,1,0,No
+Galaxias truttaceus (spotted galaxias),CES-079,CSIRO-AGI-megahit,5,5,0,No
+Geotris australis (pouched lamprey),CES-082,CSIRO-AGI-megahit,0,0,0,No
+Maccullochella macquariensis (trout cod),CES-752,GCA_036024715.1,8,6,0,No
+Macquaria australasica (macquarie perch),CES-208,GCA_005408345.1,3,3,0,No
+Melanotaenia splendida tatei (desert rainbowfish)*,CES-293,GCA_036024575.1,9,5,0,No
+Misgurnus anguillicaudatus (weatherloach),CES-736,GCA_036025915.1,0,0,0,No
+Mogurnda adspersa (purple-spotted gudgeon),CES-006,GCA_036025875.1,7,5,0,No
+Mordacia mordax (short-headed lamprey),CES-083,CSIRO-AGI-megahit,4,2,0,No
+Nannoperca australis (southern pygmy perch),CES-012,GCA_036023655.1,0,0,0,No
+Nannoperca obscura (yarra pygmy perch),CES-011,GCA_036024295.1,0,0,0,No
+Neosilurus hyrtlii (Hyrtl's tandan),CES-001,GCA_036025815.1,2,1,0,No
+Perca fluviatilis (redfin perch),GB,GCA_010015445.1,0,0,0,No
+Percalates colonorum (estuary perch),CES-097,CSIRO-AGI-megahit,3,2,0,No
+Phylipnodon grandiceps (flathead gudgeon),CES-014,GCA_036025635.1,0,0,0,No
+Phylipnodon macrostomas (dwarf flathead gudgeon),CES-013,GCA_036025475.1,0,0,0,No
+Porochilus rendahli (Rendahl's catfish),CES-061,GCA_036024475.1,2,2,0,No
+Pseudophritis urvillii (congolli),CES-085,CSIRO-AGI-megahit,0,0,0,No
+Rutilus rutilus (roach),CES-075,GCA_036024515.1,0,0,0,No
+Salmo salar (atlantic salmon),GB,GCA_905237065.2,0,0,0,No
+Tinca tinca (tench),CES-076,GCA_037022345.1,0,0,0,No
+,,,0,0,0,
+"Amphibians, birds and mammals",,,0,0,0,
+Anas platyrhynchos (mallard),GB,GCA_015476345.1,2893,27,23,+++
+Anser cygnoides (goose),GB,GCA_002166845.1,5,5,0,No
+Bos taurus (cow),GB,GCA_002263795.3,826,27,12,+++
+Canis lupus (dog),GB,GCA_000002285.4,6396,27,20,++++
+Capra hircus (goat),GB,GCA_001704415.2,3,3,0,No
+Cygnus atratus (black swan),GB,GCA_013377495.2,2,2,0,No
+Dromaius novaehollandiae (emu),GB,GCA_036370855.1 ,0,0,0,No
+Egretta garzetta (little egret),GB,GCA_000687185.1,70,13,2,++
+Emydura macquarii (murray tortoise),GB,GCA_026122565.1,567,26,16,++
+Equus caballus (horse),GB,GCA_002863925.1,18,8,0,+
+Felis catus (cat),GB,GCA_018350175.1,32,19,0,+
+Gallus gallus (chicken),GB,GCA_016699485.1,1061,26,12,+++
+Homo sapiens (human),GB,GCA_000001405.29,289707,27,27,+++++
+Hydromys chrysogaster (rakali),GB,SRR13848286-megahit,119,13,1,++
+Intellagama lesueurii (eastern water dragon),GB,GCA_037013535.1,44,10,2,++
+Macropus giganteus (eastern grey kangaroo),GB,GCA_028627215.1,39,8,1,++
+Meleagris gallopavo (turkey) (excl phage contamination),GB,GCA_000146605.4,3,3,0,+
+Mus musculus (mouse) (excl E.coli contaminant CM001013),GB,GCA_000001635.9,33,7,1,++
+Ornithorhynchus anatinus (platypus),GB,GCA_004115215.4,59,16,1,++
+Oryctolagus cuniculus (rabbit),GB,GCA_009806435.2,2,2,0,No
+Ovis aries (sheep),GB,GCA_016772045.1,5,3,0,No
+Passer domesticus (house sparrow),GB,GCA_036417665.1,3,3,0,No
+Phascolarctos cinereus (koala),GB,GCA_002099425.1,1,1,0,No
+Pseudophryne corroboree (corroboree frog),GB,GCA_028390025.1,3,3,0,No
+Rattus norvegicus (brown rat),GB,GCA_015227675.2,0,0,0,No
+Rattus rattus (black rat) (excl. contaminants 10001501; 10000063),GB,GCA_011064425.1,22,12,0,(+)
+Rhinella marina (cane toad),GB,GCA_900303285.1,2,2,0,No
+Sus scrofa (pig),GB,GCA_000003025.6,357,24,9,++
+Tachyglossus aculeatus (Australian echidna),GB,GCA_015852505.1,0,0,0,No
+Trichosurus vulpecula (possum),GB,GCA_011100635.1,62,14,0,+
+Vicugna pacos (alpaca),GB,GCA_000164845.5,0,0,0,No
+Vombatus ursinus (wombat),GB,GCA_900497805.2,82,5,3,++
+Vulpes vulpes (fox),GB,GCA_003160815.1,157,16,4,++
+,,,0,0,0,
+Fish pathogens,,,0,0,0,
+Aeromonas salmonicida (furunculosis),GB,GCA_028355655.1,6822,27,27,+++
+Aphanomyces invadans (red spot disease),GB,GCA_000520115.1,4,4,0,
+Batrachochytrium dendrobatidis (chytrid),GB,GCA_000203795.1,16,11,0,+
+Flavobacterium columnare (columnaris),GB,GCA_014844295.1,9040,27,27,+++
+Gyrodactylus_salaris (salmon fluke),GB,GCA_000715275.1,210,25,8,+++
+Ichthyophthirius multifiliis (Ich),GB,GCA_000220395.1,32,17,0,
+Saprolegnia parasitica (saprolegniosis),GB,GCA_000151545.2,164,26,4,No
+Streptococcus iniae (meningoencephalitis),GB,GCA_000300915.1,117,26,1,++
+DNA Viruses (CypHV3),GB,NC_009127.1,0,0,0,No
+DNA Viruses (EHNV),GB,NC_028461.1,0,0,0,No
+,,,0,0,0,
+AMR genes,,,0,0,0,
+aacA4_CML_KAN_TET_ERY_AMP_VAN_NIM,GB,Various,41,0,0,+
+,,,0,0,0,
+Invertebrates,,,0,0,0,
+Caridina indistincta B (indistinct river shrimp),CES-815,CSIRO-AGI-megahit,1,1,0,No
+Cherax destructor (common yabby),GB,GCA_009830355.1,1665,27,24,+++
+Macrobrachium australiense (river prawn),CES-808,CSIRO-AGI-megahit,2450,27,21,+++
+Paratya whitemae (glass shrimp),AGI,CSIRO-AGI-flyeHQ_DA,3459,27,27,+++
+,,,0,0,0,
+Plants,,,0,0,0,
+Acacia melanoxylon (blackwood),GB,GCA_019022615.1,8,6,0,+
+Acacia pycnantha (golden wattle),GB,GCA_025563575.1,3,3,0,No
+Angophora floribunda (rough barked apple),GB,GCA_014182895.1,87,21,1,++
+Azolla filiculoides (red water fern) (excl cont.),fernbase,Azolla_filiculoides.genome_v1.2,2,2,0,No
+Azolla pinnata (water fern) (excl cont.),GB,GCA_037176905.1,63,21,0,+
+Corymbia calophylla (marri),GB,GCA_014182845.1,7,7,0,No
+Corymbia maculata (spotted gum),GB,GCA_014182735.1,2,2,0,No
+Casuarina cunninghamiana (river oak),GB,GCA_028551485.1,5392,27,26,+++
+Eucalyptus albens (white box),GB,GCA_014182695.1,57,15,1,++
+Eucalyptus caleyi (Caley's ironbark),GB,GCA_014182885.2,0,0,0,No
+Eucalyptus cloeziana (Gympie messmate),GB,GCA_014182715.1,2,1,0,No
+Eucalyptus camaldulensis (river gum),GB,GCA_014182705.1,253,20,9,++
+Eucalyptus coolabah (coolibah),GB,GCA_014182585.1,7,4,0,No
+Eucalyptus dawsonii (slaty gum) (excl cont.),GB,GCA_016097615.1,5,4,0,+
+Eucalyptus fibrosa (red ironbark),GB,GCA_017140475.1,9,6,0,+
+Eucalyptus globulus (blue gum),GB,GCA_014182545.1,25,11,1,No
+Eucalyptus grandis (rose gum),GB,GCA_016545825.1,34,16,0,+
+Eucalyptus marginata (jarrah),GB,GCA_014182565.1,0,0,0,No
+Eucalyptus melliodora (yellow box),GB,GCA_004368105.4,8,5,0,No
+Eucalyptus microcorys (tallowwood),GB,GCA_014182515.1,5,4,0,No
+Eucalyptus paniculata subsp. matutina (grey ironbark),GB,GCA_017140255.1,8,7,0,No
+Eucalyptus polyanthemos subsp. Polyanthemos (red box),GB,GCA_017140185.1,1,1,0,No
+Eucalyptus pumila (Pokolbin mallee),GB,GCA_016097595.1,26,15,0,+
+Eucalyptus regnans (mountain ash),GB,GCA_014182855.1,5,5,0,No
+Eucalyptus shirleyi (silver leafed ironbark),GB,GCA_017140165.1,3,3,0,No
+Eucalyptus sideroxylon (mugga ironbark),GB,GCA_014182405.2,6,5,0,No
+Eucalyptus tenuipes (narrow-leaved white mahogany),GB,GCA_014182365.1,3,2,0,No
+Eucalyptus victrix (smooth-barked coolibah),GB,GCA_016097545.1,3,2,0,No
+Eucalyptus viminalis (manna gum),GB,GCA_014182385.1,41,21,0,+
+Hypericum perforatum (St John's wort),GB,GCA_012979155.1,41,16,0,+
+Jacaranda mimosifolia (jacaranda),GB,GCA_018894105.1,37,17,1,+
+Lolium rigidum (annual ryegrass),GB,GCA_022539505.1,758,23,7,+++
+Lycium ferocissimum (African boxthorn),GB,GCA_029784015.1,92,25,2,++
+Medicago sativa (alfalfa tetraploid) haploid reference,figshare,Medicago_sativa_genome,155,16,5,++
+Poa annua (winter grass),GB,GCA_026929855.1,537,24,5,+++
+Raphanus sativus (radish),GB,GCA_000801105.3,76,4,1,No
+Themeda triandra (kangaroo grass),GB,GCA_018135685.1,2,2,0,No
+,,,0,0,0,
+Terrestrial nematodes,,,0,0,0,
+Caenorhabditis elegans (nematode),GB,GCA_000002985.3,1,1,0,No
+,,,0,0,0,
+Livestock pathogens,,,0,0,0,
+Fasciola hepatica (liver fluke),GB,GCA_948099385.1,1,1,0,No
+Dichelobacter nodosus (footrot),GB,GCA_000015345.1,5,5,0,No
+Escherichia coli (p=pathogenesis plasmid),GB,GCF_000008865.2,3768,22,20,+++
+Haemonchus contortus (barber pole worm),GB,GCA_000469685.2,0,0,0,No
+Mycobacterium avium paratuberculosis (Johne's disease),GB,GCA_003957335.1,1254,27,23,+++
+Mycoplasma leachii PG50 (bovine polyarthritis),GB,GCA_000183365.1,0,0,0,No
+Teladorsagia circumcincta (brown stomach worm),GB,GCA_002352805.1,0,0,0,No
+,,,0,0,0,
+Environmental bacteria,,,0,0,0,
+Ferruginibacter albus (red biofilm denitrification),GB,CP083388.1,1662,27,25,+++
+,,,0,0,0,
+Cyanobacteria,,,0,0,0,
+Chrysosporum bergii ANA360D (cyanobacteria),GB,GCA_029891735.1,285,27,10,++
+Dolichospermum circinale AWQC131C (cyanobacteria),GB,GCA_000426905.1,38322,27,27,+++++
+Microcystis spp ,GB,All,3632,27,22,+++
+Microcystis flos-aquae FACHB-1344 (cyanobacteria),GB,GCA_014698375.1,549,24,12,++
+Microcystis aeruginosa CS-558/01A06 (cyanobacteria),GB,GCA_028330645.1,646,25,14,++
+Trichormus azollae (Azolla symbiont),GB,GCA_000196515.1,5,4,0,+
+Umezakia ovalisporum Ak1311 (cyanobacteria),GB,GCA_029891685.1,13,8,0,+

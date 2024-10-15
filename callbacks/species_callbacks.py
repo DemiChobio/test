@@ -5,13 +5,14 @@ import logging
 from typing import Any
 
 import pandas as pd
-from dash import ctx, no_update
+from dash import ctx
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from utils.functions import (
     figure_from_df,
+    get_location_columns,
     update_a_locations_table,
     update_date_column,
     update_species_data,
@@ -75,7 +76,7 @@ def update_species_locations_filtered(
         species_df = pd.read_json(io.StringIO(species_df_json))
 
         # get just the location columns
-        location_cols = [col for col in species_df.columns if col.startswith("SE")]
+        location_cols = get_location_columns(species_df)
         matching_locations = set()
 
         for row in species_selected:
