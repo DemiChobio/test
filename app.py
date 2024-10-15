@@ -55,6 +55,9 @@
 # 1. Libraries
 # -------------------------------------------
 
+# Note that the locally defined layout and callbacks are defined after the page registry is declared
+import logging
+
 import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
@@ -66,8 +69,12 @@ from layout import reactive_data as rd
 from scope import global_vars as gv
 from utils.server import get_host, get_port
 
-# Note that the locally defined layout and callbacks are defined after the page registry is declared
-
+# set up logging
+logging.basicConfig(
+    level=logging.DEBUG,
+    handlers=[logging.StreamHandler()],
+    format="%(asctime)s:%(levelname)s:%(name)s:%(funcName)s:%(message)s",
+)
 
 # -------------------------------------------
 # 2. App environment
@@ -101,10 +108,11 @@ app = Dash(
     ],
 )
 
+from callbacks.demo_callbacks import cbmanager as demo_cbmanager
+
 # 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
 from callbacks.framework_callbacks import cbmanager as framework_cbmanager
-from callbacks.demo_callbacks import cbmanager as demo_cbmanager
 from callbacks.locations_callbacks import cbmanager as locations_cbmanager
 from callbacks.species_callbacks import cbmanager as species_cbmanager
 

@@ -62,6 +62,5 @@ sidebar.append(
         "Clear uploaded data",
         id="locations_clear_data",
         className="my-3",
-        n_clicks=0,
     ),
 )

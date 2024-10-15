@@ -70,7 +70,7 @@ def figure_from_df(this_df_json) -> Figure:
             lon="Longitude",
             # show Australia by default
             center={"lat": -25.2744, "lon": 133.7751},
-            zoom=2
+            zoom=2,
         )
     else:
         this_df = pd.read_json(io.StringIO(this_df_json))
@@ -197,7 +197,7 @@ def get_sidebar(prefix, df):
 def update_a_locations_table(df_json, seqid, start_date, end_date):
     """define what happens when the locations data is changed"""
     if df_json is None:
-        raise PreventUpdate
+        return [], []
     df = pd.read_json(io.StringIO(df_json))
 
     # add the date column
@@ -219,6 +219,8 @@ def update_a_locations_table(df_json, seqid, start_date, end_date):
 
 def update_species_data(df_json, seqid):
     """define what happens when the demo species data is changed"""
+    if df_json is None:
+        return [], []
     df = pd.read_json(io.StringIO(df_json))
 
     if seqid != "":

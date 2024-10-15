@@ -133,10 +133,10 @@ def update_locations_temp(_timestamp, locations):
 )
 def upload_locations_data(contents, name):
     """update the output page"""
-    logger.debug("File upload triggered")
+    logger.debug("Locations file upload triggered")
     if contents is None:
         raise PreventUpdate
-    logger.debug("File uploaded")
+    logger.debug("Locations file uploaded")
     return parse_contents(contents, name).to_json()
 
 
@@ -149,8 +149,8 @@ def upload_locations_data(contents, name):
 )
 def upload_species_data(contents, name):
     """update the output page"""
-    logger.debug("File upload triggered")
+    logger.debug("Species file upload triggered")
     if contents is None:
         raise PreventUpdate
-    logger.debug("File uploaded")
+    logger.debug("Species file uploaded")
     return parse_contents(contents, name).to_json()
