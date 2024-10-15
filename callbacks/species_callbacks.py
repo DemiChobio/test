@@ -67,7 +67,7 @@ def update_species_locations_filtered(
 ):
     """define what happens to the species map when the demo locations data is changed"""
     if locations_df_json is None:
-        raise PreventUpdate
+        return None
     locations_df = pd.read_json(io.StringIO(locations_df_json))
 
     if len(species_selected) > 0:
