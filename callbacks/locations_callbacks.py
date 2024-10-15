@@ -5,7 +5,7 @@ import logging
 from typing import Any
 
 import pandas as pd
-from dash import ctx
+from dash import ctx, no_update
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
@@ -127,30 +127,52 @@ def update_locations_temp(_timestamp, locations):
 # implement locations data upload
 @cbmanager.callback(
     Output("locations", "data"),
-    Input("upload-locations-data", "contents"),
-    State("upload-locations-data", "filename"),
-    prevent_initial_call=True,
-)
-def upload_locations_data(contents, name):
-    """update the output page"""
-    logger.debug("Locations file upload triggered")
-    if contents is None:
-        raise PreventUpdate
-    logger.debug("Locations file uploaded")
-    return parse_contents(contents, name).to_json()
-
-
-# implement species data upload
-@cbmanager.callback(
     Output("species", "data"),
+    Output("locations", "clear_data"),
+    Output("species", "clear_data"),
+    Input("upload-locations-data", "contents"),
     Input("upload-species-data", "contents"),
+    Input("locations_clear_data_clicks", "modified_timestamp"),
+    State("upload-locations-data", "filename"),
     State("upload-species-data", "filename"),
+    State("locations_clear_data_clicks", "data"),
     prevent_initial_call=True,
 )
-def upload_species_data(contents, name):
+def upload_locations_n_species_data(
+    locations_contents,
+    species_contents,
+    _timestamp,
+    locations_name,
+    species_name,
+    n_clicks,
+):
     """update the output page"""
-    logger.debug("Species file upload triggered")
-    if contents is None:
-        raise PreventUpdate
-    logger.debug("Species file uploaded")
-    return parse_contents(contents, name).to_json()
+    if ctx.triggered_id == "upload-locations-data" and locations_contents is not None:
+        logger.debug("upload locations")
+        return (
+            parse_contents(locations_contents, locations_name).to_json(),
+            no_update,
+            False,
+            False,
+        )
+    if ctx.triggered_id == "upload-species-data" and species_contents is not None:
+        logger.debug("upload species")
+        return (
+            no_update,
+            parse_contents(species_contents, species_name).to_json(),
+            False,
+            False,
+        )
+    if ctx.triggered_id == "locations_clear_data_clicks" and n_clicks is not None:
+        logger.debug("clear data")
+        return no_update, no_update, True, True
+    raise PreventUpdate
+
+
+@cbmanager.callback(
+    Output("locations_clear_data_clicks", "data"),
+    Input("locations_clear_data", "n_clicks"),
+)
+def update_locations_clear_data_clicks(n_clicks):
+    """update the temporary locations clear data clicks variable"""
+    return n_clicks
