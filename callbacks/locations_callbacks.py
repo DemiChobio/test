@@ -128,6 +128,7 @@ def update_locations_temp(_timestamp, locations):
     Output("species", "data"),
     Output("locations", "clear_data"),
     Output("species", "clear_data"),
+    Output("locations_clear_data", "n_clicks"),
     Input("upload-locations-data", "contents"),
     Input("upload-species-data", "contents"),
     Input("locations_clear_data_clicks", "modified_timestamp"),
@@ -152,6 +153,7 @@ def upload_locations_n_species_data(
             no_update,
             False,
             False,
+            no_update
         )
     if ctx.triggered_id == "upload-species-data" and species_contents is not None:
         logger.debug("upload species")
@@ -160,17 +162,24 @@ def upload_locations_n_species_data(
             parse_contents(species_contents, species_name).to_json(),
             False,
             False,
+            no_update
         )
-    if ctx.triggered_id == "locations_clear_data_clicks" and n_clicks is not None:
-        logger.debug("clear data")
-        return no_update, no_update, True, True
+    if (
+        ctx.triggered_id == "locations_clear_data_clicks"
+        and n_clicks is not None
+        and n_clicks > 0
+    ):
+        logger.debug("clear data n_clicks: %s", n_clicks)
+        return no_update, no_update, True, True, 0
     raise PreventUpdate
 
 
 @cbmanager.callback(
     Output("locations_clear_data_clicks", "data"),
     Input("locations_clear_data", "n_clicks"),
+    prevent_initial_call=True,
 )
 def update_locations_clear_data_clicks(n_clicks):
     """update the temporary locations clear data clicks variable"""
+    logger.debug("update locations clear data clicks %s", n_clicks)
     return n_clicks
