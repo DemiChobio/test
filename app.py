@@ -113,12 +113,12 @@ from callbacks.demo_callbacks import cbmanager as demo_cbmanager
 # 2.4. Attach callbacks to app -------------
 # These need to be after app is declared so that the page registry is passed to the layout
 from callbacks.framework_callbacks import cbmanager as framework_cbmanager
-from callbacks.locations_callbacks import cbmanager as locations_cbmanager
+from callbacks.samples_callbacks import cbmanager as samples_cbmanager
 from callbacks.species_callbacks import cbmanager as species_cbmanager
 
 framework_cbmanager.attach_to_app(app)
 demo_cbmanager.attach_to_app(app)
-locations_cbmanager.attach_to_app(app)
+samples_cbmanager.attach_to_app(app)
 species_cbmanager.attach_to_app(app)
 
 # 2.5. Import app layout --------------------
