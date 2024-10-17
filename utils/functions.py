@@ -61,7 +61,7 @@ def get_species_df() -> pd.DataFrame:
     return species_df
 
 
-def figure_from_df(this_df_json) -> Figure:
+def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
     """generate a figure from a data frame"""
     if this_df_json is None:
         fig = px.scatter_mapbox(
@@ -82,6 +82,12 @@ def figure_from_df(this_df_json) -> Figure:
             hover_data="Site name",
             custom_data="SEQID",
         )
+        if this_species_df_json is not None:
+            this_species_df = pd.read_json(io.StringIO(this_species_df_json))
+            this_df["species_count"] = this_df["SEQID"].apply(
+                count_species_at_location, args=(this_species_df)
+            )
+            fig.update_layout(size="species_count")
         fig.update_layout(clickmode="event+select")
     fig.update_layout(mapbox_style="open-street-map")
     return fig
@@ -264,3 +270,11 @@ def update_species_data(df_json, seqid):
         df = pd.DataFrame(df, columns=col)
 
     return columns_from_df(df), records_from_df(df)
+
+
+def count_species_at_location(location, df):
+    """given a species data frame and a location return the number of different
+    species there"""
+    return len(
+        df[location][pd.to_numeric(df[location], errors="coerce").notnull().gt(0)]
+    )

@@ -45,11 +45,15 @@ def update_locations_locations_table(seqid, start_date, end_date, _timestamp, df
 @cbmanager.callback(
     Output("locations_map_graph", "figure"),
     Input("locations", "modified_timestamp"),
+    Input("species", "modified_timestamp"),
     State("locations", "data"),
+    State("species", "data"),
 )
-def update_locations_map_graph(_timestamp, df_json):
+def update_locations_map_graph(
+    _timestamp, _species_timestamp, df_json, species_df_json
+):
     """define what happens to the locations map when the demo locations data is changed"""
-    return figure_from_df(df_json)
+    return figure_from_df(df_json, species_df_json)
 
 
 # update the species table on the locations page
