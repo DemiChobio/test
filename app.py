@@ -69,7 +69,7 @@ from layout import reactive_data as rd
 from scope import global_vars as gv
 from utils.server import get_host, get_port
 
-# set up logging
+# set up logging. The log level should be changed when going to production.
 logging.basicConfig(
     level=logging.DEBUG,
     handlers=[logging.StreamHandler()],

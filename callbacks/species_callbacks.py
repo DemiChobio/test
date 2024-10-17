@@ -85,7 +85,15 @@ def update_species_samples_filtered(
             # get the samples above the threshold
             new_df = pd.DataFrame(species_row, columns=sample_cols)
             matching_samples.update(
-                list(new_df.loc[:, new_df.astype(int).gt(0).any()].columns)
+                list(
+                    new_df.loc[
+                        :,
+                        new_df.apply(pd.to_numeric, errors="coerce")
+                        .fillna(0)
+                        .gt(0)
+                        .any(),
+                    ].columns
+                )
             )
         samples_df = samples_df[samples_df["SEQID"].isin(matching_samples)]
 
