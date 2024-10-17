@@ -64,13 +64,13 @@ event = {"event": "click", "props": ["srcElement.className", "srcElement.innerTe
 # Add global definitions here
 
 # define the two data frames used in this demo
-locations_df = None
+samples_df = None
 species_df = None
-locations_csv = "locations.csv"
+samples_csv = "samples.csv"
 species_csv = "species.csv"
 
 # define the minimum columns for input files
-locations_columns = [
+samples_columns = [
     "Sample ID",
     "SEQID",
     "Site name",

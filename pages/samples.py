@@ -7,7 +7,7 @@ from dash import dash_table, dcc, html
 from scope import global_vars as gv
 from utils.functions import footer
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/locations", order=2)
+dash.register_page(__name__, title=gv.APP_NAME, path="/samples", order=2)
 
 
 def upload_container(file_type, container_id):
@@ -42,7 +42,7 @@ layout = dbc.Container(
         dbc.Row(
             [
                 dbc.Col(className="col-3"),
-                dbc.Col(upload_container("locations", "upload-locations-data")),
+                dbc.Col(upload_container("samples", "upload-samples-data")),
                 dbc.Col(
                     upload_container("species", "upload-species-data"),
                 ),
@@ -54,7 +54,7 @@ layout = dbc.Container(
                 dbc.Col(class_name="col-4"),
                 dbc.Col(
                     dbc.Alert(
-                        id="locations_alert",
+                        id="samples_alert",
                         color="warning",
                         dismissable=True,
                         is_open=False,
@@ -67,7 +67,7 @@ layout = dbc.Container(
         dbc.Row(
             dbc.Col(
                 dcc.Graph(
-                    id="locations_map_graph",
+                    id="samples_map_graph",
                 ),
             )
         ),
@@ -75,7 +75,7 @@ layout = dbc.Container(
             dbc.Col(
                 # Add the output table below the map graph
                 dash_table.DataTable(
-                    id="locations_locations_table",
+                    id="samples_samples_table",
                     page_size=5,
                 ),
                 className="mb-4",
@@ -84,14 +84,14 @@ layout = dbc.Container(
         dbc.Row(
             dbc.Col(
                 dash_table.DataTable(
-                    id="locations_species_table",
+                    id="samples_species_table",
                     page_size=5,
                 ),
             ),
         ),
         footer(),
-        dcc.Store(id="locations_reset_clicks", data=0),
-        dcc.Store(id="locations_temp"),
-        dcc.Store(id="locations_clear_data_clicks", data=0),
+        dcc.Store(id="samples_reset_clicks", data=0),
+        dcc.Store(id="samples_temp"),
+        dcc.Store(id="samples_clear_data_clicks", data=0),
     ],
 )

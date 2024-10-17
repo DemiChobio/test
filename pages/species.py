@@ -41,7 +41,7 @@ layout = dbc.Container(
             dbc.Col(
                 # Add the output table below the map graph
                 dash_table.DataTable(
-                    id="species_locations_table",
+                    id="species_samples_table",
                     page_size=5,
                 ),
                 className="mb-4",

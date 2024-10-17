@@ -38,7 +38,7 @@
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
 
-from utils.functions import get_locations_df_with_date, get_sidebar
+from utils.functions import get_samples_df_with_date, get_sidebar
 
 # 1.0. Logging -------------------
 # import logging
@@ -51,4 +51,4 @@ from utils.functions import get_locations_df_with_date, get_sidebar
 
 
 # 2.1. Homepage sidebar -----------------
-sidebar = get_sidebar("demo", get_locations_df_with_date())
+sidebar = get_sidebar("demo", get_samples_df_with_date())
