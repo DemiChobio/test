@@ -76,7 +76,7 @@ def update_species_samples_filtered(
         species_df = pd.read_json(io.StringIO(species_df_json))
 
         # get just the sample columns
-        sample_cols = get_sample_columns(species_df)
+        sample_cols = get_sample_columns(species_df, samples_df)
         matching_samples = set()
 
         for row in species_selected:
@@ -95,7 +95,7 @@ def update_species_samples_filtered(
                     ].columns
                 )
             )
-        samples_df = samples_df[samples_df["SEQID"].isin(matching_samples)]
+        samples_df = samples_df[samples_df["Sample ID"].isin(matching_samples)]
 
     return samples_df.to_json()
 
@@ -109,11 +109,11 @@ def update_species_samples_filtered(
     State("species", "data"),
     prevent_initial_call=True,
 )
-def update_species_species_data(seqid, _timestamp, df_json):
+def update_species_species_data(sample_id, _timestamp, df_json):
     """define what happens when the demo species data is changed"""
     if df_json is None:
         raise PreventUpdate
-    return update_species_data(df_json, seqid)
+    return update_species_data(df_json, sample_id)
 
 
 @cbmanager.callback(

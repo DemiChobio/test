@@ -36,9 +36,9 @@ logger = logging.getLogger(__name__)
     Input("samples", "modified_timestamp"),
     State("samples", "data"),
 )
-def update_samples_samples_table(seqid, start_date, end_date, _timestamp, df_json):
+def update_samples_samples_table(sample_id, start_date, end_date, _timestamp, df_json):
     """define what happens when the demo samples data is changed"""
-    return update_a_samples_table(df_json, seqid, start_date, end_date)
+    return update_a_samples_table(df_json, sample_id, start_date, end_date)
 
 
 # update samples page map
@@ -61,9 +61,9 @@ def update_samples_map_graph(_timestamp, df_json):
     State("species", "data"),
     prevent_initial_call=True,
 )
-def update_samples_species_data(seqid, _timestamp, df_json):
+def update_samples_species_data(sample_id, _timestamp, df_json):
     """define what happens when the demo species data is changed"""
-    return update_species_data(df_json, seqid)
+    return update_species_data(df_json, sample_id)
 
 
 # update samples page filters

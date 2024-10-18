@@ -22,7 +22,7 @@ def upload_container(file_type, container_id):
                         html.Span(file_type, style={"font-weight": "bold"}),
                         " CSV file or ",
                         html.A(
-                            "Select Files",
+                            "Select File",
                             className="link-underline-primary",
                         ),
                     ]

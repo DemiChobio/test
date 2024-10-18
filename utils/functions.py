@@ -78,9 +78,9 @@ def figure_from_df(this_df_json) -> Figure:
             this_df,
             lat="Latitude",
             lon="Longitude",
-            hover_name="SEQID",
+            hover_name="Sample ID",
             hover_data="Site name",
-            custom_data="SEQID",
+            custom_data="Sample ID",
         )
         fig.update_layout(clickmode="event+select")
     fig.update_layout(mapbox_style="open-street-map")
@@ -124,10 +124,9 @@ def longlat(this_df) -> pd.DataFrame:
     return this_df
 
 
-def get_sample_columns(df):
+def get_sample_columns(this_species_df, this_samples_df):
     """get the columns from a species table which are the samples"""
-    sample_cols = [col for col in df.columns if col.startswith("SE")]
-    return sample_cols
+    return list(set(this_species_df.columns) & set(this_samples_df["Sample ID"]))
 
 
 # def for upload file
@@ -176,11 +175,11 @@ def parse_contents(contents, filename, min_columns):
             df_upload = longlat(df_upload)
         except (ValueError, TypeError) as e:
             raise ValueError("Problem processing coordinates") from e
-    else:
-        # make sure there is at least one sample
-        sample_cols = get_sample_columns(df_upload)
-        if len(sample_cols) == 0:
-            raise ValueError("No sample columns found. Must start with 'SE'.")
+    # else:
+    #     # make sure there is at least one sample
+    #     sample_cols = get_sample_columns(df_upload)
+    #     if len(sample_cols) == 0:
+    #         raise ValueError("No sample columns found. Must start with 'SE'.")
     return df_upload
 
 
@@ -230,7 +229,7 @@ def get_sidebar(prefix, df):
     ]
 
 
-def update_a_samples_table(df_json, seqid, start_date, end_date):
+def update_a_samples_table(df_json, sample_id, start_date, end_date):
     """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
@@ -247,20 +246,47 @@ def update_a_samples_table(df_json, seqid, start_date, end_date):
         df = df.drop("date", axis=1)
 
     # filter by sample if given
-    if seqid != "":
-        df = df[df["SEQID"] == seqid]
+    if sample_id != "":
+        df = df[df["Sample ID"] == sample_id]
 
     return columns_from_df(df), records_from_df(df)
 
 
-def update_species_data(df_json, seqid):
+def update_species_data(df_json, sample_id):
     """define what happens when the demo species data is changed"""
     if df_json is None:
         return [], []
     df = pd.read_json(io.StringIO(df_json))
 
-    if seqid != "":
-        col = ["Species", "Fish code", "GB Accession", seqid]
+    if sample_id != "":
+        col = ["Species", "Fish code", "GB Accession", sample_id]
         df = pd.DataFrame(df, columns=col)
 
     return columns_from_df(df), records_from_df(df)
+
+
+def rename_sample_columns(df):
+    """refer to the samples table and rename columns in the input table"""
+    # loop through SEQID columns in species table
+    for column in [col for col in df.columns if col.startswith("SE")]:
+        # get the sampled ID associated with this SEQID
+        sample_id = samples_df[samples_df["SEQID"] == column].iloc[0]["Sample ID"]
+        df.rename(columns={column: sample_id}, inplace=True)
+    return df
+
+
+def rename_columns_in_species_files():
+    """this function is here to convert species data files to refer to sample ID rather
+    than SEQID"""
+    global species_df
+
+    # update the species demo file
+    species_df = rename_sample_columns(species_df)
+    species_df.to_csv(data_path / species_csv, index=False)
+
+    # update the test species files
+    # look through the test data
+    for species_file in (script_path.parent / "test_data").glob("species*.csv"):
+        species_file_df = pd.read_csv(species_file)
+        species_file_df = rename_sample_columns(species_file_df)
+        species_file_df.to_csv(species_file, index=False)

@@ -43,10 +43,10 @@ def update_demo_samples_table(
     _Locations_timestamp,
     _samples_selected_timestamp,
     df_json,
-    seqid,
+    sample_id,
 ):
     """define what happens when the demo samples data is changed"""
-    return update_a_samples_table(df_json, seqid, start_date, end_date)
+    return update_a_samples_table(df_json, sample_id, start_date, end_date)
 
 
 # update demo map
@@ -66,9 +66,9 @@ def update_demo_map_graph(df_json):
     Input("demo_species", "data"),
     Input("demo_sample_selected", "data"),
 )
-def update_demo_species_data(df_json, seqid):
+def update_demo_species_data(df_json, sample_id):
     """define what happens when the demo species data is changed"""
-    return update_species_data(df_json, seqid)
+    return update_species_data(df_json, sample_id)
 
 
 # update demo filters
