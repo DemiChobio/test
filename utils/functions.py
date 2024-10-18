@@ -15,9 +15,17 @@ from dash import dcc, html
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
-from scope.global_vars import samples_csv, samples_df, species_csv, species_df
+from scope.global_vars import (
+    samples_columns,
+    samples_csv,
+    samples_df,
+    species_columns,
+    species_csv,
+    species_df,
+)
 
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 
 # define some paths to use
 script_path = Path(__file__).parent.absolute()
@@ -161,25 +169,54 @@ def parse_contents(contents, filename, min_columns):
                 f"columns {min_columns}"
             ),
         )
-
-    # tests for samples data
-    if "Collection date" in uploaded_columns:
-        # try converting the Collection date column
-        try:
-            update_date_column(df_upload)
-        except (ParseError, ValueError) as e:
-            raise ValueError("Problem with Collection date data") from e
-
-        # try processing coordinates
-        try:
-            df_upload = longlat(df_upload)
-        except (ValueError, TypeError) as e:
-            raise ValueError("Problem processing coordinates") from e
     # else:
     #     # make sure there is at least one sample
     #     sample_cols = get_sample_columns(df_upload)
     #     if len(sample_cols) == 0:
     #         raise ValueError("No sample columns found. Must start with 'SE'.")
+    return df_upload
+
+
+def check_samples_data(df_upload):
+    """verify the samples data uploaded"""
+    # try converting the Collection date column
+    logger.debug("Checking samples data")
+    try:
+        update_date_column(df_upload)
+    except (ParseError, ValueError) as e:
+        raise ValueError("Problem with Collection date data") from e
+
+    # try processing coordinates
+    try:
+        df_upload = longlat(df_upload)
+    except (ValueError, TypeError) as e:
+        raise ValueError("Problem processing coordinates") from e
+    return df_upload
+
+
+def parse_samples_contents(contents, filename):
+    """parse an uploaded samples file"""
+    df_upload = parse_contents(contents, filename, samples_columns)
+    df_upload = check_samples_data(df_upload)
+    return df_upload
+
+
+def check_species_data(df_upload, samples_df_json):
+    """verify the species data uploaded"""
+    this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+    if len(get_sample_columns(df_upload, this_samples_df)) == 0:
+        raise ValueError(
+            (
+                "No sample columns found. There must be at least one column with a title"
+                " of a sample id from the samples table."
+            )
+        )
+
+
+def parse_species_contents(contents, filename, samples_df_json):
+    """parse an uploaded species file"""
+    df_upload = parse_contents(contents, filename, species_columns)
+    check_species_data(df_upload, samples_df_json)
     return df_upload
 
 
