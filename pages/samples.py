@@ -9,8 +9,14 @@ from utils.functions import footer
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/samples", order=2)
 
+upload_container_margins = "p-3 m-3"
+upload_container_enabled = f"text-bg-light {upload_container_margins}"
+upload_container_disabled = f"upload-disabled {upload_container_margins}"
 
-def upload_container(file_type, container_id):
+
+def upload_container(
+    file_type: str, container_id: str, disabled: bool, card_class: str
+):
     """define how an upload container is rendered"""
     return (
         dbc.Card(
@@ -22,13 +28,16 @@ def upload_container(file_type, container_id):
                         html.Span(file_type, style={"font-weight": "bold"}),
                         " CSV file or ",
                         html.A(
-                            "Select Files",
+                            "Select File",
                             className="link-underline-primary",
                         ),
                     ]
                 ),
+                disabled=disabled,
+                className_disabled="upload-disabled",
             ),
-            className="text-bg-light p-3 m-3",
+            id=f"{container_id}-card",
+            className=card_class,
         ),
     )
 
@@ -42,9 +51,21 @@ layout = dbc.Container(
         dbc.Row(
             [
                 dbc.Col(className="col-3"),
-                dbc.Col(upload_container("samples", "upload-samples-data")),
                 dbc.Col(
-                    upload_container("species", "upload-species-data"),
+                    upload_container(
+                        "samples",
+                        "upload-samples-data",
+                        False,
+                        upload_container_enabled,
+                    )
+                ),
+                dbc.Col(
+                    upload_container(
+                        "species",
+                        "upload-species-data",
+                        True,
+                        upload_container_disabled,
+                    ),
                 ),
                 dbc.Col(className="col-3"),
             ]
@@ -63,6 +84,12 @@ layout = dbc.Container(
                 ),
                 dbc.Col(class_name="col-5"),
             ]
+        ),
+        dbc.Row(
+            dbc.Col(
+                "Samples data must be uploaded before the species data.",
+                className="text-center",
+            )
         ),
         dbc.Row(
             dbc.Col(

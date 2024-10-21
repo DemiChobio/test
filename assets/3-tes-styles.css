@@ -79,3 +79,8 @@ footer {
     height: var(--footer-height);
     font-size: 0.5em;
 }
+
+/* define how a disabled upload box looks */
+.upload-disabled {
+    background-color: #ead8d4;
+}

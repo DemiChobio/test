@@ -71,11 +71,11 @@ from utils.server import get_host, get_port
 
 # set up logging. The log level should be changed when going to production.
 logging.basicConfig(
-    level=logging.DEBUG,
     handlers=[logging.StreamHandler()],
     format="%(asctime)s:%(levelname)s:%(name)s:%(funcName)s:%(message)s",
 )
-
+# use reduced logging for a particular logger
+logging.getLogger("werkzeug").setLevel(logging.WARNING)
 # -------------------------------------------
 # 2. App environment
 # -------------------------------------------

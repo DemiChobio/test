@@ -42,7 +42,8 @@
         "Senaps",
         "SEQID",
         "toggler",
-        "venv"
+        "venv",
+        "werkzeug"
     ],
     "terminal.integrated.fontFamily": "MesloLGS NF",
     "atlascode.jira.statusbar.showProduct": true

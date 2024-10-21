@@ -72,10 +72,9 @@ species_csv = "species.csv"
 # define the minimum columns for input files
 samples_columns = [
     "Sample ID",
-    "SEQID",
     "Site name",
     "Latitude",
     "Longitude",
     "Collection date",
 ]
-species_columns = ["Species", "Fish code", "GB Accession"]
+species_columns = ["Species"]
