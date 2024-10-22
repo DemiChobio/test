@@ -12,8 +12,8 @@ from dash.exceptions import PreventUpdate
 from callbacks.callback_manager import CallbackManager
 from utils.functions import (
     figure_from_df,
-    get_location_columns,
-    update_a_locations_table,
+    get_sample_columns,
+    update_a_samples_table,
     update_date_column,
     update_species_data,
 )
@@ -25,87 +25,95 @@ logger = logging.getLogger(__name__)
 # -------------------------------------------
 
 
-# update the species page locations table
+# update the species page samples table
 @cbmanager.callback(
-    Output("species_locations_table", "columns"),
-    Output("species_locations_table", "data"),
+    Output("species_samples_table", "columns"),
+    Output("species_samples_table", "data"),
     Input("species_date_picker", "start_date"),
     Input("species_date_picker", "end_date"),
-    Input("species_locations_filtered", "modified_timestamp"),
-    State("species_locations_filtered", "data"),
+    Input("species_samples_filtered", "modified_timestamp"),
+    State("species_samples_filtered", "data"),
 )
-def update_species_locations_table(start_date, end_date, _timestamp, df_json):
-    """define what happens when the demo locations data is changed"""
-    return update_a_locations_table(df_json, "", start_date, end_date)
+def update_species_samples_table(start_date, end_date, _timestamp, df_json):
+    """define what happens when the demo samples data is changed"""
+    return update_a_samples_table(df_json, "", start_date, end_date)
 
 
 # update the species page map
 @cbmanager.callback(
     Output("species_map_graph", "figure"),
-    Input("species_locations_filtered", "modified_timestamp"),
-    State("species_locations_filtered", "data"),
+    Input("species_samples_filtered", "modified_timestamp"),
+    State("species_samples_filtered", "data"),
 )
 def update_species_map_graph(_timestamp, df_json):
-    """define what happens to the locations map when the demo locations data is changed"""
+    """define what happens to the samples map when the demo samples data is changed"""
     return figure_from_df(df_json)
 
 
-# update the filtered version of the species page locations table
+# update the filtered version of the species page samples table
 @cbmanager.callback(
-    Output("species_locations_filtered", "data"),
-    Input("locations", "modified_timestamp"),
+    Output("species_samples_filtered", "data"),
+    Input("samples", "modified_timestamp"),
     Input("species_selected", "modified_timestamp"),
-    State("locations", "data"),
+    State("samples", "data"),
     State("species_selected", "data"),
     State("species", "data"),
 )
-def update_species_locations_filtered(
-    _locations_timestamp,
+def update_species_samples_filtered(
+    _samples_timestamp,
     _species_selected_timestamp,
-    locations_df_json,
+    samples_df_json,
     species_selected,
     species_df_json,
 ):
-    """define what happens to the species map when the demo locations data is changed"""
-    if locations_df_json is None:
+    """define what happens to the species map when the demo samples data is changed"""
+    if samples_df_json is None:
         return None
-    locations_df = pd.read_json(io.StringIO(locations_df_json))
+    samples_df = pd.read_json(io.StringIO(samples_df_json))
 
     if len(species_selected) > 0:
         # if there are selected species filter according to them
         species_df = pd.read_json(io.StringIO(species_df_json))
 
-        # get just the location columns
-        location_cols = get_location_columns(species_df)
-        matching_locations = set()
+        # get just the sample columns
+        sample_cols = get_sample_columns(species_df, samples_df)
+        matching_samples = set()
 
         for row in species_selected:
             species_row = species_df.iloc[[row]]
 
-            # get the locations above the threshold
-            new_df = pd.DataFrame(species_row, columns=location_cols)
-            matching_locations.update(
-                list(new_df.loc[:, new_df.astype(int).gt(0).any()].columns)
+            # get the samples above the threshold
+            new_df = pd.DataFrame(species_row, columns=sample_cols)
+            matching_samples.update(
+                list(
+                    new_df.loc[
+                        :,
+                        new_df.apply(pd.to_numeric, errors="coerce")
+                        .fillna(0)
+                        .gt(0)
+                        .any(),
+                    ].columns
+                )
             )
-        locations_df = locations_df[locations_df["SEQID"].isin(matching_locations)]
+        samples_df = samples_df[samples_df["Sample ID"].isin(matching_samples)]
 
-    return locations_df.to_json()
+    return samples_df.to_json()
 
 
 # update the species table on the species page
 @cbmanager.callback(
     Output("species_species_table", "columns"),
     Output("species_species_table", "data"),
-    Input("location_selected", "data"),
+    Input("sample_selected", "data"),
     Input("species", "modified_timestamp"),
     State("species", "data"),
     prevent_initial_call=True,
 )
-def update_species_species_data(seqid, _timestamp, df_json):
+def update_species_species_data(sample_id, _timestamp, df_json):
     """define what happens when the demo species data is changed"""
     if df_json is None:
         raise PreventUpdate
-    return update_species_data(df_json, seqid)
+    return update_species_data(df_json, sample_id)
 
 
 @cbmanager.callback(
@@ -125,22 +133,22 @@ def hide_species_data(_timestamp, df_json):
     Output("species_date_picker", "start_date"),
     Output("species_date_picker", "end_date"),
     Input("species_reset_clicks", "modified_timestamp"),
-    Input("species_locations_filtered", "modified_timestamp"),
+    Input("species_samples_filtered", "modified_timestamp"),
     State("species_reset_clicks", "data"),
-    State("species_locations_filtered", "data"),
+    State("species_samples_filtered", "data"),
     prevent_initial_call=True,
 )
-def display_species_locations(
+def display_species_samples(
     _species_reset_clicks_timestamp,
-    _species_locations_filtered_timestamp,
+    _species_samples_filtered_timestamp,
     _n_clicks,
-    locations_temp_df_json,
+    samples_temp_df_json,
 ) -> Any:
     """define what happens when the map on the demo page is clicked"""
-    if locations_temp_df_json is None:
+    if samples_temp_df_json is None:
         raise PreventUpdate
-    location_df = update_date_column(pd.read_json(io.StringIO(locations_temp_df_json)))
-    return location_df["date"].min(), location_df["date"].max()
+    sample_df = update_date_column(pd.read_json(io.StringIO(samples_temp_df_json)))
+    return sample_df["date"].min(), sample_df["date"].max()
 
 
 # update what species is selected on the species page species table

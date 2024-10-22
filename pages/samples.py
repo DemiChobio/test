@@ -7,10 +7,16 @@ from dash import dash_table, dcc, html
 from scope import global_vars as gv
 from utils.functions import footer
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/locations", order=2)
+dash.register_page(__name__, title=gv.APP_NAME, path="/samples", order=2)
+
+upload_container_margins = "p-3 m-3"
+upload_container_enabled = f"text-bg-light {upload_container_margins}"
+upload_container_disabled = f"upload-disabled {upload_container_margins}"
 
 
-def upload_container(file_type, container_id):
+def upload_container(
+    file_type: str, container_id: str, disabled: bool, card_class: str
+):
     """define how an upload container is rendered"""
     return (
         dbc.Card(
@@ -22,13 +28,16 @@ def upload_container(file_type, container_id):
                         html.Span(file_type, style={"font-weight": "bold"}),
                         " CSV file or ",
                         html.A(
-                            "Select Files",
+                            "Select File",
                             className="link-underline-primary",
                         ),
                     ]
                 ),
+                disabled=disabled,
+                className_disabled="upload-disabled",
             ),
-            className="text-bg-light p-3 m-3",
+            id=f"{container_id}-card",
+            className=card_class,
         ),
     )
 
@@ -42,9 +51,21 @@ layout = dbc.Container(
         dbc.Row(
             [
                 dbc.Col(className="col-3"),
-                dbc.Col(upload_container("locations", "upload-locations-data")),
                 dbc.Col(
-                    upload_container("species", "upload-species-data"),
+                    upload_container(
+                        "samples",
+                        "upload-samples-data",
+                        False,
+                        upload_container_enabled,
+                    )
+                ),
+                dbc.Col(
+                    upload_container(
+                        "species",
+                        "upload-species-data",
+                        True,
+                        upload_container_disabled,
+                    ),
                 ),
                 dbc.Col(className="col-3"),
             ]
@@ -54,7 +75,7 @@ layout = dbc.Container(
                 dbc.Col(class_name="col-4"),
                 dbc.Col(
                     dbc.Alert(
-                        id="locations_alert",
+                        id="samples_alert",
                         color="warning",
                         dismissable=True,
                         is_open=False,
@@ -66,8 +87,14 @@ layout = dbc.Container(
         ),
         dbc.Row(
             dbc.Col(
+                "Samples data must be uploaded before the species data.",
+                className="text-center",
+            )
+        ),
+        dbc.Row(
+            dbc.Col(
                 dcc.Graph(
-                    id="locations_map_graph",
+                    id="samples_map_graph",
                 ),
             )
         ),
@@ -75,7 +102,7 @@ layout = dbc.Container(
             dbc.Col(
                 # Add the output table below the map graph
                 dash_table.DataTable(
-                    id="locations_locations_table",
+                    id="samples_samples_table",
                     page_size=5,
                 ),
                 className="mb-4",
@@ -84,14 +111,14 @@ layout = dbc.Container(
         dbc.Row(
             dbc.Col(
                 dash_table.DataTable(
-                    id="locations_species_table",
+                    id="samples_species_table",
                     page_size=5,
                 ),
             ),
         ),
         footer(),
-        dcc.Store(id="locations_reset_clicks", data=0),
-        dcc.Store(id="locations_temp"),
-        dcc.Store(id="locations_clear_data_clicks", data=0),
+        dcc.Store(id="samples_reset_clicks", data=0),
+        dcc.Store(id="samples_temp"),
+        dcc.Store(id="samples_clear_data_clicks", data=0),
     ],
 )

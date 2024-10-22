@@ -17,10 +17,12 @@
         "dropna",
         "endlink",
         "Eveleigh",
+        "fillna",
         "fullscreen",
         "iloc",
         "initialiser",
         "isin",
+        "levelname",
         "mantine",
         "mapbox",
         "mapboxgl",
@@ -40,7 +42,8 @@
         "Senaps",
         "SEQID",
         "toggler",
-        "venv"
+        "venv",
+        "werkzeug"
     ],
     "terminal.integrated.fontFamily": "MesloLGS NF",
     "atlascode.jira.statusbar.showProduct": true

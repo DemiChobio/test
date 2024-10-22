@@ -15,9 +15,17 @@ from dash import dcc, html
 from plotly.graph_objs._figure import Figure
 
 # pylint: disable=unused-import
-from scope.global_vars import locations_csv, locations_df, species_csv, species_df
+from scope.global_vars import (
+    samples_columns,
+    samples_csv,
+    samples_df,
+    species_columns,
+    species_csv,
+    species_df,
+)
 
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 
 # define some paths to use
 script_path = Path(__file__).parent.absolute()
@@ -31,19 +39,19 @@ def update_date_column(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def get_locations_df() -> pd.DataFrame:
-    """return the location data frame generating if necessary"""
-    global locations_df
-    if locations_df is None:
-        logger.debug("reading location data")
-        locations_df = pd.read_csv(data_path / locations_csv)
-        locations_df = longlat(locations_df)
-    return locations_df
+def get_samples_df() -> pd.DataFrame:
+    """return the sample data frame generating if necessary"""
+    global samples_df
+    if samples_df is None:
+        logger.debug("reading sample data")
+        samples_df = pd.read_csv(data_path / samples_csv)
+        samples_df = longlat(samples_df)
+    return samples_df
 
 
-def get_locations_df_with_date() -> pd.DataFrame:
-    """return a version of the locations data frame with a date column"""
-    df = get_locations_df()
+def get_samples_df_with_date() -> pd.DataFrame:
+    """return a version of the samples data frame with a date column"""
+    df = get_samples_df()
     update_date_column(df)
     return df
 
@@ -52,7 +60,7 @@ def get_species_df() -> pd.DataFrame:
     """return the data frame generating if necessary"""
     global species_df
     if species_df is None:
-        logger.debug("reading second location data")
+        logger.debug("reading second sample data")
         species_df = pd.read_csv(data_path / species_csv)
         # drop columns which are completely empty
         species_df.dropna(how="all", axis=1, inplace=True)
@@ -78,9 +86,9 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
             this_df,
             lat="Latitude",
             lon="Longitude",
-            hover_name="SEQID",
+            hover_name="Sample ID",
             hover_data="Site name",
-            custom_data="SEQID",
+            custom_data="Sample ID",
         )
         if this_species_df_json is not None:
             this_species_df = pd.read_json(io.StringIO(this_species_df_json))
@@ -130,10 +138,9 @@ def longlat(this_df) -> pd.DataFrame:
     return this_df
 
 
-def get_location_columns(df):
-    """get the columns from a species table which are the locations"""
-    location_cols = [col for col in df.columns if col.startswith("SE")]
-    return location_cols
+def get_sample_columns(this_species_df, this_samples_df):
+    """get the columns from a species table which are the samples"""
+    return list(set(this_species_df.columns) & set(this_samples_df["Sample ID"]))
 
 
 # def for upload file
@@ -168,25 +175,54 @@ def parse_contents(contents, filename, min_columns):
                 f"columns {min_columns}"
             ),
         )
+    # else:
+    #     # make sure there is at least one sample
+    #     sample_cols = get_sample_columns(df_upload)
+    #     if len(sample_cols) == 0:
+    #         raise ValueError("No sample columns found. Must start with 'SE'.")
+    return df_upload
 
-    # tests for locations data
-    if "Collection date" in uploaded_columns:
-        # try converting the Collection date column
-        try:
-            update_date_column(df_upload)
-        except (ParseError, ValueError) as e:
-            raise ValueError("Problem with Collection date data") from e
 
-        # try processing coordinates
-        try:
-            df_upload = longlat(df_upload)
-        except (ValueError, TypeError) as e:
-            raise ValueError("Problem processing coordinates") from e
-    else:
-        # make sure there is at least one location
-        location_cols = get_location_columns(df_upload)
-        if len(location_cols) == 0:
-            raise ValueError("No location columns found. Must start with 'SE'.")
+def check_samples_data(df_upload):
+    """verify the samples data uploaded"""
+    # try converting the Collection date column
+    logger.debug("Checking samples data")
+    try:
+        update_date_column(df_upload)
+    except (ParseError, ValueError) as e:
+        raise ValueError("Problem with Collection date data") from e
+
+    # try processing coordinates
+    try:
+        df_upload = longlat(df_upload)
+    except (ValueError, TypeError) as e:
+        raise ValueError("Problem processing coordinates") from e
+    return df_upload
+
+
+def parse_samples_contents(contents, filename):
+    """parse an uploaded samples file"""
+    df_upload = parse_contents(contents, filename, samples_columns)
+    df_upload = check_samples_data(df_upload)
+    return df_upload
+
+
+def check_species_data(df_upload, samples_df_json):
+    """verify the species data uploaded"""
+    this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+    if len(get_sample_columns(df_upload, this_samples_df)) == 0:
+        raise ValueError(
+            (
+                "No sample columns found. There must be at least one column with a title"
+                " of a sample id from the samples table."
+            )
+        )
+
+
+def parse_species_contents(contents, filename, samples_df_json):
+    """parse an uploaded species file"""
+    df_upload = parse_contents(contents, filename, species_columns)
+    check_species_data(df_upload, samples_df_json)
     return df_upload
 
 
@@ -197,7 +233,7 @@ def footer() -> dbc.Row:
             html.Div(
                 children=html.Div(
                     className="position-absolute bottom-0 end-0 fs-5",
-                    children="Version 0.5.0",
+                    children="Version 0.6.1",
                 ),
             ),
         )
@@ -236,8 +272,8 @@ def get_sidebar(prefix, df):
     ]
 
 
-def update_a_locations_table(df_json, seqid, start_date, end_date):
-    """define what happens when the locations data is changed"""
+def update_a_samples_table(df_json, sample_id, start_date, end_date):
+    """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
     df = pd.read_json(io.StringIO(df_json))
@@ -252,21 +288,21 @@ def update_a_locations_table(df_json, seqid, start_date, end_date):
         df = df[(df["date"] >= start) & (df["date"] <= end)]
         df = df.drop("date", axis=1)
 
-    # filter by location if given
-    if seqid != "":
-        df = df[df["SEQID"] == seqid]
+    # filter by sample if given
+    if sample_id != "":
+        df = df[df["Sample ID"] == sample_id]
 
     return columns_from_df(df), records_from_df(df)
 
 
-def update_species_data(df_json, seqid):
+def update_species_data(df_json, sample_id):
     """define what happens when the demo species data is changed"""
     if df_json is None:
         return [], []
     df = pd.read_json(io.StringIO(df_json))
 
-    if seqid != "":
-        col = ["Species", "Fish code", "GB Accession", seqid]
+    if sample_id != "":
+        col = ["Species", "Fish code", "GB Accession", sample_id]
         df = pd.DataFrame(df, columns=col)
 
     return columns_from_df(df), records_from_df(df)
