@@ -1,10 +1,8 @@
 # pylint: disable=no-member
 """callbacks used for the demo page of the TES app"""
-import io
 import logging
 from typing import Any
 
-import pandas as pd
 from dash import ctx, dcc
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate

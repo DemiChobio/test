@@ -99,28 +99,59 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
             )
         else:
             this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-            this_df["Species count"] = this_df["Sample ID"].map(
-                lambda x: different_species_in_sample(x, this_species_df)
-            )
-            min_count = this_df["Species count"].min()
-            max_count = this_df["Species count"].max()
-            diff = max_count - min_count
-            this_df["size"] = this_df["Species count"].map(
-                lambda x: (x - min_count) / diff * circle_diff + circle_min
-            )
+            add_species_count(this_df, this_species_df)
+            this_df = aggregate_replicas(this_df)
+            add_size(this_df)
             fig = px.scatter_mapbox(
                 this_df,
                 lat="Latitude",
                 lon="Longitude",
-                hover_name="Sample ID",
-                hover_data={"size": False, "Site name": True, "Species count": True},
+                hover_name="Site name",
+                hover_data={
+                    "size": False,
+                    "Site name": True,
+                    "Species count": True,
+                    "replicas": True,
+                },
                 custom_data="Sample ID",
                 size="size",
                 size_max=circle_max,
+                color="replicas",
             )
         fig.update_layout(clickmode="event+select")
     fig.update_layout(mapbox_style="open-street-map")
     return fig
+
+
+def add_species_count(this_df, this_species_df):
+    """determine the species count"""
+    this_df["Species count"] = this_df["Sample ID"].map(
+        lambda x: different_species_in_sample(x, this_species_df)
+    )
+
+
+def add_size(this_df):
+    """get the size column based on the species count"""
+    min_count = this_df["Species count"].min()
+    max_count = this_df["Species count"].max()
+    diff = max_count - min_count
+    this_df["size"] = this_df["Species count"].map(
+        lambda x: (x - min_count) / diff * circle_diff + circle_min
+    )
+
+
+def aggregate_replicas(this_df):
+    """aggregate the samples at a location and on a date and produce number of replicas
+    and average species count"""
+    grouped_df = this_df.groupby(
+        ["Site name", "Latitude", "Longitude", "Collection date"], as_index=False
+    )
+    df1 = grouped_df.count().reset_index()
+    df2 = grouped_df.mean(numeric_only=True).reset_index()
+    df1.drop(columns=["Species count"], inplace=True)
+    df1["Species count"] = df2["Species count"]
+    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    return df1
 
 
 def columns_from_df(this_df: pd.DataFrame) -> List[str]:
