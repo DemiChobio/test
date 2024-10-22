@@ -52,11 +52,16 @@ def update_demo_samples_table(
 # update demo map
 @cbmanager.callback(
     Output("demo_map_graph", "figure"),
-    Input("demo_samples", "data"),
+    Input("demo_samples", "modified_timestamp"),
+    Input("demo_species", "modified_timestamp"),
+    State("demo_samples", "data"),
+    State("demo_species", "data"),
 )
-def update_demo_map_graph(df_json):
+def update_demo_map_graph(
+    _samples_timestamp, _species_timestamp, df_samples_json, df_species_json
+):
     """define what happens to the demo map when the demo samples data is changed"""
-    return figure_from_df(df_json)
+    return figure_from_df(df_samples_json, df_species_json)
 
 
 # update the demo species table

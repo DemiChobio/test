@@ -43,11 +43,15 @@ def update_species_samples_table(start_date, end_date, _timestamp, df_json):
 @cbmanager.callback(
     Output("species_map_graph", "figure"),
     Input("species_samples_filtered", "modified_timestamp"),
+    Input("species", "modified_timestamp"),
     State("species_samples_filtered", "data"),
+    State("species", "data"),
 )
-def update_species_map_graph(_timestamp, df_json):
+def update_species_map_graph(
+    _samples_timestamp, _species_timestamp, samples_df_json, species_df_json
+):
     """define what happens to the samples map when the demo samples data is changed"""
-    return figure_from_df(df_json)
+    return figure_from_df(samples_df_json, species_df_json)
 
 
 # update the filtered version of the species page samples table

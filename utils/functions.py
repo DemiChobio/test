@@ -69,6 +69,12 @@ def get_species_df() -> pd.DataFrame:
     return species_df
 
 
+# circle sizes
+circle_min = 1
+circle_max = 50
+circle_diff = circle_max - circle_min
+
+
 def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
     """generate a figure from a data frame"""
     if this_df_json is None:
@@ -82,20 +88,36 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
         )
     else:
         this_df = pd.read_json(io.StringIO(this_df_json))
-        fig = px.scatter_mapbox(
-            this_df,
-            lat="Latitude",
-            lon="Longitude",
-            hover_name="Sample ID",
-            hover_data="Site name",
-            custom_data="Sample ID",
-        )
-        if this_species_df_json is not None:
-            this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-            this_df["species_count"] = this_df["SEQID"].apply(
-                count_species_at_location, args=(this_species_df)
+        if this_species_df_json is None:
+            fig = px.scatter_mapbox(
+                this_df,
+                lat="Latitude",
+                lon="Longitude",
+                hover_name="Sample ID",
+                hover_data="Site name",
+                custom_data="Sample ID",
             )
-            fig.update_layout(size="species_count")
+        else:
+            this_species_df = pd.read_json(io.StringIO(this_species_df_json))
+            this_df["Species count"] = this_df["Sample ID"].map(
+                lambda x: different_species_in_sample(x, this_species_df)
+            )
+            min_count = this_df["Species count"].min()
+            max_count = this_df["Species count"].max()
+            diff = max_count - min_count
+            this_df["size"] = this_df["Species count"].map(
+                lambda x: (x - min_count) / diff * circle_diff + circle_min
+            )
+            fig = px.scatter_mapbox(
+                this_df,
+                lat="Latitude",
+                lon="Longitude",
+                hover_name="Sample ID",
+                hover_data={"size": False, "Site name": True, "Species count": True},
+                custom_data="Sample ID",
+                size="size",
+                size_max=circle_max,
+            )
         fig.update_layout(clickmode="event+select")
     fig.update_layout(mapbox_style="open-street-map")
     return fig
@@ -308,9 +330,7 @@ def update_species_data(df_json, sample_id):
     return columns_from_df(df), records_from_df(df)
 
 
-def count_species_at_location(location, df):
+def different_species_in_sample(sample, df):
     """given a species data frame and a location return the number of different
     species there"""
-    return len(
-        df[location][pd.to_numeric(df[location], errors="coerce").notnull().gt(0)]
-    )
+    return len(df[pd.to_numeric(df[sample], errors="coerce").fillna(0).gt(0)])
