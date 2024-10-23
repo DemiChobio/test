@@ -51,10 +51,10 @@ rdata = html.Div(
         dcc.Store(id="demo_samples", data=get_samples_df().to_json()),
         dcc.Store(id="demo_species", data=get_species_df().to_json()),
         # other data depends on a user.  Use local storage so it persists.
-        dcc.Store(id="demo_sample_selected", data="", storage_type="local"),
+        dcc.Store(id="demo_site_selected", data="", storage_type="local"),
         dcc.Store(id="samples", storage_type="local"),
         dcc.Store(id="species", storage_type="local"),
-        dcc.Store(id="sample_selected", data="", storage_type="local"),
+        dcc.Store(id="site_selected", data="", storage_type="local"),
         dcc.Store(id="species_selected", data=[], storage_type="local"),
         dcc.Store(id="species_samples_filtered", storage_type="local"),
         dcc.Store(id="species_reset_clicks", data=0),

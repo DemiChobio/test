@@ -113,12 +113,12 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
                     "Species count": True,
                     "replicas": True,
                 },
-                custom_data="Sample ID",
+                custom_data="Site name",
                 size="size",
                 size_max=circle_max,
                 color="replicas",
             )
-        fig.update_layout(clickmode="event+select")
+        # fig.update_layout(clickmode="event+select")
     fig.update_layout(mapbox_style="open-street-map")
     return fig
 
@@ -228,11 +228,6 @@ def parse_contents(contents, filename, min_columns):
                 f"columns {min_columns}"
             ),
         )
-    # else:
-    #     # make sure there is at least one sample
-    #     sample_cols = get_sample_columns(df_upload)
-    #     if len(sample_cols) == 0:
-    #         raise ValueError("No sample columns found. Must start with 'SE'.")
     return df_upload
 
 
@@ -325,7 +320,7 @@ def get_sidebar(prefix, df):
     ]
 
 
-def update_a_samples_table(df_json, sample_id, start_date, end_date):
+def update_a_samples_table(df_json, site_name, start_date, end_date):
     """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
@@ -341,22 +336,33 @@ def update_a_samples_table(df_json, sample_id, start_date, end_date):
         df = df[(df["date"] >= start) & (df["date"] <= end)]
         df = df.drop("date", axis=1)
 
-    # filter by sample if given
-    if sample_id != "":
-        df = df[df["Sample ID"] == sample_id]
+    # filter by site if given
+    if site_name != "":
+        df = df[df["Site name"] == site_name]
 
     return columns_from_df(df), records_from_df(df)
 
 
-def update_species_data(df_json, sample_id):
+def update_species_data(species_df_json, site_name, samples_df_json):
     """define what happens when the demo species data is changed"""
-    if df_json is None:
+    if species_df_json is None:
         return [], []
-    df = pd.read_json(io.StringIO(df_json))
+    df = pd.read_json(io.StringIO(species_df_json))
 
-    if sample_id != "":
-        col = ["Species", "Fish code", "GB Accession", sample_id]
-        df = pd.DataFrame(df, columns=col)
+    if site_name != "":
+        # we want to create a table whose columns are made up of columns which are
+        # not sample columns as well as sample columns that are associated with the
+        # given site
+        this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+        all_samples = list(this_samples_df["Sample ID"])
+        matching_samples = list(
+            this_samples_df[this_samples_df["Site name"] == site_name]["Sample ID"]
+        )
+        cols = list(df.columns)
+        for col in df.columns:
+            if col in all_samples and col not in matching_samples:
+                cols.remove(col)
+        df = pd.DataFrame(df, columns=cols)
 
     return columns_from_df(df), records_from_df(df)
 

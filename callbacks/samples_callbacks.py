@@ -33,15 +33,18 @@ logger.setLevel(logging.DEBUG)
 @cbmanager.callback(
     Output("samples_samples_table", "columns"),
     Output("samples_samples_table", "data"),
-    Input("sample_selected", "data"),
+    Input("site_selected", "modified_timestamp"),
     Input("samples_date_picker", "start_date"),
     Input("samples_date_picker", "end_date"),
     Input("samples", "modified_timestamp"),
     State("samples", "data"),
+    State("site_selected", "data"),
 )
-def update_samples_samples_table(sample_id, start_date, end_date, _timestamp, df_json):
+def update_samples_samples_table(
+    _site_timestamp, start_date, end_date, _samples_timestamp, df_json, site_name
+):
     """define what happens when the demo samples data is changed"""
-    return update_a_samples_table(df_json, sample_id, start_date, end_date)
+    return update_a_samples_table(df_json, site_name, start_date, end_date)
 
 
 # update samples page map
@@ -63,19 +66,29 @@ def update_samples_map_graph(
 @cbmanager.callback(
     Output("samples_species_table", "columns"),
     Output("samples_species_table", "data"),
-    Input("sample_selected", "data"),
+    Input("site_selected", "modified_timestamp"),
     Input("species", "modified_timestamp"),
+    Input("samples", "modified_timestamp"),
     State("species", "data"),
+    State("site_selected", "data"),
+    State("samples", "data"),
     prevent_initial_call=True,
 )
-def update_samples_species_data(sample_id, _timestamp, df_json):
+def update_samples_species_data(
+    _site_timestamp,
+    _species_timestamp,
+    _samples_timestamp,
+    species_df_json,
+    site_name,
+    samples_df_json,
+):
     """define what happens when the demo species data is changed"""
-    return update_species_data(df_json, sample_id)
+    return update_species_data(species_df_json, site_name, samples_df_json)
 
 
 # update samples page filters
 @cbmanager.callback(
-    Output("sample_selected", "data"),
+    Output("site_selected", "data"),
     Output("samples_date_picker", "start_date"),
     Output("samples_date_picker", "end_date"),
     Input("samples_map_graph", "clickData"),

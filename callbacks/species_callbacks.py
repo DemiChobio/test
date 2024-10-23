@@ -108,16 +108,26 @@ def update_species_samples_filtered(
 @cbmanager.callback(
     Output("species_species_table", "columns"),
     Output("species_species_table", "data"),
-    Input("sample_selected", "data"),
+    Input("site_selected", "modified_timestamp"),
     Input("species", "modified_timestamp"),
+    Input("samples", "modified_timestamp"),
+    State("site_selected", "data"),
     State("species", "data"),
+    State("samples", "data"),
     prevent_initial_call=True,
 )
-def update_species_species_data(sample_id, _timestamp, df_json):
+def update_species_species_data(
+    _site_timestamp,
+    _species_timestamp,
+    _samples_timestamp,
+    site_name,
+    species_df_json,
+    samples_df_json,
+):
     """define what happens when the demo species data is changed"""
-    if df_json is None:
+    if species_df_json is None:
         raise PreventUpdate
-    return update_species_data(df_json, sample_id)
+    return update_species_data(species_df_json, site_name, samples_df_json)
 
 
 @cbmanager.callback(

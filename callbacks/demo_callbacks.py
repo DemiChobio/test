@@ -31,9 +31,9 @@ logger = logging.getLogger(__name__)
     Input("demo_date_picker", "start_date"),
     Input("demo_date_picker", "end_date"),
     Input("demo_samples", "modified_timestamp"),
-    Input("demo_sample_selected", "modified_timestamp"),
+    Input("demo_site_selected", "modified_timestamp"),
     State("demo_samples", "data"),
-    State("demo_sample_selected", "data"),
+    State("demo_site_selected", "data"),
 )
 def update_demo_samples_table(
     start_date,
@@ -41,10 +41,10 @@ def update_demo_samples_table(
     _Locations_timestamp,
     _samples_selected_timestamp,
     df_json,
-    sample_id,
+    site_name,
 ):
     """define what happens when the demo samples data is changed"""
-    return update_a_samples_table(df_json, sample_id, start_date, end_date)
+    return update_a_samples_table(df_json, site_name, start_date, end_date)
 
 
 # update demo map
@@ -66,17 +66,28 @@ def update_demo_map_graph(
 @cbmanager.callback(
     Output("demo_species_table", "columns"),
     Output("demo_species_table", "data"),
-    Input("demo_species", "data"),
-    Input("demo_sample_selected", "data"),
+    Input("demo_species", "modified_timestamp"),
+    Input("demo_site_selected", "modified_timestamp"),
+    Input("demo_samples", "modified_timestamp"),
+    State("demo_species", "data"),
+    State("demo_site_selected", "data"),
+    State("demo_samples", "data"),
 )
-def update_demo_species_data(df_json, sample_id):
+def update_demo_species_data(
+    _species_timestamp,
+    _site_selected_timestamp,
+    _samples_timestamp,
+    species_df_json,
+    site_name,
+    samples_df_json,
+):
     """define what happens when the demo species data is changed"""
-    return update_species_data(df_json, sample_id)
+    return update_species_data(species_df_json, site_name, samples_df_json)
 
 
 # update demo filters
 @cbmanager.callback(
-    Output("demo_sample_selected", "data"),
+    Output("demo_site_selected", "data"),
     Output("demo_date_picker", "start_date"),
     Output("demo_date_picker", "end_date"),
     Input("demo_map_graph", "clickData"),
