@@ -1,10 +1,8 @@
 # pylint: disable=no-member
 """callbacks used for the demo page of the TES app"""
-import io
 import logging
 from typing import Any
 
-import pandas as pd
 from dash import ctx, dcc
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
@@ -21,6 +19,7 @@ from utils.functions import (
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 # -------------------------------------------
 # 2. Callbacks
 # -------------------------------------------
@@ -33,9 +32,9 @@ logger = logging.getLogger(__name__)
     Input("demo_date_picker", "start_date"),
     Input("demo_date_picker", "end_date"),
     Input("demo_samples", "modified_timestamp"),
-    Input("demo_sample_selected", "modified_timestamp"),
+    Input("demo_site_selected", "modified_timestamp"),
     State("demo_samples", "data"),
-    State("demo_sample_selected", "data"),
+    State("demo_site_selected", "data"),
 )
 def update_demo_samples_table(
     start_date,
@@ -43,10 +42,10 @@ def update_demo_samples_table(
     _Locations_timestamp,
     _samples_selected_timestamp,
     df_json,
-    sample_id,
+    site_name,
 ):
     """define what happens when the demo samples data is changed"""
-    return update_a_samples_table(df_json, sample_id, start_date, end_date)
+    return update_a_samples_table(df_json, site_name, start_date, end_date)
 
 
 # update demo map
@@ -54,11 +53,18 @@ def update_demo_samples_table(
     Output("demo_map_graph", "figure"),
     Input("demo_samples", "modified_timestamp"),
     Input("demo_species", "modified_timestamp"),
+    Input("demo_reset_clicks", "modified_timestamp"),
     State("demo_samples", "data"),
     State("demo_species", "data"),
+    State("demo_reset_clicks", "data"),
 )
 def update_demo_map_graph(
-    _samples_timestamp, _species_timestamp, df_samples_json, df_species_json
+    _samples_timestamp,
+    _species_timestamp,
+    _reset_clicks_timestamp,
+    df_samples_json,
+    df_species_json,
+    _reset_clicks,
 ):
     """define what happens to the demo map when the demo samples data is changed"""
     return figure_from_df(df_samples_json, df_species_json)
@@ -68,17 +74,28 @@ def update_demo_map_graph(
 @cbmanager.callback(
     Output("demo_species_table", "columns"),
     Output("demo_species_table", "data"),
-    Input("demo_species", "data"),
-    Input("demo_sample_selected", "data"),
+    Input("demo_species", "modified_timestamp"),
+    Input("demo_site_selected", "modified_timestamp"),
+    Input("demo_samples", "modified_timestamp"),
+    State("demo_species", "data"),
+    State("demo_site_selected", "data"),
+    State("demo_samples", "data"),
 )
-def update_demo_species_data(df_json, sample_id):
+def update_demo_species_data(
+    _species_timestamp,
+    _site_selected_timestamp,
+    _samples_timestamp,
+    species_df_json,
+    site_name,
+    samples_df_json,
+):
     """define what happens when the demo species data is changed"""
-    return update_species_data(df_json, sample_id)
+    return update_species_data(species_df_json, site_name, samples_df_json)
 
 
 # update demo filters
 @cbmanager.callback(
-    Output("demo_sample_selected", "data"),
+    Output("demo_site_selected", "data"),
     Output("demo_date_picker", "start_date"),
     Output("demo_date_picker", "end_date"),
     Input("demo_map_graph", "clickData"),
@@ -89,11 +106,11 @@ def update_demo_species_data(df_json, sample_id):
     prevent_initial_call=True,
 )
 def display_demo_click_data_sample(
-    clickData, _timestamp, _n_clicks, start_date, end_date
+    clickData, _timestamp, n_clicks, start_date, end_date
 ) -> Any:
     """define what happens when the map on the demo page is clicked"""
-    if clickData is None:
-        raise PreventUpdate
+    logger.debug("demo reset clicks %s", n_clicks)
+    logger.debug("click data %s", clickData)
     if ctx.triggered_id == "demo_map_graph":
         return clickData["points"][0]["customdata"][0], start_date, end_date
     return (

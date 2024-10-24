@@ -46,5 +46,7 @@
         "werkzeug"
     ],
     "terminal.integrated.fontFamily": "MesloLGS NF",
-    "atlascode.jira.statusbar.showProduct": true
+    "atlascode.jira.statusbar.showProduct": true,
+    "gitlens.codeLens.enabled": false,
+    "gitlens.plusFeatures.enabled": false
 }

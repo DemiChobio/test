@@ -75,9 +75,9 @@ circle_max = 50
 circle_diff = circle_max - circle_min
 
 
-def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
+def figure_from_df(this_df_json, this_species_df_json, selectable=True) -> Figure:
     """generate a figure from a data frame"""
-    if this_df_json is None:
+    if this_df_json is None or this_species_df_json is None:
         fig = px.scatter_mapbox(
             pd.DataFrame(columns=["Latitude", "Longitude"]),
             lat="Latitude",
@@ -88,46 +88,74 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
         )
     else:
         this_df = pd.read_json(io.StringIO(this_df_json))
-        if this_species_df_json is None:
-            fig = px.scatter_mapbox(
-                this_df,
-                lat="Latitude",
-                lon="Longitude",
-                hover_name="Sample ID",
-                hover_data="Site name",
-                custom_data="Sample ID",
-            )
+        this_species_df = pd.read_json(io.StringIO(this_species_df_json))
+        if "reads" in this_df.columns and this_df["reads"].max() > 0:
+            circle_col = "log reads"
+            circle_col_name = "reads"
+            mean_cols = [circle_col, circle_col_name]
         else:
-            this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-            # decide whether to use species count or reads for the circle size
-            if "reads" in this_df.columns and this_df["reads"].max() > 0:
-                circle_col = "log reads"
-                circle_col_name = "reads"
-            else:
-                circle_col = "Species count"
-                circle_col_name = circle_col
-                this_df[circle_col] = this_df["Sample ID"].map(
-                    lambda x: different_species_in_sample(x, this_species_df)
-                )
-            min_count = this_df[circle_col].min()
-            max_count = this_df[circle_col].max()
-            diff = max_count - min_count
-            this_df["size"] = this_df[circle_col].map(
-                lambda x: (x - min_count) / diff * circle_diff + circle_min
-            )
-            fig = px.scatter_mapbox(
-                this_df,
-                lat="Latitude",
-                lon="Longitude",
-                hover_name="Sample ID",
-                hover_data={"size": True, "Site name": True, circle_col_name: True},
-                custom_data="Sample ID",
-                size="size",
-                size_max=circle_max,
-            )
-        fig.update_layout(clickmode="event+select")
+            circle_col = "Species count"
+            circle_col_name = circle_col
+            add_species_count(this_df, this_species_df)
+            mean_cols = [circle_col]
+        this_df = aggregate_replicas(this_df, mean_cols)
+        add_size(this_df, circle_col)
+        fig = px.scatter_mapbox(
+            this_df,
+            lat="Latitude",
+            lon="Longitude",
+            hover_name="Site name",
+            hover_data={
+                "size": False,
+                "Site name": True,
+                circle_col_name: True,
+                "replicas": True,
+            },
+            custom_data="Site name",
+            size="size",
+            size_max=circle_max,
+            color="replicas",
+        )
     fig.update_layout(mapbox_style="open-street-map")
+    if selectable:
+        fig.update_layout(clickmode="event+select")
     return fig
+
+
+def add_species_count(this_df, this_species_df):
+    """determine the species count"""
+    this_df["Species count"] = this_df["Sample ID"].map(
+        lambda x: different_species_in_sample(x, this_species_df)
+    )
+
+
+def add_size(this_df, col):
+    """get the size column based on the given column"""
+    min_count = this_df[col].min()
+    max_count = this_df[col].max()
+    diff = max_count - min_count
+    if diff == 0:
+        this_df["size"] = circle_min
+    else:
+        this_df["size"] = this_df[col].map(
+            lambda x: (x - min_count) / diff * circle_diff + circle_min
+        )
+
+
+def aggregate_replicas(this_df, cols):
+    """aggregate the samples at a location and on a date and produce number of replicas
+    and averages for the columns given"""
+    grouped_df = this_df.groupby(
+        ["Site name", "Latitude", "Longitude", "Collection date"], as_index=False
+    )
+    # aggregate by count
+    df1 = grouped_df.count().reset_index()
+    # aggregate by mean
+    df2 = grouped_df.mean(numeric_only=True).reset_index()
+    df1.drop(columns=cols, inplace=True)
+    df1[cols] = df2[cols]
+    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    return df1
 
 
 def columns_from_df(this_df: pd.DataFrame) -> List[str]:
@@ -204,11 +232,6 @@ def parse_contents(contents, filename, min_columns):
                 f"columns {min_columns}"
             ),
         )
-    # else:
-    #     # make sure there is at least one sample
-    #     sample_cols = get_sample_columns(df_upload)
-    #     if len(sample_cols) == 0:
-    #         raise ValueError("No sample columns found. Must start with 'SE'.")
     return df_upload
 
 
@@ -301,7 +324,7 @@ def get_sidebar(prefix, df):
     ]
 
 
-def update_a_samples_table(df_json, sample_id, start_date, end_date):
+def update_a_samples_table(df_json, site_name, start_date, end_date):
     """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
@@ -317,22 +340,33 @@ def update_a_samples_table(df_json, sample_id, start_date, end_date):
         df = df[(df["date"] >= start) & (df["date"] <= end)]
         df = df.drop("date", axis=1)
 
-    # filter by sample if given
-    if sample_id != "":
-        df = df[df["Sample ID"] == sample_id]
+    # filter by site if given
+    if site_name != "":
+        df = df[df["Site name"] == site_name]
 
     return columns_from_df(df), records_from_df(df)
 
 
-def update_species_data(df_json, sample_id):
+def update_species_data(species_df_json, site_name, samples_df_json):
     """define what happens when the demo species data is changed"""
-    if df_json is None:
+    if species_df_json is None:
         return [], []
-    df = pd.read_json(io.StringIO(df_json))
+    df = pd.read_json(io.StringIO(species_df_json))
 
-    if sample_id != "":
-        col = ["Species", "Fish code", "GB Accession", sample_id]
-        df = pd.DataFrame(df, columns=col)
+    if site_name != "":
+        # we want to create a table whose columns are made up of columns which are
+        # not sample columns as well as sample columns that are associated with the
+        # given site
+        this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+        all_samples = list(this_samples_df["Sample ID"])
+        matching_samples = list(
+            this_samples_df[this_samples_df["Site name"] == site_name]["Sample ID"]
+        )
+        cols = list(df.columns)
+        for col in df.columns:
+            if col in all_samples and col not in matching_samples:
+                cols.remove(col)
+        df = pd.DataFrame(df, columns=cols)
 
     return columns_from_df(df), records_from_df(df)
 

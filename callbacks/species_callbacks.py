@@ -49,10 +49,13 @@ def update_species_samples_table(start_date, end_date, _timestamp, df_json):
     State("species", "data"),
 )
 def update_species_map_graph(
-    _samples_timestamp, _species_timestamp, samples_df_json, species_df_json
+    _samples_timestamp,
+    _species_timestamp,
+    samples_df_json,
+    species_df_json,
 ):
     """define what happens to the samples map when the demo samples data is changed"""
-    return figure_from_df(samples_df_json, species_df_json)
+    return figure_from_df(samples_df_json, species_df_json, False)
 
 
 # update the filtered version of the species page samples table
@@ -79,8 +82,8 @@ def update_species_samples_filtered(
     samples_df_with_reads = samples_df.copy().set_index("Sample ID")
 
     # by default the reads column is full of zeroes
-    samples_df_with_reads["reads"] = 0
-    samples_df_with_reads["log reads"] = 0
+    samples_df_with_reads["reads"] = 0.0
+    samples_df_with_reads["log reads"] = 0.0
 
     if len(species_selected) > 0:
         # if there are selected species filter according to them
@@ -122,9 +125,9 @@ def update_species_samples_filtered(
         samples_df = samples_df[samples_df["Sample ID"].isin(matching_samples)]
 
         # cap the reads to 100000
-        samples_df_with_reads[samples_df_with_reads["reads"] > 100000][
-            "log reads"
-        ] = 100000
+        samples_df_with_reads.loc[samples_df_with_reads["reads"] > 100000, "reads"] = (
+            100000
+        )
 
         # apply a logarithm to the reads
         mask = samples_df_with_reads["reads"] > 0
@@ -139,16 +142,26 @@ def update_species_samples_filtered(
 @cbmanager.callback(
     Output("species_species_table", "columns"),
     Output("species_species_table", "data"),
-    Input("sample_selected", "data"),
+    Input("site_selected", "modified_timestamp"),
     Input("species", "modified_timestamp"),
+    Input("samples", "modified_timestamp"),
+    State("site_selected", "data"),
     State("species", "data"),
+    State("samples", "data"),
     prevent_initial_call=True,
 )
-def update_species_species_data(sample_id, _timestamp, df_json):
+def update_species_species_data(
+    _site_timestamp,
+    _species_timestamp,
+    _samples_timestamp,
+    site_name,
+    species_df_json,
+    samples_df_json,
+):
     """define what happens when the demo species data is changed"""
-    if df_json is None:
+    if species_df_json is None:
         raise PreventUpdate
-    return update_species_data(df_json, sample_id)
+    return update_species_data(species_df_json, site_name, samples_df_json)
 
 
 @cbmanager.callback(
