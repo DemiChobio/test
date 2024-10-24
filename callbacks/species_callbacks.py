@@ -2,6 +2,7 @@
 """callbacks used for the species page of the TES app"""
 import io
 import logging
+import math
 from typing import Any
 
 import pandas as pd
@@ -79,6 +80,7 @@ def update_species_samples_filtered(
 
     # by default the reads column is full of zeroes
     samples_df_with_reads["reads"] = 0
+    samples_df_with_reads["log reads"] = 0
 
     if len(species_selected) > 0:
         # if there are selected species filter according to them
@@ -116,7 +118,19 @@ def update_species_samples_filtered(
             species = species_reads.index[0]
             samples_df_with_reads["reads"] += samples_df_with_reads[species]
             samples_df_with_reads.drop(columns=[species], inplace=True)
+
         samples_df = samples_df[samples_df["Sample ID"].isin(matching_samples)]
+
+        # cap the reads to 100000
+        samples_df_with_reads[samples_df_with_reads["reads"] > 100000][
+            "log reads"
+        ] = 100000
+
+        # apply a logarithm to the reads
+        mask = samples_df_with_reads["reads"] > 0
+        samples_df_with_reads.loc[mask, "log reads"] = samples_df_with_reads[mask][
+            "reads"
+        ].map(math.log10)
 
     return samples_df.to_json(), samples_df_with_reads.reset_index().to_json()
 
