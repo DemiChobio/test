@@ -89,6 +89,8 @@ python-decouple = "*"
 bumpversion = "*"
 openpyxl = "*"
 ipykernel = "*"
+jupyter = "*"
+nbformat = "*"
 
 [dev-packages]
 
