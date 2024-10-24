@@ -52,11 +52,18 @@ def update_samples_samples_table(
     Output("samples_map_graph", "figure"),
     Input("samples", "modified_timestamp"),
     Input("species", "modified_timestamp"),
+    Input("samples_reset_clicks", "modified_timestamp"),
     State("samples", "data"),
     State("species", "data"),
+    State("samples_reset_clicks", "data"),
 )
 def update_samples_map_graph(
-    _samples_timestamp, _species_timestamp, samples_df_json, species_df_json
+    _samples_timestamp,
+    _species_timestamp,
+    _reset_clicks_timestamp,
+    samples_df_json,
+    species_df_json,
+    _reset_clicks,
 ):
     """define what happens to the samples map when the demo samples data is changed"""
     return figure_from_df(samples_df_json, species_df_json)

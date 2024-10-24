@@ -19,6 +19,7 @@ from utils.functions import (
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 # -------------------------------------------
 # 2. Callbacks
 # -------------------------------------------
@@ -52,11 +53,18 @@ def update_demo_samples_table(
     Output("demo_map_graph", "figure"),
     Input("demo_samples", "modified_timestamp"),
     Input("demo_species", "modified_timestamp"),
+    Input("demo_reset_clicks", "modified_timestamp"),
     State("demo_samples", "data"),
     State("demo_species", "data"),
+    State("demo_reset_clicks", "data"),
 )
 def update_demo_map_graph(
-    _samples_timestamp, _species_timestamp, df_samples_json, df_species_json
+    _samples_timestamp,
+    _species_timestamp,
+    _reset_clicks_timestamp,
+    df_samples_json,
+    df_species_json,
+    _reset_clicks,
 ):
     """define what happens to the demo map when the demo samples data is changed"""
     return figure_from_df(df_samples_json, df_species_json)
@@ -98,11 +106,11 @@ def update_demo_species_data(
     prevent_initial_call=True,
 )
 def display_demo_click_data_sample(
-    clickData, _timestamp, _n_clicks, start_date, end_date
+    clickData, _timestamp, n_clicks, start_date, end_date
 ) -> Any:
     """define what happens when the map on the demo page is clicked"""
-    if clickData is None:
-        raise PreventUpdate
+    logger.debug("demo reset clicks %s", n_clicks)
+    logger.debug("click data %s", clickData)
     if ctx.triggered_id == "demo_map_graph":
         return clickData["points"][0]["customdata"][0], start_date, end_date
     return (

@@ -65,6 +65,7 @@ layout = dbc.Container(
                 ),
             ]
         ),
+        dbc.Row(dbc.Col(html.Div(id="selected_data"))),
         footer(),
         dcc.Download(id="download_samples"),
         dcc.Download(id="download_species"),

@@ -75,7 +75,7 @@ circle_max = 50
 circle_diff = circle_max - circle_min
 
 
-def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
+def figure_from_df(this_df_json, this_species_df_json, selectable=True) -> Figure:
     """generate a figure from a data frame"""
     if this_df_json is None:
         fig = px.scatter_mapbox(
@@ -88,38 +88,29 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
         )
     else:
         this_df = pd.read_json(io.StringIO(this_df_json))
-        if this_species_df_json is None:
-            fig = px.scatter_mapbox(
-                this_df,
-                lat="Latitude",
-                lon="Longitude",
-                hover_name="Sample ID",
-                hover_data="Site name",
-                custom_data="Sample ID",
-            )
-        else:
-            this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-            add_species_count(this_df, this_species_df)
-            this_df = aggregate_replicas(this_df)
-            add_size(this_df)
-            fig = px.scatter_mapbox(
-                this_df,
-                lat="Latitude",
-                lon="Longitude",
-                hover_name="Site name",
-                hover_data={
-                    "size": False,
-                    "Site name": True,
-                    "Species count": True,
-                    "replicas": True,
-                },
-                custom_data="Site name",
-                size="size",
-                size_max=circle_max,
-                color="replicas",
-            )
-        # fig.update_layout(clickmode="event+select")
+        this_species_df = pd.read_json(io.StringIO(this_species_df_json))
+        add_species_count(this_df, this_species_df)
+        this_df = aggregate_replicas(this_df)
+        add_size(this_df)
+        fig = px.scatter_mapbox(
+            this_df,
+            lat="Latitude",
+            lon="Longitude",
+            hover_name="Site name",
+            hover_data={
+                "size": False,
+                "Site name": True,
+                "Species count": True,
+                "replicas": True,
+            },
+            custom_data="Site name",
+            size="size",
+            size_max=circle_max,
+            color="replicas",
+        )
     fig.update_layout(mapbox_style="open-street-map")
+    if selectable:
+        fig.update_layout(clickmode="event+select")
     return fig
 
 

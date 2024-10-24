@@ -48,10 +48,13 @@ def update_species_samples_table(start_date, end_date, _timestamp, df_json):
     State("species", "data"),
 )
 def update_species_map_graph(
-    _samples_timestamp, _species_timestamp, samples_df_json, species_df_json
+    _samples_timestamp,
+    _species_timestamp,
+    samples_df_json,
+    species_df_json,
 ):
     """define what happens to the samples map when the demo samples data is changed"""
-    return figure_from_df(samples_df_json, species_df_json)
+    return figure_from_df(samples_df_json, species_df_json, False)
 
 
 # update the filtered version of the species page samples table
