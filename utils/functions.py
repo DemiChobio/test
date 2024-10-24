@@ -99,13 +99,18 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
             )
         else:
             this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-            this_df["Species count"] = this_df["Sample ID"].map(
-                lambda x: different_species_in_sample(x, this_species_df)
-            )
-            min_count = this_df["Species count"].min()
-            max_count = this_df["Species count"].max()
+            # decide whether to use species count or reads for the circle size
+            if "reads" in this_df.columns and this_df["reads"].max() > 0:
+                circle_col = "reads"
+            else:
+                circle_col = "Species count"
+                this_df[circle_col] = this_df["Sample ID"].map(
+                    lambda x: different_species_in_sample(x, this_species_df)
+                )
+            min_count = this_df[circle_col].min()
+            max_count = this_df[circle_col].max()
             diff = max_count - min_count
-            this_df["size"] = this_df["Species count"].map(
+            this_df["size"] = this_df[circle_col].map(
                 lambda x: (x - min_count) / diff * circle_diff + circle_min
             )
             fig = px.scatter_mapbox(
@@ -113,7 +118,7 @@ def figure_from_df(this_df_json, this_species_df_json=None) -> Figure:
                 lat="Latitude",
                 lon="Longitude",
                 hover_name="Sample ID",
-                hover_data={"size": False, "Site name": True, "Species count": True},
+                hover_data={"size": True, "Site name": True, circle_col: True},
                 custom_data="Sample ID",
                 size="size",
                 size_max=circle_max,

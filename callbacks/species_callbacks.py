@@ -42,9 +42,9 @@ def update_species_samples_table(start_date, end_date, _timestamp, df_json):
 # update the species page map
 @cbmanager.callback(
     Output("species_map_graph", "figure"),
-    Input("species_samples_filtered", "modified_timestamp"),
+    Input("species_samples_to_map", "modified_timestamp"),
     Input("species", "modified_timestamp"),
-    State("species_samples_filtered", "data"),
+    State("species_samples_to_map", "data"),
     State("species", "data"),
 )
 def update_species_map_graph(
@@ -57,6 +57,7 @@ def update_species_map_graph(
 # update the filtered version of the species page samples table
 @cbmanager.callback(
     Output("species_samples_filtered", "data"),
+    Output("species_samples_to_map", "data"),
     Input("samples", "modified_timestamp"),
     Input("species_selected", "modified_timestamp"),
     State("samples", "data"),
@@ -72,8 +73,12 @@ def update_species_samples_filtered(
 ):
     """define what happens to the species map when the demo samples data is changed"""
     if samples_df_json is None:
-        return None
+        return None, None
     samples_df = pd.read_json(io.StringIO(samples_df_json))
+    samples_df_with_reads = samples_df.copy().set_index("Sample ID")
+
+    # by default the reads column is full of zeroes
+    samples_df_with_reads["reads"] = 0
 
     if len(species_selected) > 0:
         # if there are selected species filter according to them
@@ -86,22 +91,34 @@ def update_species_samples_filtered(
         for row in species_selected:
             species_row = species_df.iloc[[row]]
 
-            # get the samples above the threshold
-            new_df = pd.DataFrame(species_row, columns=sample_cols)
+            # get of a row of the species reads converted to numbers and filling
+            # non-numeric data with zeroes
+            species_reads = (
+                pd.DataFrame(species_row, columns=sample_cols)
+                .apply(pd.to_numeric, errors="coerce")
+                .fillna(0)
+            )
+
+            # update the list of matching samples to be used on int the samples table
+            # on the species page
             matching_samples.update(
                 list(
-                    new_df.loc[
+                    species_reads.loc[
                         :,
-                        new_df.apply(pd.to_numeric, errors="coerce")
-                        .fillna(0)
-                        .gt(0)
-                        .any(),
+                        species_reads.gt(0).any(),
                     ].columns
                 )
             )
+
+            # update the reads column
+            species_reads_col = species_reads.T.iloc[:, 0]
+            samples_df_with_reads = samples_df_with_reads.join(species_reads_col)
+            species = species_reads.index[0]
+            samples_df_with_reads["reads"] += samples_df_with_reads[species]
+            samples_df_with_reads.drop(columns=[species], inplace=True)
         samples_df = samples_df[samples_df["Sample ID"].isin(matching_samples)]
 
-    return samples_df.to_json()
+    return samples_df.to_json(), samples_df_with_reads.reset_index().to_json()
 
 
 # update the species table on the species page

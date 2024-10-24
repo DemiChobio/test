@@ -57,6 +57,7 @@ rdata = html.Div(
         dcc.Store(id="sample_selected", data="", storage_type="local"),
         dcc.Store(id="species_selected", data=[], storage_type="local"),
         dcc.Store(id="species_samples_filtered", storage_type="local"),
+        dcc.Store(id="species_samples_to_map", storage_type="local"),
         dcc.Store(id="species_reset_clicks", data=0),
     ]
 )
