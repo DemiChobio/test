@@ -285,7 +285,7 @@ def footer() -> dbc.Row:
             html.Div(
                 children=html.Div(
                     className="position-absolute bottom-0 end-0 fs-5",
-                    children="Version 0.6.1",
+                    children="Version 0.7.0",
                 ),
             ),
         )
