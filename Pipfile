@@ -91,6 +91,7 @@ openpyxl = "*"
 ipykernel = "*"
 jupyter = "*"
 nbformat = "*"
+matplotlib = "*"
 
 [dev-packages]
 
