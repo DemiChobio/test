@@ -53,6 +53,6 @@ layout = html.Div(
     [
         html.H1('Interactive example page'),
         html.P("The chart below will dynamically update when a selection is made using the dropdown menu in the sidebar."),
-        dcc.Graph(id='graph-content')
+        dcc.Graph(id='graph-content', responsive=True)
     ],
 )

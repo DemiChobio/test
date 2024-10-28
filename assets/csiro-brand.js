@@ -70,6 +70,20 @@
             sidebar.style.top = top+"px";
           }
 
+          // Initiate body and sidebar scroll heights
+        
+          const scroll_height = window.innerHeight - parseInt(getComputedStyle(navbar).height) - parseInt(getComputedStyle(branding).height);
+        
+          const sidebar_scroll = document.getElementById("sidebar-scroll");
+          if (sidebar_scroll !== null & navbar !== null) {
+            sidebar_scroll.style.height = (scroll_height-45)+"px";
+          }
+        
+          const body_scroll = document.getElementById("body-scroll");
+          if (body_scroll !== null & navbar !== null) {  
+            body_scroll.style.height = scroll_height+"px";
+          }
+          
         }
 
       }
@@ -204,21 +218,30 @@
             
     }
 
-  });
-
-// Client side functions
-window.dash_clientside = Object.assign({}, window.dash_clientside, {
-  clientside: {
-      detect_top_height: function(input) {
-        const navbar = document.querySelector('.navbar');
-        const branding = document.querySelector('.ct-wrapper');
-        if (branding !== null & navbar !== null) {  
-          navbar_height = parseInt(getComputedStyle(navbar).height);
-          branding_height = parseInt(getComputedStyle(branding).height);
-          top_height = branding_height + navbar_height;
-          return [top_height, Math.random()]
-        }
-        return [65, Math.random()]
-      }
   }
-});
+);
+
+// Add window resize event listener
+window.onresize = (event) => {
+  console.log(event)
+
+  console.log("resize")
+  console.log(window.innerHeight);
+
+  const navbar = document.querySelector('.navbar');
+  const branding = document.querySelector('.ct-wrapper');
+
+  const scroll_height = window.innerHeight - parseInt(getComputedStyle(navbar).height) - parseInt(getComputedStyle(branding).height);
+
+
+  const sidebar_scroll = document.getElementById("sidebar-scroll");
+  if (sidebar_scroll !== null & navbar !== null) {
+    sidebar_scroll.style.height = (scroll_height-45)+"px";
+  }
+
+  const body_scroll = document.getElementById("body-scroll");
+  if (body_scroll !== null & navbar !== null) {  
+    body_scroll.style.height = scroll_height+"px";
+  }
+
+};

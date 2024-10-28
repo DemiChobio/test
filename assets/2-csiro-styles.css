@@ -123,6 +123,31 @@ code {
     cursor: not-allowed;
 }
 
+/* Buttons
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+.button, button, .button:active, button:active, .button:focus, button:focus, 
+input[type="submit"], input[type="reset"], input[type="button"] {
+    background-color: #004b87;
+    border-color: #004b87;
+    color: #ffffff;
+    border-radius: 4px;
+    transition:.2s background-color,.2s border,.3s padding;
+    box-shadow: none;
+}
+
+.button:hover, button:hover {
+    color: #00313c;
+    border-color: #f0f0f0;
+    background-color: #f0f0f0;
+    box-shadow: none;
+}
+
+.button:active:focus {
+    border-color: #004b87 !important;
+}
+
+
 /* Input Widgets
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 input[type="email"], input[type="number"], input[type="search"], 
@@ -653,30 +678,6 @@ input[disabled] {
         overflow-x: hidden;
     }
 }
-
-/* Buttons
-–––––––––––––––––––––––––––––––––––––––––––––––––– */
-
-.button, button, input[type="submit"], input[type="reset"], input[type="button"] {
-    background-color: #004b87;
-    border-color: #004b87;
-    color: #ffffff;
-    border-radius: 4px;
-    transition:.2s background-color,.2s border,.3s padding;
-    box-shadow: none;
-}
-
-.button:hover, button:hover {
-    color: #00313c;
-    border-color: #f0f0f0;
-    background-color: #f0f0f0;
-    box-shadow: none;
-}
-
-.button:active:focus {
-    border-color: #004b87 !important;
-}
-
 
 
 /* DataTables

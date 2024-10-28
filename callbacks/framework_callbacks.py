@@ -20,15 +20,9 @@
 # @subsection framework_callback_clb_1 Framework click events
 # If the EventListener in app.py is uncommented, all click events in the 
 # UI are detected and printed
-# @subsection framework_callback_clb_2 Sidebar scroll height
-# Change sidebar scroll height when window size changes 
-# opened/closed. This callback defines what content subsequently 
-# displayed in the application user interface. The style of the toggle
-# button depends on whether the menu is open or closed as well as what 
-# page is currently selected in the framework menu.
-# @subsection framework_callback_clb_3 Change page content
+# @subsection framework_callback_clb_2 Change page content
 # Changes content shown and hidden in the UI sidebar and body of the page
-# @subsection framework_callback_clb_4 Sidebar toggle
+# @subsection framework_callback_clb_3 Sidebar toggle
 # When the Menu button is pressed, the sidebar toggles between 
 # opened/closed. This callback defines what content subsequently 
 # displayed in the application user interface. The style of the toggle
@@ -76,37 +70,7 @@ def click_event(n_events, e):
     if e is not None:
         print(",".join(f"{prop} is '{e[prop]}' " for prop in gv.event["props"]) + f" (number of clicks is {n_events})")
 
-# 2.2. Window height store ------------------
-@cbmanager.callback(
-    Output("window-height", "data"),
-    Input("breakpoints", "heightBreakpoint"),
-    State("breakpoints", "height"),
-)
-def store_window_height(breakpoint_name: str, breakpoint_height: int):
-
-    time.sleep(0.75)
-
-    if (breakpoint_name is None) or (breakpoint_height is None):
-        return dash.no_update
-    return breakpoint_height
-
-# 2.2. Sidebar scroll height ----------------
-@cbmanager.callback(
-    Output("sidebar-scroll", "h"),
-    Output("body-scroll", "h"),
-    Input("top-trigger", "data"),
-    State("top-height", "data"),
-    State("window-height", "data")
-)
-def sidebar_scroll_height(top_trigger: int, top_height: int, window_height: int):
-    if window_height is None:
-        window_height = breakpoint_height
-        top_height = 65
-    sidebar_scroll = window_height - top_height - 45
-    body_scroll = window_height - top_height
-    return sidebar_scroll, body_scroll
-
-# 2.3. Change page content ------------------
+# 2.2. Change page content ------------------
 
 @cbmanager.callback(
     [Output(sb, "style") for sb in np.unique(list(filter(("Missing").__ne__, sb.sidebar_index)))],
@@ -148,7 +112,7 @@ def display_body(curr_path):
 
     return tuple(sb_style)
 
-# 2.4. Sidebar Toggle -------------------
+# 2.3. Sidebar Toggle -------------------
 @cbmanager.callback(
     Output("sidebar", "style"),
     Output("sidebar", "opened"),
