@@ -199,6 +199,22 @@
         if (sidebar !== null) {         
           sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 20 + "px";
         }
+
+        // Resize scrollbars
+        const branding = document.querySelector('.ct-wrapper');
+        const scroll_height = window.innerHeight - parseInt(getComputedStyle(navbar).height) - parseInt(getComputedStyle(branding).height);
+      
+        const sidebar_scroll = document.getElementById("sidebar-scroll");
+        if (sidebar_scroll !== null) {
+          sidebar_scroll.style.height = (scroll_height-45)+"px";
+        }
+      
+        const body_scroll = document.getElementById("body-scroll");
+        if (body_scroll !== null) {  
+          body_scroll.style.height = scroll_height+"px";
+        }
+
+        
       }, 200);
             
     }
@@ -214,7 +230,16 @@
         if (sidebar !== null) {  
           sidebar.style.top = navbar.offsetHeight + ct_wrapper.offsetHeight - 20 + "px";
         } 
-      }, 200);
+
+        // Resize scrollbar
+        const branding = document.querySelector('.ct-wrapper');
+        const scroll_height = window.innerHeight - parseInt(getComputedStyle(navbar).height) - parseInt(getComputedStyle(branding).height);
+        const sidebar_scroll = document.getElementById("sidebar-scroll");
+        if (sidebar_scroll !== null) {
+          sidebar_scroll.style.height = (scroll_height-45)+"px";
+        }
+
+      }, 100);
             
     }
 
