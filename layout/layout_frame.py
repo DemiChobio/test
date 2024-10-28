@@ -36,8 +36,7 @@
 # 1.1. Dash imports ---------------------------
 from dash import html, dcc
 import dash_bootstrap_components as dbc    
-import dash_mantine_components as dmc 
-from dash_breakpoints import WindowBreakpoints
+import dash_mantine_components as dmc
 
 # 1.2. Local imports ---------------------------
 from scope import global_vars as gv
