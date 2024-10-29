@@ -73,7 +73,28 @@ for page in pages:
         elif hasattr(sb, 'sidebar_rep'):
             sidebar_index.append("sb_" + sb.sidebar_rep)
     else:
-        sidebar_index.append("Missing")
+        try:
+            sb = importlib.import_module("pages.sidebar_" + sidebar_module.lower())
+            if page["relative_path"] == "/":
+                sb_width = gv.SIDEBAR_WIDTH
+            found = True
+        except ImportError:
+            found = False
+
+        if found:
+            if hasattr(sb, 'sidebar'):
+                sidebar_content.append(
+                    html.Div(
+                        sb.sidebar, 
+                        id="sb_" + sidebar_module,
+                        style = {"display": "none"}
+                    )
+                )
+                sidebar_index.append("sb_" + sidebar_module)
+            elif hasattr(sb, 'sidebar_rep'):
+                sidebar_index.append("sb_" + sb.sidebar_rep)
+        else:
+            sidebar_index.append("Missing")
 
 # 2.2. Sidebar UI ---------------------------
 sidebar = html.Div(
