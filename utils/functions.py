@@ -3,6 +3,7 @@
 import base64
 import io
 import logging
+import math
 from datetime import datetime as dt
 from pathlib import Path
 from typing import Any, List
@@ -75,8 +76,12 @@ circle_max = 50
 circle_diff = circle_max - circle_min
 
 
-def figure_from_df(this_df_json, this_species_df_json, selectable=True) -> Figure:
+def figure_from_df(
+    this_df_json, this_species_df_json, species_selected=None, selectable=True
+) -> Figure:
     """generate a figure from a data frame"""
+    if species_selected is None:
+        species_selected = []
     if this_df_json is None or this_species_df_json is None:
         fig = px.scatter_mapbox(
             pd.DataFrame(columns=["Latitude", "Longitude"]),
@@ -87,9 +92,19 @@ def figure_from_df(this_df_json, this_species_df_json, selectable=True) -> Figur
             zoom=2,
         )
     else:
+        this_df_json = add_reads_to_samples(
+            this_df_json, this_species_df_json, species_selected
+        )
         this_df = pd.read_json(io.StringIO(this_df_json))
         this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-        if "reads" in this_df.columns and this_df["reads"].max() > 0:
+        if (
+            len(species_selected) > 0
+            and "reads" in this_df.columns
+            and this_df["reads"].max() > 0
+        ):
+            # first filter out rows with no reads
+            this_df = this_df[this_df["reads"] > 0]
+            this_df = cap_reads_and_add_log(this_df)
             circle_col = "log reads"
             circle_col_name = "reads"
             mean_cols = [circle_col, circle_col_name]
@@ -375,3 +390,63 @@ def different_species_in_sample(sample, df):
     """given a species data frame and a location return the number of different
     species there"""
     return len(df[pd.to_numeric(df[sample], errors="coerce").fillna(0).gt(0)])
+
+
+def add_reads_to_samples(samples_df_json, species_df_json, species_selected=None):
+    """add a reads column to the samples table"""
+    if samples_df_json is None:
+        return None
+
+    if species_selected is None:
+        species_selected = []
+
+    if species_df_json is None:
+        return samples_df_json
+
+    # get the samples DataFrame and make sure we set the index which we will use later
+    this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+
+    # if we already have a reads column don't worry
+    if "reads" in this_samples_df.columns:
+        this_samples_df.drop(columns=["reads"], inplace=True)
+
+    # get the species DataFrame
+    this_species_df = pd.read_json(io.StringIO(species_df_json))
+
+    # if there were species selected just get them
+    if len(species_selected) > 0:
+        this_species_df = this_species_df.take(species_selected)
+
+    # fine the list of columns we will use from the species table to match the samples
+    # table
+    sample_cols = get_sample_columns(this_species_df, this_samples_df)
+
+    # produce a DataFrame which is the sum of the reads of the selected species
+    # values are converted to numeric or set to zero if they can't be
+    species_reads = pd.DataFrame(
+        this_species_df[sample_cols]
+        .apply(pd.to_numeric, errors="coerce")
+        .fillna(0)
+        .sum(),
+        columns=["reads"],
+    )
+
+    # join this to the samples table
+    this_samples_df.set_index("Sample ID", inplace=True)
+    this_samples_df = this_samples_df.join(species_reads)
+    this_samples_df.reset_index(inplace=True)
+
+    return this_samples_df.to_json()
+
+
+def cap_reads_and_add_log(this_samples_df):
+    """cap the reads to 100000 and add a log column"""
+    # cap the reads to 100000
+    this_samples_df.loc[this_samples_df["reads"] > 100000, "reads"] = 100000
+
+    # apply a logarithm to the reads
+    mask = this_samples_df["reads"] > 0
+    this_samples_df.loc[mask, "log reads"] = this_samples_df[mask]["reads"].map(
+        math.log10
+    )
+    return this_samples_df

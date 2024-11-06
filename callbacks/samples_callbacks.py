@@ -12,6 +12,7 @@ from dash.exceptions import PreventUpdate
 from callbacks.callback_manager import CallbackManager
 from pages.samples import upload_container_disabled, upload_container_enabled
 from utils.functions import (
+    add_reads_to_samples,
     figure_from_df,
     parse_samples_contents,
     parse_species_contents,
@@ -66,7 +67,8 @@ def update_samples_map_graph(
     _reset_clicks,
 ):
     """define what happens to the samples map when the demo samples data is changed"""
-    return figure_from_df(samples_df_json, species_df_json)
+    samples_df_with_reads = add_reads_to_samples(samples_df_json, species_df_json)
+    return figure_from_df(samples_df_with_reads, species_df_json)
 
 
 # update the species table on the samples page
