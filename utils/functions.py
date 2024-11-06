@@ -122,7 +122,7 @@ def figure_from_df(
             hover_name="Site name",
             hover_data={
                 "size": False,
-                "Site name": True,
+                "Site name": False,
                 circle_col_name: True,
                 "replicas": True,
             },
