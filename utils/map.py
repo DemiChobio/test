@@ -22,8 +22,6 @@ def figure_from_df(
     this_df_json, this_species_df_json, species_selected=None, selectable=True
 ) -> Figure:
     """generate a figure from a data frame"""
-    if species_selected is None:
-        species_selected = []
     if this_df_json is None or this_species_df_json is None:
         fig = px.scatter_mapbox(
             pd.DataFrame(columns=["Latitude", "Longitude"]),
@@ -49,13 +47,12 @@ def figure_from_df(
             this_df = cap_reads_and_add_log(this_df)
             circle_col = "log reads"
             circle_col_name = "reads"
-            mean_cols = [circle_col, circle_col_name]
+            this_df = aggregate_replicas(this_df, [circle_col, circle_col_name])
         else:
             circle_col = "Species count"
             circle_col_name = circle_col
             add_species_count(this_df, this_species_df)
-            mean_cols = [circle_col]
-        this_df = aggregate_replicas(this_df, mean_cols)
+            this_df = aggregate_replicas_with_minimum(this_df, [circle_col])
         add_size(this_df, circle_col)
         fig = px.scatter_mapbox(
             this_df,
@@ -65,7 +62,7 @@ def figure_from_df(
             hover_data={
                 "size": False,
                 "Site name": False,
-                circle_col_name: True,
+                circle_col_name: ":d",
                 "replicas": True,
             },
             custom_data="Site name",
@@ -109,6 +106,22 @@ def aggregate_replicas(this_df, cols):
     df1 = grouped_df.count().reset_index()
     # aggregate by mean
     df2 = grouped_df.mean(numeric_only=True).reset_index()
+    df1.drop(columns=cols, inplace=True)
+    df1[cols] = df2[cols]
+    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    return df1
+
+
+def aggregate_replicas_with_minimum(this_df, cols):
+    """aggregate the samples at a location and on a date and produce number of replicas
+    and minium for the columns given"""
+    grouped_df = this_df.groupby(
+        ["Site name", "Latitude", "Longitude", "Collection date"], as_index=False
+    )
+    # aggregate by count
+    df1 = grouped_df.count().reset_index()
+    # aggregate by minimum
+    df2 = grouped_df.min(numeric_only=True).reset_index()
     df1.drop(columns=cols, inplace=True)
     df1[cols] = df2[cols]
     df1.rename(columns={"Replicate": "replicas"}, inplace=True)
