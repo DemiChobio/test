@@ -54,6 +54,7 @@ def figure_from_df(
             add_species_count(this_df, this_species_df)
             this_df = aggregate_replicas_with_minimum(this_df, [circle_col])
         add_size(this_df, circle_col)
+        add_colour(this_df)
         fig = px.scatter_mapbox(
             this_df,
             lat="Latitude",
@@ -69,6 +70,11 @@ def figure_from_df(
             size="size",
             size_max=circle_max,
             color="replicas",
+            color_discrete_map={
+                "< 1": "#d0163e",
+                "1-2": "#1689d0",
+                ">= 3": "#16d038",
+            },
         )
     fig.update_layout(mapbox_style="open-street-map")
     if selectable:
@@ -108,8 +114,18 @@ def aggregate_replicas(this_df, cols):
     df2 = grouped_df.mean(numeric_only=True).reset_index()
     df1.drop(columns=cols, inplace=True)
     df1[cols] = df2[cols]
-    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    df1.rename(columns={"Replicate": "_replicas"}, inplace=True)
     return df1
+
+
+def add_colour(this_df):
+    """add a colour column based on the number of replicas"""
+    # set a default
+    this_df["replicas"] = "< 1"
+    this_df.loc[
+        (this_df["_replicas"] >= 1) & (this_df["_replicas"] <= 2), "replicas"
+    ] = "1-2"
+    this_df.loc[this_df["_replicas"] > 2, "replicas"] = ">= 3"
 
 
 def aggregate_replicas_with_minimum(this_df, cols):
@@ -124,5 +140,5 @@ def aggregate_replicas_with_minimum(this_df, cols):
     df2 = grouped_df.min(numeric_only=True).reset_index()
     df1.drop(columns=cols, inplace=True)
     df1[cols] = df2[cols]
-    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    df1.rename(columns={"Replicate": "_replicas"}, inplace=True)
     return df1
