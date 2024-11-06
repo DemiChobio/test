@@ -8,15 +8,14 @@ from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
-from utils.functions import (
+from utils.map import figure_from_df
+from utils.samples import (
     add_reads_to_samples,
-    figure_from_df,
     get_samples_df,
     get_samples_df_with_date,
-    get_species_df,
     update_a_samples_table,
-    update_species_data,
 )
+from utils.species import get_species_df, update_species_data
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)

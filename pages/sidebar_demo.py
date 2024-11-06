@@ -38,7 +38,9 @@
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
 
-from utils.functions import get_samples_df_with_date, get_sidebar
+
+from layout.tes_layout import get_sidebar
+from utils.samples import get_samples_df_with_date
 
 # 1.0. Logging -------------------
 # import logging

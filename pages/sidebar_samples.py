@@ -43,7 +43,7 @@ from dash import html
 
 # 1.2. Local imports -------------------------
 # from utils import plotly_figs as pf
-from utils.functions import get_sidebar
+from layout.tes_layout import get_sidebar
 
 # 1.0. Logging -------------------
 # import logging
@@ -59,9 +59,6 @@ from utils.functions import get_sidebar
 sidebar = get_sidebar("samples", None)
 sidebar.append(
     html.Button(
-        "Clear uploaded data",
-        id="samples_clear_data",
-        className="my-3",
-        n_clicks=0
+        "Clear uploaded data", id="samples_clear_data", className="my-3", n_clicks=0
     ),
 )

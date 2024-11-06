@@ -1,3 +1,3 @@
-from utils.functions import get_sidebar
+from layout.tes_layout import get_sidebar
 
 sidebar = get_sidebar("species", None)

@@ -4,8 +4,8 @@ import dash
 import dash_bootstrap_components as dbc
 from dash import dash_table, dcc, html
 
+from layout.tes_layout import footer
 from scope import global_vars as gv
-from utils.functions import footer
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/species", order=3)
 
