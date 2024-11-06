@@ -11,15 +11,13 @@ from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from pages.samples import upload_container_disabled, upload_container_enabled
-from utils.functions import (
-    add_reads_to_samples,
-    figure_from_df,
+from utils.map import add_reads_to_samples, figure_from_df
+from utils.samples import (
     parse_samples_contents,
-    parse_species_contents,
     update_a_samples_table,
     update_date_column,
-    update_species_data,
 )
+from utils.species import parse_species_contents, update_species_data
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)

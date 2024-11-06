@@ -6,8 +6,10 @@ import dash
 import dash_bootstrap_components as dbc
 from dash import dash_table, dcc, html
 
+from layout.tes_layout import footer
 from scope import global_vars as gv
-from utils.functions import columns_from_df, footer, get_species_df, records_from_df
+from utils.functions import columns_from_df, records_from_df
+from utils.species import get_species_df
 
 logger = logging.getLogger(__name__)
 

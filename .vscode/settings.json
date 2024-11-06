@@ -48,5 +48,6 @@
     "terminal.integrated.fontFamily": "MesloLGS NF",
     "atlascode.jira.statusbar.showProduct": true,
     "gitlens.codeLens.enabled": false,
-    "gitlens.plusFeatures.enabled": false
+    "gitlens.plusFeatures.enabled": false,
+    "git.followTagsWhenSync": true
 }

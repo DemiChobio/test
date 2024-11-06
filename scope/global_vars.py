@@ -16,6 +16,7 @@
 
 # 1.1 Python imports ------------------------
 import os
+from pathlib import Path
 
 # 1.2 Local imports ------------------------
 from scope import sys_path
@@ -78,3 +79,7 @@ samples_columns = [
     "Collection date",
 ]
 species_columns = ["Species"]
+
+# define some paths to use
+script_path = Path(__file__).parent.absolute()
+data_path = script_path.parent / "data"
