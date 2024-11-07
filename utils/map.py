@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.express as px
 from plotly.graph_objs._figure import Figure
 
+from scope.global_vars import map_height
 from utils.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
@@ -94,7 +95,7 @@ def figure_from_df(
                 "<extra></extra>"
             )
         )
-    fig.update_layout(mapbox_style="open-street-map")
+    fig.update_layout(mapbox_style="open-street-map", height=map_height)
     if selectable:
         fig.update_layout(clickmode="event+select")
     return fig

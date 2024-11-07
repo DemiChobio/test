@@ -43,8 +43,7 @@ def upload_container(
 
 
 layout = dbc.Container(
-    fluid=True,
-    style={"min-height": "90vh"},
+    style={"min-height": "90vh", "min-width": "80vw"},
     children=[
         dbc.Row(dbc.Col(html.H3("Locations data", className="text-center"))),
         # with with an upload section
@@ -92,18 +91,14 @@ layout = dbc.Container(
             )
         ),
         dbc.Row(
-            dbc.Col(
-                dcc.Graph(
-                    id="samples_map_graph",
-                ),
-            )
+            dbc.Col(dcc.Graph(id="samples_map_graph", responsive="auto"), width=12)
         ),
         dbc.Row(
             dbc.Col(
                 # Add the output table below the map graph
                 dash_table.DataTable(
                     id="samples_samples_table",
-                    page_size=5,
+                    page_size=gv.table_rows,
                 ),
                 className="mb-4",
             ),
@@ -112,7 +107,7 @@ layout = dbc.Container(
             dbc.Col(
                 dash_table.DataTable(
                     id="samples_species_table",
-                    page_size=5,
+                    page_size=gv.table_rows,
                 ),
             ),
         ),
