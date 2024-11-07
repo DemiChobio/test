@@ -172,6 +172,10 @@ def add_reads_to_samples(samples_df_json, species_df_json, species_selected=None
 
 def cap_reads_and_add_log(this_samples_df):
     """cap the reads to 100000 and add a log column"""
+    # we might have got here just after uploading data
+    if "reads" not in this_samples_df.columns:
+        return this_samples_df
+
     logger.debug("Capping reads and calculating log of reads")
     # cap the reads to 100000
     this_samples_df.loc[this_samples_df["reads"] > 100000, "reads"] = 100000
