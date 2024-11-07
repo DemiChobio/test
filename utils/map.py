@@ -13,14 +13,16 @@ from utils.samples import (
     different_species_in_sample,
 )
 
+# setup logging
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
-# circle sizes
+# circle sizes in pixels
 circle_min = 1
 circle_max = 50
 circle_diff = circle_max - circle_min
 
+# define the categories and colours of map circles
 replica_categories = ["reads < replicas", "1-2", ">=3"]
 replica_colours = ["#d0163e", "#1689d0", "#16d038"]
 
@@ -28,7 +30,7 @@ replica_colours = ["#d0163e", "#1689d0", "#16d038"]
 def figure_from_df(
     this_df_json, this_species_df_json, species_selected=None, selectable=True
 ) -> Figure:
-    """generate a figure from a data frame"""
+    """generate a map figure from samples and species data"""
     logger.debug("Producing map")
     if this_df_json is None or this_species_df_json is None:
         logger.debug("Map will be default")
@@ -41,6 +43,7 @@ def figure_from_df(
             zoom=2,
         )
     else:
+        # add the total reads in a sample to the samples data frame
         this_df_json = add_reads_to_samples(
             this_df_json, this_species_df_json, species_selected
         )
@@ -57,6 +60,7 @@ def figure_from_df(
             circle_col = "log reads"
             circle_col_name = "reads"
             hover_data_name = "Average reads"
+            # add the average of the reads
             this_df = aggregate_replicas(this_df, [circle_col, circle_col_name])
         else:
             logger.debug("Producing a samples map")
@@ -64,6 +68,7 @@ def figure_from_df(
             circle_col_name = circle_col
             hover_data_name = circle_col_name
             add_species_count(this_df, this_species_df)
+            # add the minimum of the species count
             this_df = aggregate_replicas_with_minimum(this_df, [circle_col])
         add_colour(this_df)
         add_size(this_df, circle_col)
@@ -71,12 +76,15 @@ def figure_from_df(
             this_df,
             lat="Latitude",
             lon="Longitude",
+            # define the data to use when a point is hovered over
             custom_data=["Site name", circle_col_name, "_replicas", "reads"],
             size="size",
             size_max=circle_max,
             color="replicas",
             color_discrete_map=dict(zip(replica_categories, replica_colours)),
         )
+
+        # define what will appear when a point is hovered over
         fig.update_traces(
             hovertemplate=(
                 "<b>%{customdata[0]}</b><br>"
