@@ -7,3 +7,4 @@ docs
 settings.ini
 notebooks
 .DS_Store
+*.log
