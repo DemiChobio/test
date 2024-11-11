@@ -6,3 +6,4 @@ docs
 .venv
 settings.ini
 notebooks
+.DS_Store
