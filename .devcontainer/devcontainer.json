@@ -59,7 +59,9 @@
 				"jsynowiec.vscode-insertdatestring",
 				"streetsidesoftware.code-spell-checker-scientific-terms",
 				"streetsidesoftware.code-spell-checker-australian-english",
-				"abhinavk99.codewall"
+				"abhinavk99.codewall",
+				"tamasfe.even-better-toml",
+				"ms-toolsai.datawrangler"
 			]
 		}
 	}

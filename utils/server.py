@@ -13,7 +13,7 @@ def get_host() -> str:
     hostname = platform.node()
     if hostname == "ag":
         return "ag.it.csiro.au"
-    return "127.0.0.1"
+    return config("SERVER_HOST")
 
 def get_port() -> int:
     """Determine the port to be used for the development server. The default is 5001.  It
