@@ -87,7 +87,10 @@ def update_species_samples_filtered(
         samples_df_json, species_df_json, species_selected
     )
     samples_df = pd.read_json(io.StringIO(samples_df_json))
-    samples_df_filtered = samples_df[samples_df["reads"] > 0]
+    if "reads" in samples_df.columns:
+        samples_df_filtered = samples_df[samples_df["reads"] > 0]
+    else:
+        samples_df_filtered = samples_df
     samples_df = cap_reads_and_add_log(samples_df)
 
     return samples_df_filtered.to_json(), samples_df.to_json()

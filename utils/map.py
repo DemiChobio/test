@@ -1,28 +1,41 @@
 """define functions related to the maps"""
 
 import io
+import logging
 
 import pandas as pd
 import plotly.express as px
 from plotly.graph_objs._figure import Figure
 
+from scope.global_vars import map_height
 from utils.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
     different_species_in_sample,
 )
 
-# circle sizes
+# setup logging
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+# circle sizes in pixels
 circle_min = 1
+circle_min_unique = 8
 circle_max = 50
 circle_diff = circle_max - circle_min
+
+# define the categories and colours of map circles
+replica_categories = ["reads < replicas", "1-2", ">=3"]
+replica_colours = ["#d0163e", "#1689d0", "#16d038"]
 
 
 def figure_from_df(
     this_df_json, this_species_df_json, species_selected=None, selectable=True
 ) -> Figure:
-    """generate a figure from a data frame"""
+    """generate a map figure from samples and species data"""
+    logger.debug("Producing map")
     if this_df_json is None or this_species_df_json is None:
+        logger.debug("Map will be default")
         fig = px.scatter_mapbox(
             pd.DataFrame(columns=["Latitude", "Longitude"]),
             lat="Latitude",
@@ -32,6 +45,7 @@ def figure_from_df(
             zoom=2,
         )
     else:
+        # add the total reads in a sample to the samples data frame
         this_df_json = add_reads_to_samples(
             this_df_json, this_species_df_json, species_selected
         )
@@ -42,35 +56,55 @@ def figure_from_df(
             and "reads" in this_df.columns
             and this_df["reads"].max() > 0
         ):
+            logger.debug("Producing a species map")
             # first filter out rows with no reads
-            this_df = this_df[this_df["reads"] > 0]
             this_df = cap_reads_and_add_log(this_df)
             circle_col = "log reads"
             circle_col_name = "reads"
+            hover_data_name = "Average reads"
+            # add the average of the reads
             this_df = aggregate_replicas(this_df, [circle_col, circle_col_name])
         else:
+            logger.debug("Producing a samples map")
             circle_col = "Species count"
             circle_col_name = circle_col
+            hover_data_name = circle_col_name
             add_species_count(this_df, this_species_df)
+            # add the minimum of the species count
             this_df = aggregate_replicas_with_minimum(this_df, [circle_col])
+        add_colour(this_df)
         add_size(this_df, circle_col)
         fig = px.scatter_mapbox(
             this_df,
             lat="Latitude",
             lon="Longitude",
-            hover_name="Site name",
-            hover_data={
-                "size": False,
-                "Site name": False,
-                circle_col_name: ":d",
-                "replicas": True,
-            },
-            custom_data="Site name",
+            # define the data to use when a point is hovered over
+            custom_data=["Site name", circle_col_name, "_replicas", "reads"],
             size="size",
-            size_max=circle_max,
+            size_max=(
+                circle_min_unique
+                if (this_df["size"] == circle_min).all()
+                else circle_max
+            ),
             color="replicas",
+            color_discrete_map=dict(zip(replica_categories, replica_colours)),
+            category_orders={"replicas": [">=3", "1-2", "reads < replicas"]},
         )
-    fig.update_layout(mapbox_style="open-street-map")
+
+        # define what will appear when a point is hovered over
+        fig.update_traces(
+            hovertemplate=(
+                "<b>%{customdata[0]}</b><br>"
+                f"{hover_data_name}: "
+                "%{customdata[1]:d}<br>"
+                "Replicas: %{customdata[2]}<br>"
+                "<extra></extra>"
+            )
+        )
+    fig.update_layout(
+        mapbox_style="open-street-map",
+        height=map_height,
+    )
     if selectable:
         fig.update_layout(clickmode="event+select")
     return fig
@@ -95,10 +129,14 @@ def add_size(this_df, col):
             lambda x: (x - min_count) / diff * circle_diff + circle_min
         )
 
+    # if any location has minimal reads according set that to the minimum size
+    this_df.loc[this_df["replicas"] == replica_categories[0], "size"] = circle_min
+
 
 def aggregate_replicas(this_df, cols):
     """aggregate the samples at a location and on a date and produce number of replicas
     and averages for the columns given"""
+    logger.debug("Aggregating samples at a location")
     grouped_df = this_df.groupby(
         ["Site name", "Latitude", "Longitude", "Collection date"], as_index=False
     )
@@ -108,8 +146,24 @@ def aggregate_replicas(this_df, cols):
     df2 = grouped_df.mean(numeric_only=True).reset_index()
     df1.drop(columns=cols, inplace=True)
     df1[cols] = df2[cols]
-    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    df1.rename(columns={"Replicate": "_replicas"}, inplace=True)
     return df1
+
+
+def add_colour(this_df):
+    """add a colour column based on the number of replicas"""
+    # set a default
+    mask = this_df["reads"] < this_df["_replicas"]
+    this_df.loc[
+        mask,
+        "replicas",
+    ] = replica_categories[0]
+    this_df.loc[
+        (~mask) & (this_df["_replicas"] >= 1) & (this_df["_replicas"] <= 2), "replicas"
+    ] = replica_categories[1]
+    this_df.loc[(~mask) & (this_df["_replicas"] > 2), "replicas"] = replica_categories[
+        2
+    ]
 
 
 def aggregate_replicas_with_minimum(this_df, cols):
@@ -124,5 +178,5 @@ def aggregate_replicas_with_minimum(this_df, cols):
     df2 = grouped_df.min(numeric_only=True).reset_index()
     df1.drop(columns=cols, inplace=True)
     df1[cols] = df2[cols]
-    df1.rename(columns={"Replicate": "replicas"}, inplace=True)
+    df1.rename(columns={"Replicate": "_replicas"}, inplace=True)
     return df1

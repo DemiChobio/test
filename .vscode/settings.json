@@ -19,6 +19,7 @@
         "Eveleigh",
         "fillna",
         "fullscreen",
+        "hovertemplate",
         "iloc",
         "initialiser",
         "isin",
@@ -42,6 +43,7 @@
         "Senaps",
         "SEQID",
         "toggler",
+        "traceorder",
         "venv",
         "werkzeug"
     ],

@@ -10,23 +10,18 @@ from scope import global_vars as gv
 dash.register_page(__name__, title=gv.APP_NAME, path="/species", order=3)
 
 layout = dbc.Container(
-    fluid=True,
-    style={"min-height": "90vh"},
+    style={"min-height": "90vh", "min-width": "80vw"},
     children=[
         dbc.Row(dbc.Col(html.H3("Species data", className="text-center"))),
         # with with an upload section
         dbc.Row(
-            dbc.Col(
-                dcc.Graph(
-                    id="species_map_graph",
-                ),
-            )
+            dbc.Col(dcc.Graph(id="species_map_graph", responsive="auto"), width=12)
         ),
         dbc.Row(
             dbc.Col(
                 dash_table.DataTable(
                     id="species_species_table",
-                    page_size=5,
+                    page_size=gv.table_rows,
                     filter_action="native",
                     sort_action="native",
                     sort_mode="multi",
@@ -42,7 +37,7 @@ layout = dbc.Container(
                 # Add the output table below the map graph
                 dash_table.DataTable(
                     id="species_samples_table",
-                    page_size=5,
+                    page_size=gv.table_rows,
                 ),
                 className="mb-4",
             ),
