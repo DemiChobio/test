@@ -191,7 +191,7 @@ if __name__ == "__main__":
     # @parameter port : host port
     # @parameter host : IP address
     app.run_server(
-        host=get_host(),
+        host="0.0.0.0",
         debug=True,
         port=get_port(),
         dev_tools_hot_reload=True,

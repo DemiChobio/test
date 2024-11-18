@@ -1,0 +1,7 @@
+services:
+  tes:
+    build:
+      context: .
+    image: docker-registry.it.csiro.au/scce/fastapi_gunicorn:latest
+    ports:
+      - 5004:5004
