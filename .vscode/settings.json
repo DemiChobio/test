@@ -43,6 +43,7 @@
         "Senaps",
         "SEQID",
         "toggler",
+        "traceorder",
         "venv",
         "werkzeug"
     ],

@@ -20,6 +20,7 @@ logger.setLevel(logging.DEBUG)
 
 # circle sizes in pixels
 circle_min = 1
+circle_min_unique = 8
 circle_max = 50
 circle_diff = circle_max - circle_min
 
@@ -80,9 +81,14 @@ def figure_from_df(
             # define the data to use when a point is hovered over
             custom_data=["Site name", circle_col_name, "_replicas", "reads"],
             size="size",
-            size_max=circle_max,
+            size_max=(
+                circle_min_unique
+                if (this_df["size"] == circle_min).all()
+                else circle_max
+            ),
             color="replicas",
             color_discrete_map=dict(zip(replica_categories, replica_colours)),
+            category_orders={"replicas": [">=3", "1-2", "reads < replicas"]},
         )
 
         # define what will appear when a point is hovered over
@@ -95,7 +101,10 @@ def figure_from_df(
                 "<extra></extra>"
             )
         )
-    fig.update_layout(mapbox_style="open-street-map", height=map_height)
+    fig.update_layout(
+        mapbox_style="open-street-map",
+        height=map_height,
+    )
     if selectable:
         fig.update_layout(clickmode="event+select")
     return fig
