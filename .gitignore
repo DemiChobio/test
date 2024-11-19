@@ -8,3 +8,4 @@ settings.ini
 notebooks
 .DS_Store
 *.log
+.env*
