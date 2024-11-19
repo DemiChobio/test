@@ -8,7 +8,7 @@ RUN pip install --upgrade pip
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . /app
-RUN groupadd -r appuser && useradd -r -g appuser appuser && chmod -R go+rX app
+RUN groupadd -r appuser && useradd -r -g appuser appuser && chmod -R go+rX /app
 USER appuser
 
 # set up chrome driver to be used with testing
