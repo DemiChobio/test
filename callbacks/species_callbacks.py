@@ -173,6 +173,15 @@ def display_click_data_species(selected_rows, _timestamp, _n_clicks):
 
 
 @cbmanager.callback(
+    Output("species_species_table", "selected_rows"),
+    Input("species_reset_species", "n_clicks"),
+)
+def reset_species_selection(_n_clicks):
+    """reset the species selection"""
+    return []
+
+
+@cbmanager.callback(
     Output("species_reset_clicks", "data"),
     Input("species_reset_filters", "n_clicks"),
 )
