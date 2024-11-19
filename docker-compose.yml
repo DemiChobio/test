@@ -3,5 +3,5 @@ services:
     build:
       context: .
     ports:
-      - 5004:5004
+      - ${SERVER_PORT}:${SERVER_PORT}
     image: docker-registry.it.csiro.au/ag/tes:0.10.0
