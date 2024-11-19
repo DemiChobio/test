@@ -95,5 +95,6 @@
     "python.testing.pytestArgs": [
         "tests",
         "--headless"
-    ]
+    ],
+    "makefile.configureOnOpen": false
 }
