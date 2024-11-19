@@ -8,7 +8,7 @@ RUN pip install --upgrade pip
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . /app
-RUN groupadd -r appuser && useradd -r -g appuser appuser && chmod -R go+rX /app
+RUN groupadd -r appuser && useradd -m -r -g appuser appuser && chmod -R go+rX /app
 
 # set up chrome driver to be used with testing
 RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
