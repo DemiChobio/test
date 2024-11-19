@@ -1,27 +1,45 @@
 # pylint: disable=redefined-outer-name
 """define some tests for the TES app"""
-# 1. imports of your dash app
-import dash
-from dash import html
+import os
+import sys
+
+import pytest
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, BASE_DIR)
+
+from app import app as test_app
 
 
-# 2. give each testcase a test case ID, and pass the fixture
-# dash_duo as a function argument
-def test_001_child_with_0(dash_duo):
-    """example test"""
-    # 3. define your app inside the test function
-    app = dash.Dash(__name__)
-    app.layout = html.Div(id="nully-wrapper", children=0)
-    # 4. host the app locally in a thread, all dash server configs could be
-    # passed after the first app argument
-    dash_duo.start_server(app)
-    # 5. use wait_for_* if your target element is the result of a callback,
-    # keep in mind even the initial rendering can trigger callbacks
-    dash_duo.wait_for_text_to_equal("#nully-wrapper", "0", timeout=4)
-    # 6. use this form if its present is expected at the action point
-    assert dash_duo.find_element("#nully-wrapper").text == "0"
-    # 7. to make the checkpoint more readable, you can describe the
-    # acceptance criterion as an assert message after the comma.
-    assert dash_duo.get_logs() == [], "browser console should contain no error"
-    # 8. visual testing with percy snapshot
-    dash_duo.percy_snapshot("test_001_child_with_0-layout")
+@pytest.fixture
+def test_server(dash_duo):
+    """create a test server to be used in other tests"""
+    dash_duo.start_server(test_app)
+    return dash_duo
+
+
+@pytest.fixture
+def url(test_server):
+    """get the url of the test server"""
+    return test_server.server_url
+
+
+def test_001_demo_page(test_server, url):
+    """test the demo page"""
+    test_server.driver.get(f"{url}/")
+    test_server.wait_for_element("h3")
+    assert test_server.find_element("h3").text == "TES demonstration data"
+
+
+def test_002_samples_page(test_server, url):
+    """test the samples page"""
+    test_server.driver.get(f"{url}/samples")
+    test_server.wait_for_element("h3")
+    assert test_server.find_element("h3").text == "Samples data"
+
+
+def test_003_species_page(test_server, url):
+    """test the species page"""
+    test_server.driver.get(f"{url}/species")
+    test_server.wait_for_element("h3")
+    assert test_server.find_element("h3").text == "Species data"
