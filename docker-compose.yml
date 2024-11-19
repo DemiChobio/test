@@ -4,6 +4,6 @@ services:
       context: .
     ports:
       - ${SERVER_PORT}:${SERVER_PORT}
-    image: docker-registry.it.csiro.au/ag/tes:0.10.2
+    image: docker-registry.it.csiro.au/ag/tes:0.10.3
     env_file:
       - .env
