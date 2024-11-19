@@ -61,7 +61,8 @@
 				"streetsidesoftware.code-spell-checker-australian-english",
 				"abhinavk99.codewall",
 				"tamasfe.even-better-toml",
-				"ms-toolsai.datawrangler"
+				"ms-toolsai.datawrangler",
+				"ms-vscode.makefile-tools"
 			]
 		}
 	}
