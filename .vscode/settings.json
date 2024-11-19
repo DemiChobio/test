@@ -5,6 +5,7 @@
         "astype",
         "Begg",
         "Blockquotes",
+        "bumpversion",
         "cbmanager",
         "chromedriver",
         "clickmode",

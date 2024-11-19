@@ -4,3 +4,4 @@ services:
       context: .
     ports:
       - 5004:5004
+    image: docker-registry.it.csiro.au/ag/tes:0.9.2
