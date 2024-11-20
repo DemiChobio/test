@@ -1,6 +1,6 @@
 services:
   tes:
-    image: docker-registry.it.csiro.au/ag/tes:0.10.5
+    image: docker-registry.it.csiro.au/ag/tes:0.11.0
     build:
       context: .
     ports:
