@@ -39,6 +39,8 @@
         "streetsidesoftware.code-spell-checker-scientific-terms",
         "foxundermoon.shell-format",
         "timonwong.shellcheck",
-        "gruntfuggly.todo-tree"
+        "gruntfuggly.todo-tree",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.makefile-tools"
     ]
 }

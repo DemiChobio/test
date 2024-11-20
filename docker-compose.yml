@@ -1,0 +1,10 @@
+services:
+  tes:
+    image: docker-registry.it.csiro.au/ag/tes:0.10.5
+    build:
+      context: .
+    ports:
+      - ${SERVER_PORT}:${SERVER_PORT}
+    env_file:
+      - .env
+    restart: always

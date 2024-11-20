@@ -45,7 +45,7 @@ def upload_container(
 layout = dbc.Container(
     style={"min-height": "90vh", "min-width": "80vw"},
     children=[
-        dbc.Row(dbc.Col(html.H3("Locations data", className="text-center"))),
+        dbc.Row(dbc.Col(html.H3("Samples data", className="text-center"))),
         # with with an upload section
         dbc.Row(
             [
