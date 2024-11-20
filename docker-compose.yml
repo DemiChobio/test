@@ -4,7 +4,9 @@ services:
     build:
       context: .
     ports:
-      - ${SERVER_PORT}:${SERVER_PORT}
+      - ${SERVER_PORT}:8050
     env_file:
       - .env
     restart: always
+networks:
+  demo:

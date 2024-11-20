@@ -67,7 +67,6 @@ from layout import reactive_data as rd
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-from utils.server import get_host, get_port
 
 # set up logging. The log level should be changed when going to production.
 logging.basicConfig(
@@ -191,9 +190,7 @@ if __name__ == "__main__":
     # @parameter port : host port
     # @parameter host : IP address
     app.run_server(
-        host=get_host(),
-        debug=True,
-        port=get_port(),
+        host="0.0.0.0",
         dev_tools_hot_reload=True,
         dev_tools_silence_routes_logging=True,
     )
