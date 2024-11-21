@@ -1,3 +1,11 @@
 .git
 Dockerfile
 docker-compose.yml
+
+# vscode files
+.cache
+.dotnet
+.gnupg
+.ssh
+.vscode-server
+

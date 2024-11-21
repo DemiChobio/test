@@ -13,14 +13,18 @@ requirements.txt:
 build:
 	docker compose build
 
+.PHONY: test
+test:
+	docker compose exec tes pytest
+
 .PHONY: up
-up: build
+up:
 	docker compose up -d
 
 .PHONY: down
 down:
-	docker compose stop tes
-	docker compose rm -f tes
+	docker compose stop
+	docker compose rm -f
 
 .PHONY: shell
 shell:
@@ -32,7 +36,3 @@ root-shell:
 
 push: build
 	docker compose push tes
-
-.PHONY: test
-test: dev-down
-	docker compose exec pytest tests

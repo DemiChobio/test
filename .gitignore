@@ -9,3 +9,13 @@ notebooks
 .DS_Store
 *.log
 .env*
+
+# vscode files
+.cache
+.dotnet
+.gnupg
+.ssh
+.vscode-server
+.config
+.bash_history
+.gitconfig
