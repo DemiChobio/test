@@ -1,8 +1,9 @@
 """Module to define server parameters used in development"""
 
 import platform
+
 from decouple import config
-from numpy import cast
+
 
 def get_host() -> str:
     """Determine the host string to use for the development server. The default is
@@ -16,6 +17,7 @@ def get_host() -> str:
         return "ag.it.csiro.au"
     return config("SERVER_HOST")
 
+
 def get_port() -> int:
     """Determine the port to be used for the development server. The default is 5001.  It
     is necessary to use a port that is already not being used.  The value for the port is
@@ -24,8 +26,9 @@ def get_port() -> int:
 
     Returns:
         int: server port
-"""
+    """
     return config("SERVER_PORT", default=5001)
+
 
 def get_debug() -> bool:
     """get a value for debug from the environment or settings"""

@@ -19,3 +19,5 @@ notebooks
 .config
 .bash_history
 .gitconfig
+.pki
+.local

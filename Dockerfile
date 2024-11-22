@@ -13,17 +13,10 @@ RUN groupadd -r appuser && \
 WORKDIR /app
 COPY requirements.txt /app
 
-# install python software
+# # install python software
 RUN pip install --upgrade pip
-RUN pip install --no-cache-dir -r requirements.txt
-
-# set up chrome driver to be used with testing
-RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
-    apt update && \
-    apt install -y ./google-chrome-stable_current_amd64.deb 
-RUN wget https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.69/linux64/chromedriver-linux64.zip && \
-    unzip chromedriver-linux64.zip && \
-    mv chromedriver-linux64/chromedriver /usr/local/bin/
+# RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install uv
 
 # copy the app files
 COPY . /app
@@ -32,5 +25,8 @@ RUN chown -R appuser:appuser /app
 # set the user
 USER appuser
 
+# set up the python environment
+RUN uv sync --frozen
+
 # run the command in development mode
-CMD [ "python", "./app.py" ]
+CMD [ "uv", "run", "python", "./app.py" ]

@@ -1,0 +1,17 @@
+[project]
+name = "app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dash-bootstrap-components",
+    "dash-breakpoints",
+    "dash-extensions",
+    "pandas",
+    "python-decouple",
+    "python-dotenv",
+    "dash-mantine-components<0.14.0",
+    "dash[testing]>=2.18.2",
+    "gunicorn>=23.0.0",
+]

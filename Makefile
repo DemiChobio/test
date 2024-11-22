@@ -13,13 +13,21 @@ requirements.txt:
 build:
 	docker compose build
 
-.PHONY: test
-test:
-	docker compose exec tes pytest
-
 .PHONY: up
 up:
 	docker compose up -d
+
+.PHONY: test
+test:
+	docker compose exec tes uv run pytest --remote-url http://selenium:4444
+
+.PHONY: push
+push:
+	docker compose push tes
+
+.PHONY: prod
+prod:
+	docker compose -f docker-compose-prod.yml up -d
 
 .PHONY: down
 down:
@@ -34,5 +42,6 @@ shell:
 root-shell:
 	docker compose exec -u 0 tes bash
 
-push: build
-	docker compose push tes
+.PHONY: logs
+logs:
+	docker compose logs -f
