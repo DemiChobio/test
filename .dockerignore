@@ -8,4 +8,9 @@ docker-compose.yml
 .gnupg
 .ssh
 .vscode-server
-
+.config
+.bash_history
+.gitconfig
+.pki
+.local
+.venv
