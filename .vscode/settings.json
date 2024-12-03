@@ -2,10 +2,12 @@
     "cSpell.words": [
         "abhinavk",
         "alefragnani",
+        "alexcvzz",
         "anyio",
         "appnope",
         "appuser",
         "astype",
+        "authlib",
         "Begg",
         "Blockquotes",
         "bumpversion",
@@ -109,5 +111,8 @@
         "tests",
         "--headless"
     ],
-    "makefile.configureOnOpen": false
+    "makefile.configureOnOpen": false,
+    "sqlite.sqlite3": "/usr/bin/sqlite3",
+    "todo-tree.general.debug": false,
+    "sqlite.logLevel": "DEBUG"
 }

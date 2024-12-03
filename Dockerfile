@@ -22,6 +22,9 @@ RUN pip install uv
 COPY . /app
 RUN chown -R appuser:appuser /app
 
+# install sqlite3
+RUN apt update && apt install -y sqlite3
+
 # set the user
 USER appuser
 

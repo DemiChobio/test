@@ -15,4 +15,6 @@ dependencies = [
     "dash[testing]>=2.18.2",
     "gunicorn>=23.0.0",
     "bumpversion>=0.6.0",
+    "dash-auth>=2.3.0",
+    "sqlalchemy>=2.0.36",
 ]

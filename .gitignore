@@ -9,6 +9,7 @@ notebooks
 .DS_Store
 *.log
 .env*
+*.db
 
 # vscode files
 .cache
@@ -21,3 +22,5 @@ notebooks
 .gitconfig
 .pki
 .local
+.python_history
+.sqlite_history

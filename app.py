@@ -62,6 +62,7 @@ import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
 from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
+from dash_auth import BasicAuth
 
 from layout import reactive_data as rd
 
@@ -76,6 +77,7 @@ logging.basicConfig(
 )
 # use reduced logging for a particular logger
 logging.getLogger("werkzeug").setLevel(logging.WARNING)
+
 # -------------------------------------------
 # 2. App environment
 # -------------------------------------------
@@ -107,6 +109,13 @@ app = Dash(
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
 )
+
+# set up authentication
+USER_PWD = {
+    "username": "password",
+    "user2": "useSomethingMoreSecurePlease",
+}
+BasicAuth(app, USER_PWD, secret_key="aStaticSecretKey!")
 
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager
 
