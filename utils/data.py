@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pandas as pd
 from dash import no_update
-from flask import session
 from flask_login import current_user
 from sqlalchemy import create_engine
 

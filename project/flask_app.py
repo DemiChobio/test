@@ -2,16 +2,16 @@
 
 import logging
 
-from dotenv import dotenv_values
 from flask import Flask, redirect, render_template, url_for
 from flask_ldap3_login import LDAP3LoginManager
 from flask_ldap3_login.forms import LDAPLoginForm
 from flask_login import LoginManager, UserMixin, current_user, login_user
+from decouple import config
 
 logging.basicConfig(level=logging.DEBUG)
-config = dotenv_values(".env")
+
 app = Flask(__name__)
-app.config["SECRET_KEY"] = config["SECRET_KEY"]
+app.config["SECRET_KEY"] = config("SECRET_KEY")
 app.config["DEBUG"] = True
 
 # Setup LDAP Configuration Variables. Change these to your own settings.
@@ -22,7 +22,7 @@ app.config["LDAP_HOST"] = "ldaps.nexus.csiro.au"
 app.config["LDAP_PORT"] = 636
 app.config["LDAP_USE_SSL"] = True
 # Base DN of your directory
-app.config["LDAP_BASE_DN"] = config["LDAP_BASE_DN"]
+app.config["LDAP_BASE_DN"] = config("LDAP_BASE_DN")
 
 # Users DN to be prepended to the Base DN
 app.config["LDAP_USER_DN"] = "OU=People"
@@ -38,10 +38,10 @@ app.config["LDAP_USER_RDN_ATTR"] = "cn"
 app.config["LDAP_USER_LOGIN_ATTR"] = "uid"
 
 # The Username to bind to LDAP with
-app.config["LDAP_BIND_USER_DN"] = config["LDAP_BIND_DN"]
+app.config["LDAP_BIND_USER_DN"] = config("LDAP_BIND_DN")
 
 # The Password to bind to LDAP with
-app.config["LDAP_BIND_USER_PASSWORD"] = config["LDAP_BIND_PASS"]
+app.config["LDAP_BIND_USER_PASSWORD"] = config("LDAP_BIND_PASS")
 
 login_manager = LoginManager(app)  # Setup a Flask-Login Manager
 ldap_manager = LDAP3LoginManager(app)  # Setup a LDAP3 Login Manager.
