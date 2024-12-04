@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 from dash import no_update
 from flask import session
+from flask_login import current_user
 from sqlalchemy import create_engine
 
 from scope.global_vars import user_data
@@ -13,7 +14,7 @@ from scope.global_vars import user_data
 def get_user() -> str:
     """get the user name.  This is here to allow the authentication scheme to be
     changed."""
-    return session["user"]["email"]
+    return current_user.username
 
 
 def get_user_db_path() -> Path:

@@ -62,9 +62,9 @@ import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
 from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
-from dash_auth import BasicAuth
 
 from layout import reactive_data as rd
+from project.flask_app import app as flask_app
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
@@ -108,14 +108,9 @@ app = Dash(
     meta_tags=[
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
+    server=flask_app,
+    url_base_pathname="/tes/"
 )
-
-# set up authentication
-USER_PWD = {
-    "username": "password",
-    "user2": "useSomethingMoreSecurePlease",
-}
-BasicAuth(app, USER_PWD, secret_key="aStaticSecretKey!")
 
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager
 
@@ -186,9 +181,6 @@ clientside_callback(
     Input("window-height", "data"),
     prevent_initial_call=True,
 )
-
-# for debugging in vscode
-application = app.server
 
 # -------------------------------------------
 # 4. Server connection
