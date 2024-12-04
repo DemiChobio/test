@@ -18,12 +18,13 @@ RUN pip install --upgrade pip
 # RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install uv
 
+# install sqlite3
+RUN apt update && apt install -y sqlite3
+
 # copy the app files
 COPY . /app
 RUN chown -R appuser:appuser /app
-
-# install sqlite3
-RUN apt update && apt install -y sqlite3
+RUN mkdir /app/user_data
 
 # set the user
 USER appuser
