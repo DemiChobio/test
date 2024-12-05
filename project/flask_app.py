@@ -2,11 +2,11 @@
 
 import logging
 
+from decouple import config
 from flask import Flask, redirect, render_template, url_for
 from flask_ldap3_login import LDAP3LoginManager
 from flask_ldap3_login.forms import LDAPLoginForm
-from flask_login import LoginManager, UserMixin, current_user, login_user
-from decouple import config
+from flask_login import LoginManager, UserMixin, login_required, login_user
 
 logging.basicConfig(level=logging.DEBUG)
 
@@ -44,6 +44,7 @@ app.config["LDAP_BIND_USER_DN"] = config("LDAP_BIND_DN")
 app.config["LDAP_BIND_USER_PASSWORD"] = config("LDAP_BIND_PASS")
 
 login_manager = LoginManager(app)  # Setup a Flask-Login Manager
+login_manager.login_view = "login"
 ldap_manager = LDAP3LoginManager(app)  # Setup a LDAP3 Login Manager.
 
 # Create a dictionary to store the users in when they authenticate
@@ -92,22 +93,13 @@ def save_user(dn, username, data, _memberships):
 
 
 @app.route("/")
+@login_required
 def home():
     """Declare some routes for usage to show the authentication process."""
     # Redirect users who are not logged in.
-    if not current_user or current_user.is_anonymous:
-        return redirect(url_for("login"))
+    # if not current_user or current_user.is_anonymous:
+    #     return redirect(url_for("login"))
     return redirect(url_for("/tes/"))
-
-
-@app.route("/manual_login")
-def manual_login():
-    """Instead of using the form, you can alternatively authenticate
-    using the authenticate method.
-    This WILL NOT fire the save_user() callback defined above.
-    You are responsible for saving your users."""
-    # pylint: disable=no-member
-    app.ldap3_login_manager.authenticate("username", "password")
 
 
 @app.route("/login", methods=["GET", "POST"])
