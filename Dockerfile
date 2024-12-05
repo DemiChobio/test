@@ -24,8 +24,8 @@ RUN apt update && apt install -y sqlite3
 # copy the app files
 COPY . /app
 RUN chown -R appuser:appuser /app
-RUN mkdir /app/user_data
-RUN chown -R appuser:appuser /app/user_data
+RUN [ ! -d /app/user_data ] && ( mkdir /app/user_data && \
+    chown -R appuser:appuser /app/user_data ) || echo user data directory exists
 
 # set the user
 USER appuser
