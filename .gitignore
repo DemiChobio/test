@@ -24,3 +24,4 @@ notebooks
 .local
 .python_history
 .sqlite_history
+user_data/users.sqlite

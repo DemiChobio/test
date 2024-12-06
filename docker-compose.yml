@@ -8,6 +8,8 @@ services:
     env_file:
       - .env
     restart: always
+    volumes:
+      - ./user_data:/app/user_data
   selenium:
     image: selenium/standalone-chrome:latest
     shm_size: 2gb
