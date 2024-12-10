@@ -1,6 +1,8 @@
 .git
 Dockerfile
 docker-compose.yml
+user_data
+kubernetes
 
 # vscode files
 .cache

@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  DASH_DEBUG: "False"
+  FLASK_DEBUG: "false"
+  FLASK_ENV: production
+  FLASK_TESTING: "false"
+  LDAP_BASE_DN: DC=nexus,DC=csiro,DC=au
+  SERVER_PORT: "5001"
+kind: ConfigMap
+metadata:
+  name: env
