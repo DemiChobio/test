@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tes
+spec:
+  template:
+    spec:
+      containers:
+        - args:
+          name: tes
+      volumes:
+        - name: user-data
+          persistentVolumeClaim:
+            claimName: user-data-test

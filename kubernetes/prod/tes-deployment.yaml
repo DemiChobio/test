@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: tes
 spec:
+  template:
     spec:
       containers:
         - args:
@@ -12,7 +13,8 @@ spec:
             - --bind
             - 0.0.0.0:8050
             - app:flask_app
+          name: tes
       volumes:
-        - name: user-data-prod
+        - name: user-data
           persistentVolumeClaim:
-            claimName: user-data
+            claimName: user-data-prod

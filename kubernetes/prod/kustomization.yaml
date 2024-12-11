@@ -3,5 +3,7 @@ resources:
 - env-configmap.yaml
 - ingress.yaml
 namePrefix: prod-
-patchesStrategicMerge:
-- tes-deployment.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+patches:
+- path: tes-deployment.yaml

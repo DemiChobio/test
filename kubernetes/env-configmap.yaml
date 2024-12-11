@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  DASH_DEBUG: "True"
+  FLASK_DEBUG: "true"
+  FLASK_ENV: development
+  FLASK_TESTING: "true"
+  LDAP_BASE_DN: DC=nexus,DC=csiro,DC=au
+  LDAP_BIND_DN: CN=sa-hpc-ldap,OU=HPC,OU=Service Accounts,DC=nexus,DC=csiro,DC=au
+  LDAP_BIND_PASS: S(g&l3r8cXA&SP[[ct1jJVk;0[hM#8kRtUzZ1cxP#w1AjyBLt7
+  SECRET_KEY: d5PFBmsuczBIdTP3lzLEwpXlIqsYpIU5
+  SERVER_PORT: "5004"
+kind: ConfigMap
+metadata:
+  labels:
+    io.kompose.service: tes-env
+  name: env
