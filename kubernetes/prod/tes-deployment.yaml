@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tes
+spec:
+    spec:
+      containers:
+        - args:
+            - uv
+            - run
+            - gunicorn
+            - --bind
+            - 0.0.0.0:8050
+            - app:flask_app
+      volumes:
+        - name: user-data-prod
+          persistentVolumeClaim:
+            claimName: user-data
