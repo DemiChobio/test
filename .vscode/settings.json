@@ -81,6 +81,7 @@
         "ptrace",
         "pylance",
         "pylint",
+        "pylintrc",
         "pypi",
         "rconnect",
         "rdata",

@@ -45,3 +45,8 @@ root-shell:
 .PHONY: logs
 logs:
 	docker compose logs -f
+
+# deploy to kubernetes. Note that this requires kubectl to be configured.
+.PHONY: deploy
+deploy:
+	kubectl apply -k kubernetes/dev
