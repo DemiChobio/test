@@ -63,7 +63,7 @@ spec:
                 configMapKeyRef:
                   key: SERVER_PORT
                   name: env
-          image: docker-registry.it.csiro.au/ag/tes:0.15.0
+          image: docker-registry.it.csiro.au/ag/tes:0.15.1
           name: tes
           ports:
             - containerPort: 8050
