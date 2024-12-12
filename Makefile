@@ -56,5 +56,5 @@ deploy-test:
 	kubectl apply -k kubernetes/overlays/test
 
 .PHONY: deploy-prod
-deploy-test:
+deploy-prod:
 	kubectl apply -k kubernetes/overlays/prod
