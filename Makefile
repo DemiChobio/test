@@ -49,4 +49,12 @@ logs:
 # deploy to kubernetes. Note that this requires kubectl to be configured.
 .PHONY: deploy
 deploy:
-	kubectl apply -k kubernetes/dev
+	kubectl apply -k kubernetes/base
+
+.PHONY: deploy-test
+deploy-test:
+	kubectl apply -k kubernetes/overlays/test
+
+.PHONY: deploy-prod
+deploy-test:
+	kubectl apply -k kubernetes/overlays/prod

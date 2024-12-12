@@ -14,7 +14,3 @@ spec:
             - 0.0.0.0:8050
             - app:flask_app
           name: tes
-      volumes:
-        - name: user-data
-          persistentVolumeClaim:
-            claimName: user-data-prod

@@ -1,9 +1,17 @@
 resources:
-- ../base
-- env-configmap.yaml
-- ingress.yaml
+- ../../base
 namePrefix: prod-
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
+secretGenerator:
+- files:
+  - tls.crt=./certs/ag-tes.it.csiro.au.crt
+  - tls.key=./certs/ag-tes.it.csiro.au.key
+  name: ag-tes-tls
+  type: kubernetes.io/tls
+  behavior: merge
 patches:
-- path: tes-deployment.yaml
+  - path: deployment-patch.yaml
+  - path: ingress-patch.yaml
+labels:
+- includeSelectors: true
+  pairs:
+    io.kompose.service: prod-tes
