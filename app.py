@@ -109,8 +109,8 @@ app = Dash(
     meta_tags=[
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
-    server=flask_app,
-    url_base_pathname="/",
+    # server=flask_app,
+    # url_base_pathname="/",
 )
 
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager
