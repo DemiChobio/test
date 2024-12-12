@@ -8,19 +8,14 @@
             "name": "Python Debugger: Flask",
             "type": "debugpy",
             "request": "launch",
-            "module": "flask",
+            "program": "app.py",
             "env": {
-                "FLASK_APP": "app.py",
-                "FLASK_DEBUG": "1",
+                "FLASK_DEBUG": "true",
                 "FLASK_ENV": "development",
-                "FLASK_RUN_PORT": "5004",
+                "FLASK_RUN_PORT": "8050",
                 "FLASK_RUN_HOST": "0.0.0.0",
+                "DASH_DEBUG": "True",
             },
-            "args": [
-                "run",
-                "--no-debugger",
-                "--no-reload",
-            ],
             "jinja": true,
             "pythonArgs": [
                 "-Xfrozen_modules=off"

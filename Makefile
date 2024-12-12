@@ -14,13 +14,25 @@ build:
 	docker compose build
 
 .PHONY: up
-up: build
+up:
 	docker compose up -d
+
+.PHONY: test
+test:
+	docker compose exec tes uv run pytest --remote-url http://selenium:4444
+
+.PHONY: push
+push:
+	docker compose push tes
+
+.PHONY: prod
+prod:
+	docker compose -f docker-compose-prod.yml up -d
 
 .PHONY: down
 down:
-	docker compose stop tes
-	docker compose rm -f tes
+	docker compose stop
+	docker compose rm -f
 
 .PHONY: shell
 shell:
@@ -30,9 +42,19 @@ shell:
 root-shell:
 	docker compose exec -u 0 tes bash
 
-push: build
-	docker compose push tes
+.PHONY: logs
+logs:
+	docker compose logs -f
 
-.PHONY: test
-test: dev-down
-	docker compose exec pytest tests
+# deploy to kubernetes. Note that this requires kubectl to be configured.
+.PHONY: deploy
+deploy:
+	kubectl apply -k kubernetes/base
+
+.PHONY: deploy-test
+deploy-test:
+	kubectl apply -k kubernetes/overlays/test
+
+.PHONY: deploy-prod
+deploy-test:
+	kubectl apply -k kubernetes/overlays/prod

@@ -16,7 +16,7 @@
 
 	// The optional 'workspaceFolder' property is the path VS Code should open by default when
 	// connected. This is typically a file mount in .devcontainer/docker-compose.yml
-	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+	"workspaceFolder": "/app",
 	"customizations": {
 		"vscode": {
 			"extensions": [
@@ -62,7 +62,12 @@
 				"abhinavk99.codewall",
 				"tamasfe.even-better-toml",
 				"ms-toolsai.datawrangler",
-				"ms-vscode.makefile-tools"
+				"ms-vscode.makefile-tools",
+				"HTMLHint.vscode-htmlhint",
+				"ms-toolsai.jupyter",
+				"magicstack.MagicPython",
+				"yzhang.markdown-all-in-one",
+				"redhat.vscode-yaml"
 			]
 		}
 	}

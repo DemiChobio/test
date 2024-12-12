@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# the following name space is only used during development
+namespace: hpc-partners
+# the following annotations were used during construction of the initial yaml files
+commonAnnotations:
+  kompose.cmd: kompose convert -f ../docker-compose.yml
+  kompose.version: 1.34.0 (HEAD)
+# define the resources to use
+resources:
+- tes-deployment.yaml
+- tes-service.yaml
+- env-configmap.yaml
+- user-data-pvc.yaml
+- ingress.yaml
+# define the secrets to use
+secretGenerator:
+- envs:
+  - .env.secret
+  name: tes-secrets
+- files:
+  - .dockerconfigjson
+  name: regcred
+  type: kubernetes.io/dockerconfigjson
+- files:
+  - tls.crt=./certs/ag-tes-dev.it.csiro.au.crt
+  - tls.key=./certs/ag-tes-dev.it.csiro.au.key
+  name: ag-tes-tls
+  type: kubernetes.io/tls
+labels:
+- includeSelectors: true
+  pairs:
+    io.kompose.service: tes

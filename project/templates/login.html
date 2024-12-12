@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Login to TES{% endblock %}
+{% block content %}
+<div>
+    <div class="row m-3">
+        <div class="col-1"></div>
+        <div class="col-2">
+            <div class="card bg-light border-light rounded mb-3" style="max-width: 18rem;">
+                <div class="card-body">
+                    <h3 class="card-title">Enter your CSIRO credentials</h3>
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                    <div id="flash-dlg" class="modal fade" tabindex="-1" role="dialog">
+                        <div class="modal-body">
+                            {% for message in messages %}
+                            <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+                    {% if form.errors %}
+                    <div id="form-error-dlg" class="modal fade" tabindex="-1" role="dialog">
+                        <div class="modal-body">
+                            {% for error in form.errors %}
+                            <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        <div class="form-row">
+                            <div class="col">
+                                <div class="form-group w-100">
+                                    {{ form.username.label }}
+                                    {{ form.username(class_="form-control") }}
+                                </div>
+                            <div class="col">
+                                <div class="form-group w-100">
+                                    {{ form.password.label }}
+                                    {{ form.password(class_="form-control") }}
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group w-100">
+                                    {{ form.submit(class_="form-control") }}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-auto"></div>
+    </div>
+</div>
+{% endblock %}

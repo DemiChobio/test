@@ -1,21 +1,28 @@
 # pylint: disable=redefined-outer-name
-"""define some tests for the TES app"""
+"""define some tests for the TES app. These tests assume the app is running in the current
+container on the default port."""
 import os
 import sys
 
 import pytest
+from selenium.webdriver.chrome.options import Options
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
-from app import app as test_app
+
+def pytest_setup_options():
+    """setup the web driver options"""
+    options = Options()
+    options.add_argument("--dns-prefetch-disable")
+    return options
 
 
 @pytest.fixture
-def test_server(dash_duo):
+def test_server(dash_br):
     """create a test server to be used in other tests"""
-    dash_duo.start_server(test_app)
-    return dash_duo
+    dash_br.server_url = "http://tes:8050"
+    return dash_br
 
 
 @pytest.fixture

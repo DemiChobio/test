@@ -11,6 +11,12 @@ from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from pages.samples import upload_container_disabled, upload_container_enabled
+from utils.data import (
+    get_user_samples,
+    get_user_species,
+    write_user_samples,
+    write_user_species,
+)
 from utils.map import add_reads_to_samples, figure_from_df
 from utils.samples import (
     parse_samples_contents,
@@ -174,12 +180,11 @@ def update_samples_temp(_timestamp, samples):
     State("upload-species-data", "filename"),
     State("samples_clear_data_clicks", "data"),
     State("samples_temp", "data"),
-    prevent_initial_call=True,
 )
 def upload_samples_n_species_data(
     samples_contents,
     species_contents,
-    _timestamp,
+    _samples_clear_data_clicks_timestamp,
     samples_name,
     species_name,
     n_clicks,
@@ -191,8 +196,10 @@ def upload_samples_n_species_data(
             logger.debug("upload samples")
             # clear the upload properties so the same file cab be uploaded again.
             set_props("upload-samples-data", {"contents": None, "filename": None})
+            new_samples_df = parse_samples_contents(samples_contents, samples_name)
+            write_user_samples(new_samples_df)
             return (
-                parse_samples_contents(samples_contents, samples_name).to_json(),
+                new_samples_df.to_json(),
                 no_update,
                 False,
                 False,
@@ -207,11 +214,13 @@ def upload_samples_n_species_data(
         if ctx.triggered_id == "upload-species-data" and species_contents is not None:
             logger.debug("upload species")
             set_props("upload-species-data", {"contents": None, "filename": None})
+            new_species_df = parse_species_contents(
+                species_contents, species_name, samples_df_json
+            )
+            write_user_species(new_species_df)
             return (
                 no_update,
-                parse_species_contents(
-                    species_contents, species_name, samples_df_json
-                ).to_json(),
+                new_species_df.to_json(),
                 False,
                 False,
                 no_update,
@@ -236,25 +245,37 @@ def upload_samples_n_species_data(
             no_update,
             no_update,
         )
-    if (
-        ctx.triggered_id == "samples_clear_data_clicks"
-        and n_clicks is not None
-        and n_clicks > 0
-    ):
-        logger.debug("clear data n_clicks: %s", n_clicks)
-        return (
-            no_update,
-            no_update,
-            True,
-            True,
-            0,
-            no_update,
-            no_update,
-            False,
-            True,
-            upload_container_enabled,
-            upload_container_disabled,
-        )
+    if ctx.triggered_id == "samples_clear_data_clicks":
+        if n_clicks is not None and n_clicks > 0:
+            logger.debug("clear data n_clicks: %s", n_clicks)
+            return (
+                no_update,
+                no_update,
+                True,
+                True,
+                0,
+                no_update,
+                no_update,
+                False,
+                True,
+                upload_container_enabled,
+                upload_container_disabled,
+            )
+        else:
+            logger.debug("reading in data from database")
+            return (
+                get_user_samples(),
+                get_user_species(),
+                no_update,
+                no_update,
+                no_update,
+                no_update,
+                no_update,
+                no_update,
+                no_update,
+                upload_container_enabled,
+                upload_container_disabled,
+            )
 
     raise PreventUpdate
 

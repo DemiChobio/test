@@ -1,6 +1,6 @@
 services:
   tes:
-    image: docker-registry.it.csiro.au/ag/tes:0.11.0
+    image: docker-registry.it.csiro.au/ag/tes:0.16.0
     build:
       context: .
     ports:
@@ -8,5 +8,14 @@ services:
     env_file:
       - .env
     restart: always
-networks:
-  demo:
+    volumes:
+      - ./user_data:/app/user_data
+  selenium:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    ports:
+      - 4444:4444
+      - 7900:7900
+    profiles:
+      - prod
+      - dev

@@ -83,6 +83,7 @@ species_columns = ["Species"]
 # define some paths to use
 script_path = Path(__file__).parent.absolute()
 data_path = script_path.parent / "data"
+user_data = script_path.parent / "user_data"
 
 # define some page parameters to use on all pages
 map_height = 800

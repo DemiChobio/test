@@ -1,24 +1,37 @@
 # the base image to use.
 FROM python:3.12-bookworm
 
-# setup python software
+# labels
+LABEL org.opencontainers.image.revision="0.16.0"
+LABEL org.opencontainers.image.source="https://bitbucket.csiro.au/scm/appliedgenomicsinitiative/tes.git"
+LABEL org.opencontainers.image.title="tes"
+
+# add the user
+RUN groupadd -r appuser && \
+    useradd -m -r -g appuser appuser --home-dir /app && \
+    chmod -R go+rX /app
 WORKDIR /app
-COPY requirements.txt /app
-RUN pip install --upgrade pip
-RUN pip install --no-cache-dir -r requirements.txt
 
-# set up chrome driver to be used with testing
-RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
-    apt update && \
-    apt install -y ./google-chrome-stable_current_amd64.deb 
-RUN wget https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.69/linux64/chromedriver-linux64.zip && \
-    unzip chromedriver-linux64.zip && \
-    mv chromedriver-linux64/chromedriver /usr/local/bin/
+# install python software
+RUN pip install --upgrade pip && pip install uv
+
+# install sqlite3 and clean up afterword
+RUN apt update && apt install -y sqlite3 && apt-get clean && \
+    rm -rf /var/lib/apt/lists/\* /tmp/\* /var/tmp/*
+
+# copy the app files
 COPY . /app
-RUN groupadd -r appuser && useradd -m -r -g appuser appuser && chmod -R go+rX /app
-RUN mkdir /workspaces && chown appuser /workspaces
+RUN chown -R appuser:appuser /app
 
+# make the user data directory if necessary
+RUN [ ! -d /app/user_data ] && ( mkdir /app/user_data && \
+    chown -R appuser:appuser /app/user_data ) || echo user data directory exists
+
+# set the user
 USER appuser
 
+# set up the python environment
+RUN uv sync --frozen
+
 # run the command in development mode
-CMD [ "python", "./app.py" ]
+CMD [ "uv", "run", "python", "./app.py" ]

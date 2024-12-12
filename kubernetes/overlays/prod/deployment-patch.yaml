@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tes
+spec:
+  template:
+    spec:
+      containers:
+        - args:
+            - uv
+            - run
+            - gunicorn
+            - --bind
+            - 0.0.0.0:8050
+            - app:flask_app
+          name: tes

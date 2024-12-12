@@ -1,0 +1,74 @@
+"""define functions to be used with user data stored on the server"""
+
+from pathlib import Path
+
+import pandas as pd
+from dash import no_update
+from flask_login import current_user
+from sqlalchemy import create_engine
+
+from scope.global_vars import user_data
+
+
+def get_user() -> str:
+    """get the user name.  This is here to allow the authentication scheme to be
+    changed."""
+    return current_user.username
+
+
+def get_user_db_path() -> Path:
+    """get the name of the user database"""
+    return user_data / f"{get_user()}.db"
+
+
+def get_db_string(db_path) -> str:
+    """create the database engine to use"""
+    return f"sqlite:////{db_path}"
+
+
+def db_cannot_be_read(db_path: Path) -> bool:
+    """determine whether the database can be read"""
+    return (
+        not user_data.exists()
+        or not user_data.is_dir()
+        or not db_path.exists()
+        or not db_path.is_file()
+    )
+
+
+def get_user_samples():
+    """get user samples data from a database if it exists"""
+    db_path = get_user_db_path()
+    if db_cannot_be_read(db_path):
+        return no_update
+    return pd.read_sql_table("samples", get_db_string(db_path)).to_json()
+
+
+def get_user_species() -> pd.DataFrame:
+    """get user species data from a database if it exists"""
+    db_path = get_user_db_path()
+    if db_cannot_be_read(db_path):
+        return no_update
+    return pd.read_sql_table("species", get_db_string(db_path)).to_json()
+
+
+def write_user_samples(df: pd.DataFrame):
+    """write the user samples data from a database if it exists"""
+    # do some checks
+    if not user_data.exists() and not user_data.is_dir():
+        raise ValueError(f"User data directory {user_data} does not exist!")
+
+    db_path = get_user_db_path()
+    engine = create_engine(get_db_string(db_path))
+    df.to_sql(name="samples", con=engine)
+
+
+def write_user_species(df: pd.DataFrame):
+    """write the user species data from a database if it exists"""
+    # do some checks
+    if not user_data.exists() and not user_data.is_dir():
+        raise ValueError(f"User data directory {user_data} does not exist!")
+
+    db_path = get_user_db_path()
+    engine = create_engine(get_db_string(db_path))
+    df.to_sql(name="species", con=engine)
