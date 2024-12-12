@@ -1,0 +1,16 @@
+resources:
+- ../../base
+namePrefix: test-
+secretGenerator:
+- files:
+  - tls.crt=./certs/ag-tes-test.it.csiro.au.crt
+  - tls.key=./certs/ag-tes-test.it.csiro.au.key
+  name: ag-tes-tls
+  type: kubernetes.io/tls
+  behavior: merge
+patches:
+- path: ingress-patch.yaml
+labels:
+- includeSelectors: true
+  pairs:
+    io.kompose.service: test-tes

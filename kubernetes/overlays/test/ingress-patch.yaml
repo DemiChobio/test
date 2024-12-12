@@ -11,10 +11,10 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: test-tes
+            name: tes
             port:
               number: 8050
   tls:
   - hosts:
     - ag-tes-test.it.csiro.au
-    secretName: ag-tes-test-tls
+    secretName: ag-tes-tls
