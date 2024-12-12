@@ -13,6 +13,7 @@ notebooks
 certs
 .dockerconfigjson
 user_data
+clientsecrets.json
 
 # vscode files
 .cache

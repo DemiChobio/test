@@ -13,7 +13,7 @@ from scope.global_vars import user_data
 def get_user() -> str:
     """get the user name.  This is here to allow the authentication scheme to be
     changed."""
-    return g.oidc_user.profile.get("name")
+    return g.oidc_user.profile.get("email")
 
 
 def get_user_db_path() -> Path:
