@@ -27,6 +27,10 @@ secretGenerator:
   - tls.key=./certs/ag-tes-dev.it.csiro.au.key
   name: ag-tes-tls
   type: kubernetes.io/tls
+- files:
+  - clientsecrets.json
+  name: clientsecrets
+  type: Opaque
 labels:
 - includeSelectors: true
   pairs:

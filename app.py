@@ -110,7 +110,6 @@ app = Dash(
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
     server=flask_app,
-    url_base_pathname="/tes/",
 )
 
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager

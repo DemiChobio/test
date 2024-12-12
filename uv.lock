@@ -23,6 +23,7 @@ dependencies = [
     { name = "dash-mantine-components" },
     { name = "flask-ldap3-login" },
     { name = "flask-login" },
+    { name = "flask-oidc" },
     { name = "flask-sqlalchemy" },
     { name = "gunicorn" },
     { name = "pandas" },
@@ -41,6 +42,7 @@ requires-dist = [
     { name = "dash-mantine-components", specifier = "<0.14.0" },
     { name = "flask-ldap3-login", specifier = ">=1.0.2" },
     { name = "flask-login", specifier = ">=0.6.3" },
+    { name = "flask-oidc", specifier = ">=2.2.2" },
     { name = "flask-sqlalchemy", specifier = ">=3.1.1" },
     { name = "gunicorn", specifier = ">=23.0.0" },
     { name = "pandas" },
@@ -56,6 +58,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/fc/0f/aafca9af9315aee06a89ffde799a10a582fe8de76c563ee80bbcdc08b3fb/attrs-24.2.0.tar.gz", hash = "sha256:5cfb1b9148b5b086569baec03f20d7b6bf3bcacc9a42bebf87ffaaca362f6346", size = 792678 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6a/21/5b6702a7f963e95456c0de2d495f67bf5fd62840ac655dc451586d23d39a/attrs-24.2.0-py3-none-any.whl", hash = "sha256:81921eb96de3191c8258c199618104dd27ac608d9366f5e35d011eae1867ede2", size = 63001 },
+]
+
+[[package]]
+name = "authlib"
+version = "1.3.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cryptography" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f3/75/47dbab150ef6f9298e227a40c93c7fed5f3ffb67c9fb62cd49f66285e46e/authlib-1.3.2.tar.gz", hash = "sha256:4b16130117f9eb82aa6eec97f6dd4673c3f960ac0283ccdae2897ee4bc030ba2", size = 147313 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/4c/9aa0416a403d5cc80292cb030bcd2c918cce2755e314d8c1aa18656e1e12/Authlib-1.3.2-py2.py3-none-any.whl", hash = "sha256:ede026a95e9f5cdc2d4364a52103f5405e75aa156357e831ef2bfd0bc5094dfc", size = 225111 },
 ]
 
 [[package]]
@@ -441,6 +455,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c3/6e/2f4e13e373bb49e68c02c51ceadd22d172715a06716f9299d9df01b6ddb2/Flask-Login-0.6.3.tar.gz", hash = "sha256:5e23d14a607ef12806c699590b89d0f0e0d67baeec599d75947bf9c147330333", size = 48834 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/59/f5/67e9cc5c2036f58115f9fe0f00d203cf6780c3ff8ae0e705e7a9d9e8ff9e/Flask_Login-0.6.3-py3-none-any.whl", hash = "sha256:849b25b82a436bf830a054e74214074af59097171562ab10bfa999e6b78aae5d", size = 17303 },
+]
+
+[[package]]
+name = "flask-oidc"
+version = "2.2.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "authlib" },
+    { name = "blinker" },
+    { name = "flask" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c9/a6/0e7552db38bf23d92741c593c5d0b5563a67e236630acc6e137ceda12ded/flask_oidc-2.2.2.tar.gz", hash = "sha256:a197ca54c92c0765e0954668cfb7b3d5a0b55ef083456996051096fa29d7c874", size = 25257 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5d/49/a148d50e71946a6f9911aa7b9ec3540607e2a2e3930a12e80eacc40cfe41/flask_oidc-2.2.2-py3-none-any.whl", hash = "sha256:c2458254994505c03c9daa0c6b82cc7ff91b7b6558048b8643de6fbb829306d7", size = 9462 },
 ]
 
 [[package]]
