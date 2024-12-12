@@ -184,11 +184,11 @@ clientside_callback(
 )
 
 # require a login for all views
-for view_func in app.server.view_functions:
-    if view_func.startswith(app.config["url_base_pathname"]):
-        app.server.view_functions[view_func] = login_required(
-            app.server.view_functions[view_func]
-        )
+# for view_func in app.server.view_functions:
+#     if view_func.startswith(app.config["url_base_pathname"]):
+#         app.server.view_functions[view_func] = login_required(
+#             app.server.view_functions[view_func]
+#         )
 
 # -------------------------------------------
 # 4. Server connection
