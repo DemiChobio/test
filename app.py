@@ -62,10 +62,10 @@ import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
 from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
-from flask_login import login_required
 
 from layout import reactive_data as rd
 from project.flask_app import app as flask_app
+from project.flask_app import oidc
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
@@ -109,8 +109,8 @@ app = Dash(
     meta_tags=[
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
-    # server=flask_app,
-    # url_base_pathname="/",
+    server=flask_app,
+    url_base_pathname="/",
 )
 
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager
@@ -184,11 +184,11 @@ clientside_callback(
 )
 
 # require a login for all views
-# for view_func in app.server.view_functions:
-#     if view_func.startswith(app.config["url_base_pathname"]):
-#         app.server.view_functions[view_func] = login_required(
-#             app.server.view_functions[view_func]
-#         )
+for view_func in app.server.view_functions:
+    if view_func.startswith(app.config["url_base_pathname"]):
+        app.server.view_functions[view_func] = oidc.require_login(
+            app.server.view_functions[view_func]
+        )
 
 # -------------------------------------------
 # 4. Server connection
