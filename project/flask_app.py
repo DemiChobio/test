@@ -2,12 +2,18 @@
 
 import logging
 
+from decouple import config
 from flask import Flask
 from flask_oidc import OpenIDConnect
 
 logging.basicConfig(level=logging.DEBUG)
 
 app = Flask(__name__)
-app.config.update({"OIDC_CLIENT_SECRETS": "/etc/clientsecrets.json"})
+app.config.update(
+    {
+        "SECRET_KEY": config("SECRET_KEY"),
+        "OIDC_CLIENT_SECRETS": "/etc/clientsecrets.json",
+    }
+)
 
 oidc = OpenIDConnect(app)
