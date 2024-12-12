@@ -8,4 +8,5 @@ from flask_oidc import OpenIDConnect
 logging.basicConfig(level=logging.DEBUG)
 
 app = Flask(__name__)
+app.config["OIDC_CLIENT_SECRETS"] = "/etc/clientsecrets.json"
 oidc = OpenIDConnect(app)
