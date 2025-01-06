@@ -34,21 +34,21 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bumpversion", specifier = ">=0.6.0" },
-    { name = "dash", extras = ["testing"], specifier = ">=2.18.2" },
+    { name = "bumpversion" },
+    { name = "dash", extras = ["testing"] },
     { name = "dash-bootstrap-components" },
     { name = "dash-breakpoints" },
     { name = "dash-extensions" },
-    { name = "dash-mantine-components", specifier = "<0.14.0" },
-    { name = "flask-ldap3-login", specifier = ">=1.0.2" },
-    { name = "flask-login", specifier = ">=0.6.3" },
-    { name = "flask-oidc", specifier = ">=2.2.2" },
-    { name = "flask-sqlalchemy", specifier = ">=3.1.1" },
-    { name = "gunicorn", specifier = ">=23.0.0" },
+    { name = "dash-mantine-components" },
+    { name = "flask-ldap3-login" },
+    { name = "flask-login" },
+    { name = "flask-oidc" },
+    { name = "flask-sqlalchemy" },
+    { name = "gunicorn" },
     { name = "pandas" },
     { name = "python-decouple" },
     { name = "python-dotenv" },
-    { name = "sqlalchemy", specifier = ">=2.0.36" },
+    { name = "sqlalchemy" },
 ]
 
 [[package]]

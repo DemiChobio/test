@@ -61,4 +61,10 @@ sidebar.append(
     html.Button(
         "Clear uploaded data", id="samples_clear_data", className="my-3", n_clicks=0
     ),
+    html.Button(
+        "Download template files",
+        id="samples_download_templates",
+        className="my-3",
+        n_clicks=0,
+    ),
 )

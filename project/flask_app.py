@@ -3,7 +3,7 @@
 import logging
 
 from decouple import config
-from flask import Flask, g, session
+from flask import Flask
 from flask_oidc import OpenIDConnect
 
 logging.basicConfig(level=logging.DEBUG)

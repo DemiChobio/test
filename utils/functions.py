@@ -38,7 +38,7 @@ def parse_contents(contents, filename, min_columns):
     try:
         if "csv" in filename:
             # Assume that the user uploaded a CSV file
-            df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")))
+            df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")), comment="#")
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
             df_upload = pd.read_excel(io.BytesIO(decoded))

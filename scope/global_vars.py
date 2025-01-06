@@ -74,6 +74,7 @@ species_csv = "species.csv"
 samples_columns = [
     "Sample ID",
     "Site name",
+    "Replicate",
     "Latitude",
     "Longitude",
     "Collection date",

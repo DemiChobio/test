@@ -1,0 +1,6 @@
+# The species column is mandatory
+# There must be at least one column corresponding to a valid Sample ID from the samples
+# table.
+# Any other column can be added.
+Species,1
+A species,100
