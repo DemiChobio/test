@@ -65,7 +65,7 @@ from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, d
 
 from layout import reactive_data as rd
 from project.flask_app import app as flask_app
-from project.flask_app import oidc
+from project.flask_app import require_login
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
@@ -183,12 +183,7 @@ clientside_callback(
     prevent_initial_call=True,
 )
 
-# require a login for all views
-for view_func in app.server.view_functions:
-    if view_func.startswith(app.config["url_base_pathname"]):
-        app.server.view_functions[view_func] = oidc.require_login(
-            app.server.view_functions[view_func]
-        )
+require_login(app)
 
 # -------------------------------------------
 # 4. Server connection

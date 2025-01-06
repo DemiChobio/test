@@ -1,5 +1,6 @@
 """define functions to be used with user data stored on the server"""
 
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -13,6 +14,8 @@ from scope.global_vars import user_data
 def get_user() -> str:
     """get the user name.  This is here to allow the authentication scheme to be
     changed."""
+    if os.getenv("DEBUG", "false") == "true":
+        return "debug"
     return g.oidc_user.profile.get("email")
 
 
