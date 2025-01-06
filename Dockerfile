@@ -2,7 +2,7 @@
 FROM python:3.12-bookworm
 
 # labels
-LABEL org.opencontainers.image.revision="0.17.7"
+LABEL org.opencontainers.image.revision="0.18.0"
 LABEL org.opencontainers.image.source="https://bitbucket.csiro.au/scm/appliedgenomicsinitiative/tes.git"
 LABEL org.opencontainers.image.title="tes"
 

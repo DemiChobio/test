@@ -15,6 +15,7 @@
                 "FLASK_RUN_PORT": "8050",
                 "FLASK_RUN_HOST": "0.0.0.0",
                 "DASH_DEBUG": "True",
+                "DEBUG": "true"
             },
             "jinja": true,
             "pythonArgs": [
