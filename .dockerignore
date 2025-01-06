@@ -1,9 +1,11 @@
+.git
 Dockerfile
 docker-compose.yml
 user_data
 kubernetes
 .cache
 .config
+.devcontainer
 .dotnet
 .gnupg
 .local
@@ -12,6 +14,7 @@ kubernetes
 .ruff_cache
 .ssh
 .venv
+.vscode*
 .bash_history
 .env
 .git*
@@ -19,4 +22,3 @@ kubernetes
 .python_history
 .python-version
 .sqlite_history
-.vscode-server
