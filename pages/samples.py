@@ -112,6 +112,8 @@ layout = dbc.Container(
             ),
         ),
         footer(),
+        dcc.Download(id="samples_samples_download_template"),
+        dcc.Download(id="samples_species_download_template"),
         dcc.Store(id="samples_reset_clicks", data=0),
         dcc.Store(id="samples_temp"),
         dcc.Store(id="samples_clear_data_clicks", data=0),

@@ -31,7 +31,7 @@ def get_sidebar(prefix, df):
         start_date = df["date"].min()
         end_date = df["date"].max()
     return [
-        html.H3("Filters"),
+        html.H4("Filters"),
         dcc.DatePickerRange(
             id=f"{prefix}_date_picker",
             className="my-3 mx-0 px-0",

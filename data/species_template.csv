@@ -1,6 +1,8 @@
-# The species column is mandatory
+# The species column is mandatory. This is the name of the species.
 # There must be at least one column corresponding to a valid Sample ID from the samples
 # table.
 # Any other column can be added.
-Species,1
+Species,sample 1
 A species,100
+# this data shows one species called "A Species" with 100 reads at sample location with
+# the ID "sample 1".

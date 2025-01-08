@@ -5,13 +5,15 @@ import logging
 from typing import Any
 
 import pandas as pd
-from dash import ctx, no_update, set_props
+from dash import ctx, dcc, no_update, set_props
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from pages.samples import upload_container_disabled, upload_container_enabled
+from scope.global_vars import data_path
 from utils.data import (
+    clear_databases,
     get_user_samples,
     get_user_species,
     write_user_samples,
@@ -166,7 +168,6 @@ def update_samples_temp(_timestamp, samples):
     Output("species", "data"),
     Output("samples", "clear_data"),
     Output("species", "clear_data"),
-    Output("samples_clear_data", "n_clicks"),
     Output("samples_alert", "is_open"),
     Output("samples_alert", "children"),
     Output("upload-samples-data", "disabled"),
@@ -205,7 +206,6 @@ def upload_samples_n_species_data(
                 False,
                 no_update,
                 no_update,
-                no_update,
                 True,
                 False,
                 upload_container_disabled,
@@ -225,7 +225,6 @@ def upload_samples_n_species_data(
                 False,
                 no_update,
                 no_update,
-                no_update,
                 True,
                 True,
                 upload_container_disabled,
@@ -233,7 +232,6 @@ def upload_samples_n_species_data(
             )
     except (ValueError, IOError) as e:
         return (
-            no_update,
             no_update,
             no_update,
             no_update,
@@ -248,12 +246,12 @@ def upload_samples_n_species_data(
     if ctx.triggered_id == "samples_clear_data_clicks":
         if n_clicks is not None and n_clicks > 0:
             logger.debug("clear data n_clicks: %s", n_clicks)
+            clear_databases()
             return (
                 no_update,
                 no_update,
                 True,
                 True,
-                0,
                 no_update,
                 no_update,
                 False,
@@ -261,21 +259,19 @@ def upload_samples_n_species_data(
                 upload_container_enabled,
                 upload_container_disabled,
             )
-        else:
-            logger.debug("reading in data from database")
-            return (
-                get_user_samples(),
-                get_user_species(),
-                no_update,
-                no_update,
-                no_update,
-                no_update,
-                no_update,
-                no_update,
-                no_update,
-                upload_container_enabled,
-                upload_container_disabled,
-            )
+        logger.debug("reading in data from database")
+        return (
+            get_user_samples(),
+            get_user_species(),
+            no_update,
+            no_update,
+            no_update,
+            no_update,
+            no_update,
+            no_update,
+            upload_container_enabled,
+            upload_container_disabled,
+        )
 
     raise PreventUpdate
 
@@ -289,3 +285,30 @@ def update_samples_clear_data_clicks(n_clicks):
     """update the temporary samples clear data clicks variable"""
     logger.debug("update samples clear data clicks %s", n_clicks)
     return n_clicks
+
+
+# implement download button for sample table
+@cbmanager.callback(
+    Output("samples_samples_download_template", "data"),
+    Input("btn_samples_samples_download_template", "n_clicks"),
+    prevent_initial_call=True,
+)
+def download_samples_pressed(n_clicks) -> Any:
+    """download the demo data into an Excel workbook"""
+    if n_clicks == 0:
+        raise PreventUpdate
+
+    return dcc.send_file(data_path / "samples_template.csv")
+
+
+# implement download button for species table
+@cbmanager.callback(
+    Output("samples_species_download_template", "data"),
+    Input("btn_samples_species_download_template", "n_clicks"),
+    prevent_initial_call=True,
+)
+def download_species_pressed(n_clicks) -> Any:
+    """download the demo data into an Excel workbook"""
+    if n_clicks == 0:
+        raise PreventUpdate
+    return dcc.send_file(data_path / "species_template.csv")
