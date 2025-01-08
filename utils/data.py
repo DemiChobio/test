@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 from dash import no_update
 from flask import g
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
 from scope.global_vars import user_data
 
@@ -44,6 +44,10 @@ def get_user_samples():
     db_path = get_user_db_path()
     if db_cannot_be_read(db_path):
         return no_update
+    engine = create_engine(get_db_string(db_path))
+    with engine.connect() as conn:
+        if not engine.dialect.has_table(conn, "samples"):
+            return no_update
     return pd.read_sql_table("samples", get_db_string(db_path)).to_json()
 
 
@@ -52,6 +56,10 @@ def get_user_species() -> pd.DataFrame:
     db_path = get_user_db_path()
     if db_cannot_be_read(db_path):
         return no_update
+    engine = create_engine(get_db_string(db_path))
+    with engine.connect() as conn:
+        if not engine.dialect.has_table(conn, "species"):
+            return no_update
     return pd.read_sql_table("species", get_db_string(db_path)).to_json()
 
 
@@ -63,6 +71,8 @@ def write_user_samples(df: pd.DataFrame):
 
     db_path = get_user_db_path()
     engine = create_engine(get_db_string(db_path))
+    with engine.connect() as conn:
+        conn.execute(text("DROP table IF EXISTS samples"))
     df.to_sql(name="samples", con=engine)
 
 
@@ -74,4 +84,12 @@ def write_user_species(df: pd.DataFrame):
 
     db_path = get_user_db_path()
     engine = create_engine(get_db_string(db_path))
+    with engine.connect() as conn:
+        conn.execute(text("DROP table IF EXISTS species"))
     df.to_sql(name="species", con=engine)
+
+def clear_databases():
+    """clear the database files"""
+    db_path = get_user_db_path()
+    if db_path.exists():
+        db_path.unlink()
