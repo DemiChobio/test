@@ -32,7 +32,8 @@ RUN --mount=type=cache,target=/app/.cache/uv \
 # Installing separately from its dependencies allows optimal layer caching
 ADD . /app
 RUN --mount=type=cache,target=/app/.cache/uv \
-    uv sync --frozen --no-dev
+    uv sync --frozen --no-dev && \
+    chown appuser uv.lock
 
 # set the user
 USER appuser
