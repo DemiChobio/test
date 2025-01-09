@@ -69,7 +69,7 @@ from project.flask_app import require_login
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-from utils.server import get_debug
+from utils.server import get_debug, get_host, get_port
 
 # set up logging. The log level should be changed when going to production.
 logging.basicConfig(
@@ -194,4 +194,4 @@ if __name__ == "__main__":
     # @parameter debug boolean
     # @parameter port : host port
     # @parameter host : IP address
-    app.run(host="0.0.0.0", debug=get_debug())
+    app.run(host=get_host(), port=get_port(), debug=get_debug())

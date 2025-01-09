@@ -13,7 +13,24 @@
                 "FLASK_DEBUG": "true",
                 "FLASK_ENV": "development",
                 "FLASK_RUN_PORT": "8050",
-                "FLASK_RUN_HOST": "0.0.0.0",
+                "SERVER_HOST": "0.0.0.0",
+                "DASH_DEBUG": "True",
+                "DEBUG": "true"
+            },
+            "jinja": true,
+            "pythonArgs": [
+                "-Xfrozen_modules=off"
+            ],
+        },
+        {
+            "name": "Python Debugger: Flask windows",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "app.py",
+            "env": {
+                "FLASK_DEBUG": "true",
+                "FLASK_ENV": "development",
+                "SERVER_HOST": "127.0.0.1",
                 "DASH_DEBUG": "True",
                 "DEBUG": "true"
             },
