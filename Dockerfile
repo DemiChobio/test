@@ -1,5 +1,5 @@
 # the base image to use.
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
 # labels
 LABEL org.opencontainers.image.revision="0.19.3"
@@ -12,8 +12,8 @@ RUN groupadd -r appuser && \
     chmod -R go+rX /app
 WORKDIR /app
 
-# install sqlite3 and clean up afterword
-RUN apt update && apt install -y sqlite3 && apt-get clean && \
+# install packages and clean up afterword
+RUN apt update && apt install -y git sqlite3 && apt-get clean && \
     rm -rf /var/lib/apt/lists/\* /tmp/\* /var/tmp/*
 
 # Enable bytecode compilation
