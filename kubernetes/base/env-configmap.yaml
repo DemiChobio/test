@@ -5,6 +5,8 @@ data:
   FLASK_ENV: development
   FLASK_TESTING: "true"
   LDAP_BASE_DN: DC=nexus,DC=csiro,DC=au
+  SERVER_HOST: "0.0.0.0"
+  SERVER_PORT: "8050"
 kind: ConfigMap
 metadata:
   name: env

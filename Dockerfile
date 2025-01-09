@@ -1,8 +1,8 @@
 # the base image to use.
-FROM python:3.12-bookworm
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
 # labels
-LABEL org.opencontainers.image.revision="0.16.0"
+LABEL org.opencontainers.image.revision="0.19.7"
 LABEL org.opencontainers.image.source="https://bitbucket.csiro.au/scm/appliedgenomicsinitiative/tes.git"
 LABEL org.opencontainers.image.title="tes"
 
@@ -12,26 +12,33 @@ RUN groupadd -r appuser && \
     chmod -R go+rX /app
 WORKDIR /app
 
-# install python software
-RUN pip install --upgrade pip && pip install uv
-
-# install sqlite3 and clean up afterword
-RUN apt update && apt install -y sqlite3 && apt-get clean && \
+# install packages and clean up afterword
+RUN apt update && apt install -y git sqlite3 && apt-get clean && \
     rm -rf /var/lib/apt/lists/\* /tmp/\* /var/tmp/*
 
-# copy the app files
-COPY . /app
-RUN chown -R appuser:appuser /app
+# Enable bytecode compilation
+ENV UV_COMPILE_BYTECODE=1
 
-# make the user data directory if necessary
-RUN [ ! -d /app/user_data ] && ( mkdir /app/user_data && \
-    chown -R appuser:appuser /app/user_data ) || echo user data directory exists
+# Copy from the cache instead of linking since it's a mounted volume
+ENV UV_LINK_MODE=copy
+
+# Install the project's dependencies using the lockfile and settings
+RUN --mount=type=cache,target=/app/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --frozen --no-install-project --no-dev
+
+# Then, add the rest of the project source code and install it
+# Installing separately from its dependencies allows optimal layer caching
+ADD . /app
+RUN --mount=type=cache,target=/app/.cache/uv \
+    uv sync --frozen --no-dev && \
+    chown appuser uv.lock
 
 # set the user
 USER appuser
 
-# set up the python environment
-RUN uv sync --frozen
+RUN mkdir -p /app/user_data
 
 # run the command in development mode
 CMD [ "uv", "run", "python", "./app.py" ]

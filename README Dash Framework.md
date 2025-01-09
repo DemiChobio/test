@@ -237,8 +237,3 @@ If you want to update an existing deployment but don't have the saved deployment
 rsconnect deploy dash -n rconnect --entrypoint app:app ../<app-directory> \
   --app-id 378f4600-69a9-4911-9f29-35b02de84220
 ```
-
-
-
-
-

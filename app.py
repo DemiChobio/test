@@ -62,14 +62,14 @@ import dash_bootstrap_components as dbc
 
 # 1.1. Plotly dash imports -------------------
 from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
-from flask_login import login_required
 
 from layout import reactive_data as rd
 from project.flask_app import app as flask_app
+from project.flask_app import require_login
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-from utils.server import get_debug
+from utils.server import get_debug, get_host, get_port
 
 # set up logging. The log level should be changed when going to production.
 logging.basicConfig(
@@ -110,7 +110,7 @@ app = Dash(
         {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
     ],
     server=flask_app,
-    url_base_pathname="/tes/",
+    url_base_pathname="/",
 )
 
 from callbacks.demo_callbacks import cbmanager as demo_cbmanager
@@ -183,12 +183,7 @@ clientside_callback(
     prevent_initial_call=True,
 )
 
-# require a login for all views
-for view_func in app.server.view_functions:
-    if view_func.startswith(app.config["url_base_pathname"]):
-        app.server.view_functions[view_func] = login_required(
-            app.server.view_functions[view_func]
-        )
+require_login(app)
 
 # -------------------------------------------
 # 4. Server connection
@@ -199,4 +194,4 @@ if __name__ == "__main__":
     # @parameter debug boolean
     # @parameter port : host port
     # @parameter host : IP address
-    app.run(host="0.0.0.0", debug=get_debug())
+    app.run(host=get_host(), port=get_port(), debug=get_debug())

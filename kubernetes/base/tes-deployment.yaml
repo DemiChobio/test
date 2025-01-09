@@ -43,6 +43,16 @@ spec:
                 configMapKeyRef:
                   key: LDAP_BASE_DN
                   name: env
+            - name: SERVER_HOST
+              valueFrom:
+                configMapKeyRef:
+                  key: SERVER_HOST
+                  name: env
+            - name: SERVER_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: SERVER_PORT
+                  name: env
             - name: LDAP_BIND_DN
               valueFrom:
                 secretKeyRef:
@@ -58,7 +68,7 @@ spec:
                 secretKeyRef:
                   key: SECRET_KEY
                   name: tes-secrets
-          image: docker-registry.it.csiro.au/ag/tes:0.16.0
+          image: docker-registry.it.csiro.au/ag/tes:0.19.7
           name: tes
           ports:
             - containerPort: 8050
@@ -66,6 +76,11 @@ spec:
           volumeMounts:
             - mountPath: /app/user_data
               name: user-data
+            - name: clientsecrets 
+              mountPath: "/etc/clientsecrets.json"
+              subPath: clientsecrets.json
+              readOnly: true
+
           resources:
             requests:
               memory: "500Mi"
@@ -80,3 +95,9 @@ spec:
         - name: user-data
           persistentVolumeClaim:
             claimName: user-data
+        - name: clientsecrets
+          secret:
+            secretName: clientsecrets
+            items:
+              - key: clientsecrets.json
+                path: clientsecrets.json
