@@ -43,6 +43,16 @@ spec:
                 configMapKeyRef:
                   key: LDAP_BASE_DN
                   name: env
+            - name: SERVER_HOST
+              valueFrom:
+                configMapKeyRef:
+                  key: SERVER_HOST
+                  name: env
+            - name: SERVER_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: SERVER_PORT
+                  name: env
             - name: LDAP_BIND_DN
               valueFrom:
                 secretKeyRef:
