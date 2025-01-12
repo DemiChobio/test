@@ -43,6 +43,16 @@ spec:
                 configMapKeyRef:
                   key: LDAP_BASE_DN
                   name: env
+            - name: SERVER_HOST
+              valueFrom:
+                configMapKeyRef:
+                  key: SERVER_HOST
+                  name: env
+            - name: SERVER_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: SERVER_PORT
+                  name: env
             - name: LDAP_BIND_DN
               valueFrom:
                 secretKeyRef:
@@ -58,7 +68,7 @@ spec:
                 secretKeyRef:
                   key: SECRET_KEY
                   name: tes-secrets
-          image: docker-registry.it.csiro.au/ag/tes:0.18.0
+          image: docker-registry.it.csiro.au/ag/tes:0.19.8
           name: tes
           ports:
             - containerPort: 8050

@@ -8,6 +8,11 @@ secretGenerator:
   name: ag-tes-tls
   type: kubernetes.io/tls
   behavior: merge
+- files:
+  - clientsecrets.json
+  name: clientsecrets
+  type: Opaque
+  behavior: merge
 patches:
 - path: ingress-patch.yaml
 labels:

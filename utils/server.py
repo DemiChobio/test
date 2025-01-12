@@ -15,7 +15,7 @@ def get_host() -> str:
     hostname = platform.node()
     if hostname == "ag":
         return "ag.it.csiro.au"
-    return config("SERVER_HOST")
+    return config("SERVER_HOST", "127.0.0.1")
 
 
 def get_port() -> int:

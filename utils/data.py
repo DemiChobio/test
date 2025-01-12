@@ -44,6 +44,10 @@ def get_user_samples():
     db_path = get_user_db_path()
     if db_cannot_be_read(db_path):
         return no_update
+    engine = create_engine(get_db_string(db_path))
+    with engine.connect() as conn:
+        if not engine.dialect.has_table(conn, "samples"):
+            return no_update
     return pd.read_sql_table("samples", get_db_string(db_path)).to_json()
 
 
@@ -52,6 +56,10 @@ def get_user_species() -> pd.DataFrame:
     db_path = get_user_db_path()
     if db_cannot_be_read(db_path):
         return no_update
+    engine = create_engine(get_db_string(db_path))
+    with engine.connect() as conn:
+        if not engine.dialect.has_table(conn, "species"):
+            return no_update
     return pd.read_sql_table("species", get_db_string(db_path)).to_json()
 
 
