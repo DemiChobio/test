@@ -4,4 +4,4 @@
 # The collection data is processed by
 # https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html
 Sample ID,Site name,Replicate,Latitude,Longitude,Collection date
-sample 1,Site,1,24.25 S,133.416667 E,14/12/2021
+sample 1,Site A,1,24.25 S,133.416667 E,14/12/2021

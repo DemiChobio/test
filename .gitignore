@@ -28,5 +28,4 @@ clientsecrets.json
 .local
 .python_history
 .sqlite_history
-
-
+.lesshst
