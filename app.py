@@ -57,6 +57,7 @@
 
 # Note that the locally defined layout and callbacks are defined after the page registry is declared
 import logging
+from logging.config import dictConfig
 
 import dash_bootstrap_components as dbc
 
@@ -72,12 +73,28 @@ from scope import global_vars as gv
 from utils.server import get_debug, get_host, get_port
 
 # set up logging. The log level should be changed when going to production.
-logging.basicConfig(
-    handlers=[logging.StreamHandler()],
-    format="%(asctime)s:%(levelname)s:%(name)s:%(funcName)s:%(message)s",
-)
 # use reduced logging for a particular logger
+dictConfig(
+    {
+        "version": 1,
+        "formatters": {
+            "default": {
+                "format": "[%(asctime)s] %(levelname)s in %(module)s: %(message)s",
+            }
+        },
+        "handlers": {
+            "wsgi": {
+                "class": "logging.StreamHandler",
+                "stream": "ext://flask.logging.wsgi_errors_stream",
+                "formatter": "default",
+            }
+        },
+        "root": {"level": "INFO", "handlers": ["wsgi"]},
+    }
+)
+
 logging.getLogger("werkzeug").setLevel(logging.WARNING)
+
 
 # -------------------------------------------
 # 2. App environment
