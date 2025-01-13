@@ -14,6 +14,8 @@ from pages.samples import upload_container_disabled, upload_container_enabled
 from scope.global_vars import data_path
 from utils.data import (
     clear_databases,
+    db_cannot_be_read,
+    get_user_db_path,
     get_user_samples,
     get_user_species,
     write_user_samples,
@@ -244,9 +246,16 @@ def upload_samples_n_species_data(
             no_update,
         )
     if ctx.triggered_id == "samples_clear_data_clicks":
-        if n_clicks is not None and n_clicks > 0:
-            logger.debug("clear data n_clicks: %s", n_clicks)
-            clear_databases()
+        # check if there is user data
+        db_path = get_user_db_path()
+        database = True
+        if db_cannot_be_read(db_path):
+            logger.debug("database %s not found", db_path)
+            database = False
+        if (n_clicks is not None and n_clicks > 0) or not database:
+            if database:
+                logger.debug("clear data clicked. clear data n_clicks: %s", n_clicks)
+                clear_databases()
             return (
                 no_update,
                 no_update,
