@@ -267,9 +267,9 @@ def upload_samples_n_species_data(
             no_update,
             no_update,
             no_update,
-            no_update,
-            no_update,
-            upload_container_enabled,
+            True,
+            True,
+            upload_container_disabled,
             upload_container_disabled,
         )
 
