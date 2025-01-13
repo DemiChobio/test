@@ -288,12 +288,16 @@ def upload_samples_n_species_data(
 @cbmanager.callback(
     Output("samples_clear_data_clicks", "data"),
     Input("samples_clear_data", "n_clicks"),
+    Input("species", "data"),
     prevent_initial_call=True,
 )
-def update_samples_clear_data_clicks(n_clicks):
+def update_samples_clear_data_clicks(n_clicks, _species_df):
     """update the temporary samples clear data clicks variable"""
-    logger.debug("update samples clear data clicks %s", n_clicks)
-    return n_clicks
+    if ctx.triggered_id == "samples_clear_data":
+        logger.debug("update samples clear data clicks %s", n_clicks)
+        return n_clicks
+    # reset the clicks
+    return 0
 
 
 # implement download button for sample table
@@ -321,3 +325,4 @@ def download_species_pressed(n_clicks) -> Any:
     if n_clicks == 0:
         raise PreventUpdate
     return dcc.send_file(data_path / "species_template.csv")
+
