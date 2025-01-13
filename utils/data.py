@@ -46,9 +46,6 @@ def db_cannot_be_read(db_path: Path) -> bool:
 def get_user_samples():
     """get user samples data from a database if it exists"""
     db_path = get_user_db_path()
-    if db_cannot_be_read(db_path):
-        logger.debug("database %s not found", db_path)
-        return no_update
     engine = create_engine(get_db_string(db_path))
     with engine.connect() as conn:
         if not engine.dialect.has_table(conn, "samples"):
@@ -59,9 +56,6 @@ def get_user_samples():
 def get_user_species() -> pd.DataFrame:
     """get user species data from a database if it exists"""
     db_path = get_user_db_path()
-    if db_cannot_be_read(db_path):
-        logger.debug("database %s not found", db_path)
-        return no_update
     engine = create_engine(get_db_string(db_path))
     with engine.connect() as conn:
         if not engine.dialect.has_table(conn, "species"):
