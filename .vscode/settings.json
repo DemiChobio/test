@@ -42,6 +42,7 @@
         "Eveleigh",
         "fillna",
         "filterwarnings",
+        "formatters",
         "fullscreen",
         "gitblame",
         "githistory",
