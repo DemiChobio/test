@@ -325,4 +325,3 @@ def download_species_pressed(n_clicks) -> Any:
     if n_clicks == 0:
         raise PreventUpdate
     return dcc.send_file(data_path / "species_template.csv")
-
