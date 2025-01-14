@@ -38,7 +38,7 @@ def parse_contents(contents, filename, min_columns):
     try:
         if "csv" in filename:
             # Assume that the user uploaded a CSV file
-            df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")))
+            df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")), comment="#")
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
             df_upload = pd.read_excel(io.BytesIO(decoded))
@@ -50,6 +50,11 @@ def parse_contents(contents, filename, min_columns):
         raise e
 
     # check the columns
+    check_columns(min_columns, df_upload)
+    return df_upload
+
+def check_columns(min_columns, df_upload):
+    """check the columns in the data frame"""
     uploaded_columns = df_upload.columns
     if len(min_columns) > 0 and not set(min_columns).issubset(set(uploaded_columns)):
         raise ValueError(
@@ -58,4 +63,3 @@ def parse_contents(contents, filename, min_columns):
                 f"columns {min_columns}"
             ),
         )
-    return df_upload

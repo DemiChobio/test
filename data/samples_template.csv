@@ -1,0 +1,8 @@
+﻿# The following columns heading are mandatory. Other columns can be added.
+# The Sample ID must be unique and can be a number or a string.
+# The Latitude and Longitude are expressed either as a floating point number or as a
+# decimal with compass direction (N,S,E,W)
+# The collection data is processed by
+# https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html
+Sample ID,Site name,Replicate,Latitude,Longitude,Collection date
+sample 1,Site A,1,24.25 S,133.416667 E,14/12/2021

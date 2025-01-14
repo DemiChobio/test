@@ -33,7 +33,6 @@ def figure_from_df(
     this_df_json, this_species_df_json, species_selected=None, selectable=True
 ) -> Figure:
     """generate a map figure from samples and species data"""
-    logger.debug("Producing map")
     if this_df_json is None or this_species_df_json is None:
         logger.debug("Map will be default")
         fig = px.scatter_mapbox(

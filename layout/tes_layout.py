@@ -11,7 +11,7 @@ def footer() -> dbc.Row:
             html.Div(
                 children=html.Div(
                     className="position-absolute bottom-0 end-0 fs-5",
-                    children="Version 0.19.8",
+                    children="Version 0.20.0",
                 ),
             ),
         )
@@ -31,7 +31,7 @@ def get_sidebar(prefix, df):
         start_date = df["date"].min()
         end_date = df["date"].max()
     return [
-        html.H3("Filters"),
+        html.H4("Filters"),
         dcc.DatePickerRange(
             id=f"{prefix}_date_picker",
             className="my-3 mx-0 px-0",

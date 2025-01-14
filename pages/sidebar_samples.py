@@ -57,8 +57,21 @@ from layout.tes_layout import get_sidebar
 
 # 2.1. Homepage sidebar -----------------
 sidebar = get_sidebar("samples", None)
-sidebar.append(
+sidebar += [
     html.Button(
         "Clear uploaded data", id="samples_clear_data", className="my-3", n_clicks=0
     ),
-)
+    html.H4("Files"),
+    html.Button(
+        "Download samples template",
+        id="btn_samples_samples_download_template",
+        className="my-3",
+        n_clicks=0,
+    ),
+    html.Button(
+        "Download species template",
+        id="btn_samples_species_download_template",
+        className="my-3",
+        n_clicks=0,
+    ),
+]

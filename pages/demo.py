@@ -20,6 +20,25 @@ layout = dbc.Container(
     children=[
         dbc.Row(dbc.Col(html.H3("TES demonstration data", className="text-center"))),
         dbc.Row(
+            [
+                dbc.Col(class_name="col-4"),
+                dbc.Col(
+                    dbc.Alert(
+                        (
+                            "The data shown on this page is for demonstration purposes"
+                            " only (link to license)."
+                        ),
+                        id="demo_alert",
+                        color="primary",
+                        dismissable=True,
+                        persistence=True,
+                    ),
+                    class_name="col-4",
+                ),
+                dbc.Col(class_name="col-5"),
+            ]
+        ),
+        dbc.Row(
             dbc.Col(dcc.Graph(id="demo_map_graph", responsive="auto"), width=12),
         ),
         dbc.Row(

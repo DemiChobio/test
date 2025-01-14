@@ -79,6 +79,8 @@ def check_samples_data(df_upload):
 def process_coords(coord) -> float | None:
     """process the coordinates converting S coordinates to negative"""
     try:
+        if isinstance(coord, float):
+            return coord
         if coord[-1] == "S":
             return -float(coord[:-1])
         # assuming all other coords are 'N'

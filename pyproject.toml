@@ -1,6 +1,6 @@
 [project]
 name = "app"
-version = "0.19.8"
+version = "0.20.0"
 description = "Total Environment Surveillance"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -11,7 +11,7 @@ dependencies = [
     "pandas",
     "python-decouple",
     "python-dotenv",
-    "dash-mantine-components",
+    "dash-mantine-components==0.12.1",
     "dash[testing]",
     "gunicorn",
     "bumpversion",

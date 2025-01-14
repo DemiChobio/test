@@ -14,6 +14,8 @@ from pages.samples import upload_container_disabled, upload_container_enabled
 from scope.global_vars import data_path
 from utils.data import (
     clear_databases,
+    db_cannot_be_read,
+    get_user_db_path,
     get_user_samples,
     get_user_species,
     write_user_samples,
@@ -204,8 +206,8 @@ def upload_samples_n_species_data(
                 no_update,
                 False,
                 False,
-                no_update,
-                no_update,
+                False,
+                "",
                 True,
                 False,
                 upload_container_disabled,
@@ -223,8 +225,8 @@ def upload_samples_n_species_data(
                 new_species_df.to_json(),
                 False,
                 False,
-                no_update,
-                no_update,
+                False,
+                "",
                 True,
                 True,
                 upload_container_disabled,
@@ -244,16 +246,23 @@ def upload_samples_n_species_data(
             no_update,
         )
     if ctx.triggered_id == "samples_clear_data_clicks":
-        if n_clicks is not None and n_clicks > 0:
-            logger.debug("clear data n_clicks: %s", n_clicks)
-            clear_databases()
+        # check if there is user data
+        db_path = get_user_db_path()
+        database = True
+        if db_cannot_be_read(db_path):
+            logger.debug("database %s not found", db_path)
+            database = False
+        if (n_clicks is not None and n_clicks > 0) or not database:
+            if database:
+                logger.debug("clear data clicked. clear data n_clicks: %s", n_clicks)
+                clear_databases()
             return (
                 no_update,
                 no_update,
                 True,
                 True,
-                no_update,
-                no_update,
+                False,
+                "",
                 False,
                 True,
                 upload_container_enabled,
@@ -265,11 +274,11 @@ def upload_samples_n_species_data(
             get_user_species(),
             no_update,
             no_update,
-            no_update,
-            no_update,
-            no_update,
-            no_update,
-            upload_container_enabled,
+            False,
+            "",
+            True,
+            True,
+            upload_container_disabled,
             upload_container_disabled,
         )
 
@@ -279,9 +288,40 @@ def upload_samples_n_species_data(
 @cbmanager.callback(
     Output("samples_clear_data_clicks", "data"),
     Input("samples_clear_data", "n_clicks"),
+    Input("species", "data"),
     prevent_initial_call=True,
 )
-def update_samples_clear_data_clicks(n_clicks):
+def update_samples_clear_data_clicks(n_clicks, _species_df):
     """update the temporary samples clear data clicks variable"""
-    logger.debug("update samples clear data clicks %s", n_clicks)
-    return n_clicks
+    if ctx.triggered_id == "samples_clear_data":
+        logger.debug("update samples clear data clicks %s", n_clicks)
+        return n_clicks
+    # reset the clicks
+    return 0
+
+
+# implement download button for sample table
+@cbmanager.callback(
+    Output("samples_samples_download_template", "data"),
+    Input("btn_samples_samples_download_template", "n_clicks"),
+    prevent_initial_call=True,
+)
+def download_samples_pressed(n_clicks) -> Any:
+    """download the demo data into an Excel workbook"""
+    if n_clicks == 0:
+        raise PreventUpdate
+
+    return dcc.send_file(data_path / "samples_template.csv")
+
+
+# implement download button for species table
+@cbmanager.callback(
+    Output("samples_species_download_template", "data"),
+    Input("btn_samples_species_download_template", "n_clicks"),
+    prevent_initial_call=True,
+)
+def download_species_pressed(n_clicks) -> Any:
+    """download the demo data into an Excel workbook"""
+    if n_clicks == 0:
+        raise PreventUpdate
+    return dcc.send_file(data_path / "species_template.csv")

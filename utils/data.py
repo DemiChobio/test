@@ -1,5 +1,6 @@
 """define functions to be used with user data stored on the server"""
 
+import logging
 import os
 from pathlib import Path
 
@@ -9,6 +10,9 @@ from flask import g
 from sqlalchemy import create_engine, text
 
 from scope.global_vars import user_data
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 
 
 def get_user() -> str:
@@ -42,8 +46,6 @@ def db_cannot_be_read(db_path: Path) -> bool:
 def get_user_samples():
     """get user samples data from a database if it exists"""
     db_path = get_user_db_path()
-    if db_cannot_be_read(db_path):
-        return no_update
     engine = create_engine(get_db_string(db_path))
     with engine.connect() as conn:
         if not engine.dialect.has_table(conn, "samples"):
@@ -54,8 +56,6 @@ def get_user_samples():
 def get_user_species() -> pd.DataFrame:
     """get user species data from a database if it exists"""
     db_path = get_user_db_path()
-    if db_cannot_be_read(db_path):
-        return no_update
     engine = create_engine(get_db_string(db_path))
     with engine.connect() as conn:
         if not engine.dialect.has_table(conn, "species"):
@@ -71,8 +71,10 @@ def write_user_samples(df: pd.DataFrame):
 
     db_path = get_user_db_path()
     engine = create_engine(get_db_string(db_path))
+    logger.debug("checking database with path %s", db_path)
     with engine.connect() as conn:
         conn.execute(text("DROP table IF EXISTS samples"))
+    logger.debug("writing samples table to database")
     df.to_sql(name="samples", con=engine)
 
 
@@ -84,9 +86,12 @@ def write_user_species(df: pd.DataFrame):
 
     db_path = get_user_db_path()
     engine = create_engine(get_db_string(db_path))
+    logger.debug("checking database with path %s", db_path)
     with engine.connect() as conn:
         conn.execute(text("DROP table IF EXISTS species"))
+    logger.debug("writing samples table to database")
     df.to_sql(name="species", con=engine)
+
 
 def clear_databases():
     """clear the database files"""
