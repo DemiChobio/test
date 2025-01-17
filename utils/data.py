@@ -89,7 +89,7 @@ def write_user_species(df: pd.DataFrame):
     logger.debug("checking database with path %s", db_path)
     with engine.connect() as conn:
         conn.execute(text("DROP table IF EXISTS species"))
-    logger.debug("writing samples table to database")
+    logger.debug("writing species table to database")
     df.to_sql(name="species", con=engine)
 
 

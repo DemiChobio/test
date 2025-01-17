@@ -41,7 +41,7 @@ def parse_contents(contents, filename, min_columns):
             df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")), comment="#")
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
-            df_upload = pd.read_excel(io.BytesIO(decoded))
+            df_upload = pd.read_excel(io.BytesIO(decoded), dtype={"Sample ID": str})
         else:
             logger.error("Invalid file type %s", filename)
             raise ValueError("Must be a csv or xls(x) file.")
@@ -52,6 +52,7 @@ def parse_contents(contents, filename, min_columns):
     # check the columns
     check_columns(min_columns, df_upload)
     return df_upload
+
 
 def check_columns(min_columns, df_upload):
     """check the columns in the data frame"""
