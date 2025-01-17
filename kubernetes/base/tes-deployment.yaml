@@ -68,7 +68,7 @@ spec:
                 secretKeyRef:
                   key: SECRET_KEY
                   name: tes-secrets
-          image: docker-registry.it.csiro.au/ag/tes:0.20.0
+          image: docker-registry.it.csiro.au/ag/tes:0.21.0
           name: tes
           ports:
             - containerPort: 8050
