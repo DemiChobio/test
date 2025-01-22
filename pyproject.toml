@@ -21,4 +21,7 @@ dependencies = [
     "flask-sqlalchemy",
     "flask-oidc",
     "openpyxl>=3.1.5",
+    "python-openstackclient>=7.2.1",
+    "python-heatclient>=4.1.0",
+    "python-magnumclient>=4.7.0",
 ]
