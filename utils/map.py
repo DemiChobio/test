@@ -48,7 +48,7 @@ def figure_from_df(
         this_df_json = add_reads_to_samples(
             this_df_json, this_species_df_json, species_selected
         )
-        this_df = pd.read_json(io.StringIO(this_df_json))
+        this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
         this_species_df = pd.read_json(io.StringIO(this_species_df_json))
         if (
             species_selected is not None

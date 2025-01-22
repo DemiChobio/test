@@ -31,7 +31,7 @@ def get_samples_df() -> pd.DataFrame:
     global samples_df
     if samples_df is None:
         logger.debug("reading sample data")
-        samples_df = pd.read_csv(data_path / samples_csv)
+        samples_df = pd.read_csv(data_path / samples_csv, dtype={"Sample ID": str})
         samples_df = longlat(samples_df)
     return samples_df
 
@@ -100,7 +100,7 @@ def update_a_samples_table(df_json, site_name, start_date, end_date):
     """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
-    df = pd.read_json(io.StringIO(df_json))
+    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str})
 
     # add the date column
     df = update_date_column(df)
@@ -137,7 +137,9 @@ def add_reads_to_samples(samples_df_json, species_df_json, species_selected=None
         return samples_df_json
 
     # get the samples DataFrame and make sure we set the index which we will use later
-    this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+    this_samples_df = pd.read_json(
+        io.StringIO(samples_df_json), dtype={"Sample ID": str}
+    )
 
     # if we already have a reads column don't worry
     if "reads" in this_samples_df.columns:
