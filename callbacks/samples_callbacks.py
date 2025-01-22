@@ -135,7 +135,9 @@ def display_samples_click_data_sample(
             start_date,
             end_date,
         )
-    sample_df = update_date_column(pd.read_json(io.StringIO(samples_temp_df_json)))
+    sample_df = update_date_column(
+        pd.read_json(io.StringIO(samples_temp_df_json), dtype={"Sample ID": str})
+    )
     return (
         "",
         sample_df["date"].min(),
