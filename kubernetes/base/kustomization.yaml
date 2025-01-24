@@ -1,7 +1,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# the following name space is only used during development
-namespace: hpc-partners
 # the following annotations were used during construction of the initial yaml files
 commonAnnotations:
   kompose.cmd: kompose convert -f ../docker-compose.yml
