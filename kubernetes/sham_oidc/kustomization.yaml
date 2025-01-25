@@ -15,8 +15,3 @@ secretGenerator:
 - envs:
   - .env
   name: oidc-secrets
-- files:
-  - tls.crt=./certs/ag-tes-oidc.it.csiro.au.crt
-  - tls.key=./certs/ag-tes-oidc.it.csiro.au.key
-  name: ag-tes-oidc-tls
-  type: kubernetes.io/tls

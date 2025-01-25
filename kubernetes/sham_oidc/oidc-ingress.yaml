@@ -2,9 +2,12 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: oidc-ingress
+  annotations:
+    cert-manager.io/issuer: "letsencrypt-prod"
 spec:
+  ingressClassName: "nginx"
   rules:
-  - host: ag-tes-oidc.it.csiro.au
+  - host: tes-oidc.appliedgenomics.it.csiro.au
     http:
       paths:
       - path: /
@@ -16,5 +19,5 @@ spec:
               number: 4000
   tls:
   - hosts:
-    - ag-tes-oidc.it.csiro.au
-    secretName: ag-tes-oidc-tls
+    - tes-oidc.appliedgenomics.it.csiro.au
+    secretName: tes-oidc-appliedgenomics-it-csiro-au-tls

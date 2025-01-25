@@ -29,5 +29,6 @@ clientsecrets.json
 .python_history
 .sqlite_history
 .lesshst
-UoM_Genomic_Adaptation-openrc.sh
+openrc.sh
 kubernetes/config
+kubernetes/base/clientsecrets.json
