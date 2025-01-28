@@ -10,8 +10,8 @@ oauth = OAuth(app)
 # Configure the OIDC client
 oauth.register(
     name="oidc",
-    client_id="",
-    client_secret="",
+    client_id="7a2ae5d4-94b9-43eb-bb16-19345521e43a",
+    client_secret="OU3rctNRVM2RKbwvconanUTXt0Zi4dUWV0nX89vD7AcOlzWqkuQKadcxunCtyM2AU9Px6",
     server_metadata_url="https://central.test.aaf.edu.au/.well-known/openid-configuration",
     client_kwargs={
         "scope": "openid profile email",
