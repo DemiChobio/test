@@ -1,71 +1,214 @@
-import os
+##
+# @mainpage CSIRO branded Dash Application
+#
+# @section app_description Description
+# A dashboard web-application.
+#
+##
+# @file app.py
+# @brief CSIRO branded web application definition
+#
+# @section app_dependencies Libraries/Modules
+# @subsection app_dep_ Plotly dash imports
+# - dash, dash.dcc, dash.Dash, dash.html
+# - dash_bootstrap_components
+# @subsection app_dep_loc Local imports
+# - scope \link global_vars \endlink
+#
+# @section app_environment App environment
+# The following sections defines the style, layout and callbacks of the
+# the Dash application
+# @subsection app_env_css External CSS stylesheets
+# @subsection app_env_java External JavaScript files
+# @subsection app_dash Dash application
+# @subsection app_callback Attach callbacks to app
+# Callback function definitions are separated into files associated with their purpose.
+# Callbacks class (\link callbacks.py \endlink) mimics the Dash callbacks decorators
+# but it can be created independently of and then attached to the app object.
+# The code in this section makes sure that the app uses all defined callbacks.
+# All the callbacks for each page are attached to the app(see \link callbacks.py \endlink)
+# - callbacks:
+#   - \link navbar_callbacks \endlink
+#   - \link plotly_callback \endlink
+# @subsection app_lay Import app layout
+# As with the callbacks, layout components are saved in different files.
+# The code in this section combines these layouts to define the final app layout.
+# - layout:
+#   - \link layout_frame \endlink
+#   - \link body \endlink
+#   - \link sidebar \endlink
+#   - \link layout_reactive_data \endlink
+#
+# @section app_connect Server connection
+# Connect to the local or remote server.
+#
+# @section app_author Author(s)
+# - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
+# - Magda Guglielmo (IMT, Eveleigh) <magda.guglielmo@csiro.au>
+# - Created at: 24/02/2024
+# - Last updated by: Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
+# - Last update date: 24/02/2024
+#
+# Copyright (c) 2024 CSIRO
 
-from authlib.integrations.flask_client import OAuth
-from flask import Flask, redirect, render_template, session, url_for
+# -------------------------------------------
+# 1. Libraries
+# -------------------------------------------
 
-app = Flask(__name__)
-app.secret_key = "your_secret_key"
-oauth = OAuth(app)
+# Note that the locally defined layout and callbacks are defined after the page registry is declared
+import logging
+from logging.config import dictConfig
 
-# Configure the OIDC client
-oauth.register(
-    name="oidc",
-    client_id="7a2ae5d4-94b9-43eb-bb16-19345521e43a",
-    client_secret="OU3rctNRVM2RKbwvconanUTXt0Zi4dUWV0nX89vD7AcOlzWqkuQKadcxunCtyM2AU9Px6",
-    server_metadata_url="https://central.test.aaf.edu.au/.well-known/openid-configuration",
-    client_kwargs={
-        "scope": "openid profile email",
-    },
+import dash_bootstrap_components as dbc
+
+# 1.1. Plotly dash imports -------------------
+from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
+
+from layout import reactive_data as rd
+from project.flask_app import app as flask_app
+from project.flask_app import require_login
+
+# 1.2. Local imports -------------------------
+from scope import global_vars as gv
+from utils.server import get_debug, get_host, get_port
+
+# set up logging. The log level should be changed when going to production.
+# use reduced logging for a particular logger
+dictConfig(
+    {
+        "version": 1,
+        "formatters": {
+            "default": {
+                "format": "[%(asctime)s] %(levelname)s in %(module)s: %(message)s",
+            }
+        },
+        "handlers": {
+            "wsgi": {
+                "class": "logging.StreamHandler",
+                "stream": "ext://flask.logging.wsgi_errors_stream",
+                "formatter": "default",
+            }
+        },
+        "root": {"level": "INFO", "handlers": ["wsgi"]},
+    }
 )
 
-
-@app.route("/")
-def home():
-    user = session.get("user")
-    return render_template("home.html", user=user)
+logging.getLogger("werkzeug").setLevel(logging.WARNING)
 
 
-@app.route("/login")
-def login():
-    redirect_uri = "https://tes.appliedgenomics.it.csiro.au/authorize"  # Fixed redirect URI
-    nonce = os.urandom(16).hex()  # Generate a nonce
-    session["nonce"] = nonce  # Store the nonce in the session
-    return oauth.oidc.authorize_redirect(redirect_uri, nonce=nonce)
+# -------------------------------------------
+# 2. App environment
+# -------------------------------------------
+# 2.1 External stylesheet
+external_stylesheets = [
+    dbc.themes.BOOTSTRAP,
+    "https://fonts.googleapis.com/css?family=Open+Sans",
+    "https://fonts.googleapis.com/css?family=Montserrat",
+    dbc.icons.FONT_AWESOME,
+]
 
+# 2.2. External JavaScript files ------------
+external_scripts = [
+    "https://code.jquery.com/jquery-3.4.1.min.js",
+    "https://www.csiro.au/themes/default/js/csirotab.min.js",
+]
 
-@app.route("/authorize")
-def authorize():
-    token = oauth.oidc.authorize_access_token()
-    nonce = session.pop("nonce", None)  # Retrieve the nonce from the session
-    if nonce is None:
-        return "Nonce not found in session", 400
-    user = oauth.oidc.parse_id_token(token, nonce=nonce)
-    userinfo = oauth.oidc.userinfo()
-    session["user"] = user
-    session["userinfo"] = userinfo  # Store userinfo in the session
+# 2.3. Dash app -----------------------------
+app = Dash(
+    # __package__,
+    __name__,
+    use_pages=True,
+    external_stylesheets=external_stylesheets,
+    external_scripts=external_scripts,
+    suppress_callback_exceptions=True,
+    prevent_initial_callbacks=False,
+    title=gv.APP_NAME,
+    meta_tags=[
+        {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
+    ],
+    server=flask_app,
+    url_base_pathname="/",
+)
 
-    # Print ID token and userinfo
-    print("ID Token:", user)
-    print("User Info:", userinfo)
+from callbacks.demo_callbacks import cbmanager as demo_cbmanager
 
-    return redirect("/")
+# 2.4. Attach callbacks to app -------------
+# These need to be after app is declared so that the page registry is passed to the layout
+from callbacks.framework_callbacks import cbmanager as framework_cbmanager
+from callbacks.samples_callbacks import cbmanager as samples_cbmanager
+from callbacks.species_callbacks import cbmanager as species_cbmanager
 
+framework_cbmanager.attach_to_app(app)
+demo_cbmanager.attach_to_app(app)
+samples_cbmanager.attach_to_app(app)
+species_cbmanager.attach_to_app(app)
 
-@app.route("/protected")
-def protected():
-    userinfo = session.get("userinfo")
-    if not userinfo:
-        return redirect(url_for("login"))
+# 2.5. Import app layout --------------------
+from layout import layout_frame as lf
 
-    return f'Access Granted to /protected, {userinfo["email"]}!'
+# 2.6. App layout ---------------------------
+# Code to combine all layout defined in the local layout module
+app.layout = html.Div(
+    [
+        # Uncomment EventListener to detect and respond to framework click events
+        # An example callback is in callbacks.framework_callbacks.py and the example events
+        # listened to is a click event that is defined in scope.global_vars.py
+        # EventListener([
+        lf.navbar,
+        lf.content,
+        # The dbc spinner is the only visible loading graphic;
+        # The dcc loading spinner is hidden in the css and visible
+        # "Loading data..." content has been added ::after.
+        dcc.Loading(
+            dbc.Spinner(
+                [
+                    # Note that no callback currently interacts with reactive data store below.
+                    # This example demonstrates how to create a spinner element that triggers
+                    # when reactive data elements change which becomes useful for data processing
+                    # callbacks that take time to complete.
+                    rd.rdata,
+                ],
+                id="loading-spinner",
+                delay_hide=250,  # time in ms to delay dismissal of spinner (reduces glitches)
+                fullscreen=True,
+                spinner_style={
+                    "color": gv.CSIRO_PAL[1],
+                    "width": "3rem",
+                    "height": "3rem",
+                },
+                fullscreen_style={"background-color": "#ffffff80"},
+            ),
+            className="loading-text",
+            fullscreen=True,
+            color=gv.CSIRO_PAL[1],
+            style={"background-color": "transparent"},
+        ),
+        #     ],
+        #     events=[gv.event], logging=True, id="el",
+        # ),
+    ]
+)
 
+# -------------------------------------------
+# 3. Client side callbacks
+# -------------------------------------------
+clientside_callback(
+    ClientsideFunction(namespace="clientside", function_name="detect_top_height"),
+    Output("top-height", "data"),
+    Output("top-trigger", "data"),
+    Input("window-height", "data"),
+    prevent_initial_call=True,
+)
 
-@app.route("/logout")
-def logout():
-    session.pop("user", None)
-    session.pop("userinfo", None)
-    return redirect("/")
+require_login(app)
 
-
+# -------------------------------------------
+# 4. Server connection
+# -------------------------------------------
+# # Main: Connect app to server
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", debug=True, port=8050)
+    # @brief Connect to local or remote server
+    # @parameter debug boolean
+    # @parameter port : host port
+    # @parameter host : IP address
+    app.run(host=get_host(), port=get_port(), debug=get_debug())

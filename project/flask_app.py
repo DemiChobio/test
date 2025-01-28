@@ -31,6 +31,7 @@ if os.getenv("DEBUG", "false") == "false":
         {
             "SECRET_KEY": config("SECRET_KEY"),
             "OIDC_CLIENT_SECRETS": "/etc/clientsecrets.json",
+            "OIDC_INTROSPECTION_AUTH_METHOD": "client_secret_post",
         }
     )
 
