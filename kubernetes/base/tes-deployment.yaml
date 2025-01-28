@@ -70,7 +70,6 @@ spec:
               mountPath: "/etc/clientsecrets.json"
               subPath: clientsecrets.json
               readOnly: true
-
           resources:
             requests:
               memory: "500Mi"
@@ -78,6 +77,9 @@ spec:
             limits:
               memory: "1000Mi"
               cpu: "1000m"
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
       imagePullSecrets:
       - name: regcred
       restartPolicy: Always
