@@ -34,11 +34,11 @@ ADD . /app
 RUN --mount=type=cache,target=/app/.cache/uv \
     uv sync --frozen --no-dev && \
     chown appuser uv.lock
+    
+RUN mkdir -p /app/user_data && chown appuser /app/user_data
 
 # set the user
 USER appuser
-
-RUN mkdir -p /app/user_data
 
 # run the command in development mode
 CMD [ "uv", "run", "python", "./app.py" ]
