@@ -38,11 +38,6 @@ spec:
                 configMapKeyRef:
                   key: FLASK_TESTING
                   name: env
-            - name: LDAP_BASE_DN
-              valueFrom:
-                configMapKeyRef:
-                  key: LDAP_BASE_DN
-                  name: env
             - name: SERVER_HOST
               valueFrom:
                 configMapKeyRef:
@@ -53,16 +48,6 @@ spec:
                 configMapKeyRef:
                   key: SERVER_PORT
                   name: env
-            - name: LDAP_BIND_DN
-              valueFrom:
-                secretKeyRef:
-                  key: LDAP_BIND_DN
-                  name: tes-secrets
-            - name: LDAP_BIND_PASS
-              valueFrom:
-                secretKeyRef:
-                  key: LDAP_BIND_PASS
-                  name: tes-secrets
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
