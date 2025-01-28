@@ -77,9 +77,10 @@ spec:
             limits:
               memory: "1000Mi"
               cpu: "1000m"
-          securityContext:
-            runAsUser: 1000
-            runAsGroup: 1000
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
       imagePullSecrets:
       - name: regcred
       restartPolicy: Always
