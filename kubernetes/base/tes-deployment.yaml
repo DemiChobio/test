@@ -48,6 +48,11 @@ spec:
                 configMapKeyRef:
                   key: SERVER_PORT
                   name: env
+            - name: REDIRECT_URI
+              valueFrom:
+                configMapKeyRef:
+                  key: REDIRECT_URI
+                  name: env
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
