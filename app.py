@@ -27,7 +27,7 @@ def home():
 
 @app.route("/login")
 def login():
-    redirect_uri = "https://aaf.sample.webapp.csiro.au/authorize"  # Fixed redirect URI
+    redirect_uri = "https://tes.appliedgenomics.it.csiro.au/authorize"  # Fixed redirect URI
     nonce = os.urandom(16).hex()  # Generate a nonce
     session["nonce"] = nonce  # Store the nonce in the session
     return oauth.oidc.authorize_redirect(redirect_uri, nonce=nonce)
