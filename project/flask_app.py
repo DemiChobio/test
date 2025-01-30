@@ -5,11 +5,11 @@ import os
 from functools import wraps
 
 import pandas as pd
-from authorise import is_authorised
 from decouple import config
 from flask import Flask, jsonify, render_template, request
 from flask_oidc import OpenIDConnect
 
+from project.authorise import is_authorised
 from scope.global_vars import data_path, samples_columns, species_columns
 from utils.data import (
     db_cannot_be_read,
