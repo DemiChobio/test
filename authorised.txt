@@ -1,4 +1,4 @@
 # allow all CSIRO users
-# csiro.au
+csiro.au
 # allow a user for testing
 blah@example.com
