@@ -2,13 +2,13 @@
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
 # labels
-LABEL org.opencontainers.image.revision="0.21.0"
+LABEL org.opencontainers.image.revision="0.22.0"
 LABEL org.opencontainers.image.source="https://bitbucket.csiro.au/scm/appliedgenomicsinitiative/tes.git"
 LABEL org.opencontainers.image.title="tes"
 
 # add the user
-RUN groupadd -r appuser && \
-    useradd -m -r -g appuser appuser --home-dir /app && \
+RUN groupadd -g 1000 appuser && \
+    useradd -m -g appuser -u 1000 appuser --home-dir /app && \
     chmod -R go+rX /app
 WORKDIR /app
 
@@ -34,11 +34,11 @@ ADD . /app
 RUN --mount=type=cache,target=/app/.cache/uv \
     uv sync --frozen --no-dev && \
     chown appuser uv.lock
+    
+RUN mkdir -p /app/user_data
 
 # set the user
 USER appuser
-
-RUN mkdir -p /app/user_data
 
 # run the command in development mode
 CMD [ "uv", "run", "python", "./app.py" ]

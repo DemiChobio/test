@@ -29,3 +29,6 @@ clientsecrets.json
 .python_history
 .sqlite_history
 .lesshst
+openrc.sh
+kubernetes/config
+kubernetes/base/clientsecrets.json

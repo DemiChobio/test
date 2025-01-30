@@ -2,9 +2,16 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress
+  annotations:
+    cert-manager.io/issuer: "letsencrypt-prod"
 spec:
+  ingressClassName: "nginx"
+  tls:
+  - hosts:
+    - tes-dev.appliedgenomics.it.csiro.au
+    secretName: tes-dev-appliedgenomics-it-csiro-au-tls
   rules:
-  - host: ag-tes-dev.it.csiro.au
+  - host: tes-dev.appliedgenomics.it.csiro.au
     http:
       paths:
       - path: /
@@ -14,7 +21,3 @@ spec:
             name: tes
             port:
               number: 8050
-  tls:
-  - hosts:
-    - ag-tes-dev.it.csiro.au
-    secretName: ag-tes-tls

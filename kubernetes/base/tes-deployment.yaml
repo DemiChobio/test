@@ -38,11 +38,6 @@ spec:
                 configMapKeyRef:
                   key: FLASK_TESTING
                   name: env
-            - name: LDAP_BASE_DN
-              valueFrom:
-                configMapKeyRef:
-                  key: LDAP_BASE_DN
-                  name: env
             - name: SERVER_HOST
               valueFrom:
                 configMapKeyRef:
@@ -53,22 +48,17 @@ spec:
                 configMapKeyRef:
                   key: SERVER_PORT
                   name: env
-            - name: LDAP_BIND_DN
+            - name: REDIRECT_URI
               valueFrom:
-                secretKeyRef:
-                  key: LDAP_BIND_DN
-                  name: tes-secrets
-            - name: LDAP_BIND_PASS
-              valueFrom:
-                secretKeyRef:
-                  key: LDAP_BIND_PASS
-                  name: tes-secrets
+                configMapKeyRef:
+                  key: REDIRECT_URI
+                  name: env
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
                   key: SECRET_KEY
                   name: tes-secrets
-          image: docker-registry.it.csiro.au/ag/tes:0.21.0
+          image: ghcr.io/smcmahon67/tes:0.22.0
           name: tes
           ports:
             - containerPort: 8050
@@ -80,7 +70,6 @@ spec:
               mountPath: "/etc/clientsecrets.json"
               subPath: clientsecrets.json
               readOnly: true
-
           resources:
             requests:
               memory: "500Mi"
@@ -88,6 +77,10 @@ spec:
             limits:
               memory: "1000Mi"
               cpu: "1000m"
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
       imagePullSecrets:
       - name: regcred
       restartPolicy: Always
