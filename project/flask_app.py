@@ -2,15 +2,17 @@
 
 import logging
 import os
+from functools import wraps
 
 import pandas as pd
 from decouple import config
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from flask_oidc import OpenIDConnect
 
 from scope.global_vars import data_path, samples_columns, species_columns
 from utils.data import (
     db_cannot_be_read,
+    get_user,
     get_user_db_path,
     get_user_samples,
     write_user_samples,
@@ -25,6 +27,29 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 oidc = None
 
+
+class AuthorisedOIDC(OpenIDConnect):
+    """a version of OpenIDConnect that allows the user to be authorised"""
+
+    def require_login(self, view_func):
+        """Require a login"""
+
+        @wraps(view_func)
+        def decorated(*args, **kwargs):
+            # first check if the user is logged in
+            if not self.user_loggedin:
+                return self.redirect_to_auth_server()
+
+            # initially the user must just be in CSIRO
+            user = get_user()
+            parts = user.split("@")
+            if len(parts) != 2 or parts[1] != "blah": #"csiro.au":
+                return render_template("unauthorised.html")
+            return view_func(*args, **kwargs)
+
+        return decorated
+
+
 # set up authentication if we are not debugging
 if os.getenv("DEBUG", "false") == "false":
     app.config.update(
@@ -35,7 +60,7 @@ if os.getenv("DEBUG", "false") == "false":
         }
     )
 
-    oidc = OpenIDConnect(app)
+    oidc = AuthorisedOIDC(app)
 
 
 def require_login(dash_app):
