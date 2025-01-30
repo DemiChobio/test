@@ -43,7 +43,7 @@ class AuthorisedOIDC(OpenIDConnect):
             # initially the user must just be in CSIRO
             user = get_user()
             parts = user.split("@")
-            if len(parts) != 2 or parts[1] != "blah": #"csiro.au":
+            if len(parts) != 2 or parts[1] != "csiro.au":
                 return render_template("unauthorised.html")
             return view_func(*args, **kwargs)
 
