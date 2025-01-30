@@ -8,10 +8,10 @@ spec:
   ingressClassName: "nginx"
   tls:
   - hosts:
-    - tes.appliedgenomics.it.csiro.au
-    secretName: tes-appliedgenomics-it-csiro-au-tls
+    - tes.appliedgenomics.csiro.au
+    secretName: tes-appliedgenomics-csiro-au-tls
   rules:
-  - host: tes.appliedgenomics.it.csiro.au
+  - host: tes.appliedgenomics.csiro.au
     http:
       paths:
       - path: /
