@@ -1,6 +1,6 @@
 [project]
 name = "app"
-version = "0.21.8"
+version = "0.22.0"
 description = "Total Environment Surveillance"
 readme = "README.md"
 requires-python = ">=3.12"
