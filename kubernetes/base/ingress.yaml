@@ -4,15 +4,14 @@ metadata:
   name: ingress
   annotations:
     cert-manager.io/issuer: "letsencrypt-prod"
-
 spec:
   ingressClassName: "nginx"
   tls:
   - hosts:
-    - tes.appliedgenomics.it.csiro.au
-    secretName: tes-appliedgenomics-it-csiro-au-tls
+    - tes-dev.appliedgenomics.it.csiro.au
+    secretName: tes-dev-appliedgenomics-it-csiro-au-tls
   rules:
-  - host: tes.appliedgenomics.it.csiro.au
+  - host: tes-dev.appliedgenomics.it.csiro.au
     http:
       paths:
       - path: /

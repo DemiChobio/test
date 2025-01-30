@@ -4,10 +4,9 @@ data:
   FLASK_DEBUG: "true"
   FLASK_ENV: development
   FLASK_TESTING: "true"
-  LDAP_BASE_DN: DC=nexus,DC=csiro,DC=au
   SERVER_HOST: "0.0.0.0"
   SERVER_PORT: "8050"
-  REDIRECT_URI: "https://tes.appliedgenomics.it.csiro.au/authorize"
+  REDIRECT_URI: "https://tes-dev.appliedgenomics.it.csiro.au/authorize"
 kind: ConfigMap
 metadata:
   name: env
