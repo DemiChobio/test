@@ -31,7 +31,9 @@ def get_species_df() -> pd.DataFrame:
 
 def check_species_data(df_upload, samples_df_json):
     """verify the species data uploaded"""
-    this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+    this_samples_df = pd.read_json(
+        io.StringIO(samples_df_json), dtype={"Sample ID": str}
+    )
     if len(get_sample_columns(df_upload, this_samples_df)) == 0:
         raise ValueError(
             (
@@ -58,7 +60,9 @@ def update_species_data(species_df_json, site_name, samples_df_json):
         # we want to create a table whose columns are made up of columns which are
         # not sample columns as well as sample columns that are associated with the
         # given site
-        this_samples_df = pd.read_json(io.StringIO(samples_df_json))
+        this_samples_df = pd.read_json(
+            io.StringIO(samples_df_json), dtype={"Sample ID": str}
+        )
         all_samples = list(this_samples_df["Sample ID"])
         matching_samples = list(
             this_samples_df[this_samples_df["Site name"] == site_name]["Sample ID"]
