@@ -3,6 +3,18 @@ Total Environment Surveillance
 
 This uses a [[README Dash Framework|dash framework]].
 
+## Important Disclaimer
+
+CSIRO advises that the information contained in this data is incomplete and comprises
+general statements based on scientific research. The reader is advised and needs to be
+aware that such information may be incomplete or unable to be used in any specific
+situation. No reliance or actions must therefore be made on that information without
+seeking prior expert professional, scientific and technical advice. To the extent
+permitted by law, CSIRO (including its employees and consultants) excludes all liability
+to any person for any consequences, including but not limited to all losses, damages,
+costs, expenses and any other compensation, arising directly or indirectly from using this
+publication (in part or in whole) and any information or material contained in it.
+
 ## Install the environment for development
 
 ### Dependencies

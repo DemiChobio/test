@@ -186,6 +186,17 @@ app.layout = html.Div(
         #     ],
         #     events=[gv.event], logging=True, id="el",
         # ),
+        # add a footer
+        html.Div(
+            className="row",
+            children=html.Footer(
+                className="footer fixed-bottom",
+                children=[
+                    html.Div(className="pull-left", children="left"),
+                    html.Div(className="pull-right", children="right"),
+                ],
+            ),
+        ),
     ]
 )
 
