@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  DASH_DEBUG: "False"
+  FLASK_DEBUG: "false"
+  FLASK_ENV: production
+  FLASK_TESTING: "false"
+  REDIRECT_URI: "https://tes.appliedgenomics.csiro.au/authorize"
+kind: ConfigMap
+metadata:
+  name: env
