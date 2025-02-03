@@ -2,6 +2,7 @@
 
 import logging
 import os
+from io import StringIO
 from pathlib import Path
 
 import pandas as pd
@@ -89,7 +90,7 @@ def write_user_species(df: pd.DataFrame):
     logger.debug("checking database with path %s", db_path)
     with engine.connect() as conn:
         conn.execute(text("DROP table IF EXISTS species"))
-    logger.debug("writing samples table to database")
+    logger.debug("writing species table to database")
     df.to_sql(name="species", con=engine)
 
 
@@ -98,3 +99,14 @@ def clear_databases():
     db_path = get_user_db_path()
     if db_path.exists():
         db_path.unlink()
+
+def read_with_comments(file_path_or_buffer):
+    """read a csv file with comments. Comments are lines starting with #"""
+    if isinstance(file_path_or_buffer, StringIO):
+        lines = file_path_or_buffer.readlines()
+    else:
+        with open(file_path_or_buffer, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+    # skip over lines starting with # and join the rest
+    data = "\n".join([line for line in lines if not line.startswith("#")])
+    return pd.read_csv(StringIO(data), dtype={"Sample ID": str})

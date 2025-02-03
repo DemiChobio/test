@@ -1,6 +1,6 @@
 services:
   tes:
-    image: docker-registry.it.csiro.au/ag/tes:0.20.0
+    image: ghcr.io/smcmahon67/tes:0.23.6
     ports:
       - ${SERVER_PORT}:8000
     env_file:

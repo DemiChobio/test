@@ -3,12 +3,6 @@ resources:
 namePrefix: prod-
 secretGenerator:
 - files:
-  - tls.crt=./certs/ag-tes.it.csiro.au.crt
-  - tls.key=./certs/ag-tes.it.csiro.au.key
-  name: ag-tes-tls
-  type: kubernetes.io/tls
-  behavior: merge
-- files:
   - clientsecrets.json
   name: clientsecrets
   type: Opaque
@@ -16,6 +10,7 @@ secretGenerator:
 patches:
   - path: deployment-patch.yaml
   - path: ingress-patch.yaml
+  - path: env-configmap-patch.yaml
 labels:
 - includeSelectors: true
   pairs:

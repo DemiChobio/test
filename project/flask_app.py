@@ -2,17 +2,21 @@
 
 import logging
 import os
+from functools import wraps
 
 import pandas as pd
 from decouple import config
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from flask_oidc import OpenIDConnect
 
+from project.authorise import is_authorised
 from scope.global_vars import data_path, samples_columns, species_columns
 from utils.data import (
     db_cannot_be_read,
+    get_user,
     get_user_db_path,
     get_user_samples,
+    read_with_comments,
     write_user_samples,
     write_user_species,
 )
@@ -25,16 +29,39 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 oidc = None
 
+
+class AuthorisedOIDC(OpenIDConnect):
+    """a version of OpenIDConnect that allows the user to be authorised"""
+
+    def require_login(self, view_func):
+        """Require a login"""
+
+        @wraps(view_func)
+        def decorated(*args, **kwargs):
+            # first check if the user is logged in
+            if not self.user_loggedin:
+                return self.redirect_to_auth_server()
+
+            # initially the user must just be in CSIRO
+            user = get_user()
+            if not is_authorised(user):
+                return render_template("unauthorised.html", user=user)
+            return view_func(*args, **kwargs)
+
+        return decorated
+
+
 # set up authentication if we are not debugging
 if os.getenv("DEBUG", "false") == "false":
     app.config.update(
         {
             "SECRET_KEY": config("SECRET_KEY"),
             "OIDC_CLIENT_SECRETS": "/etc/clientsecrets.json",
+            "OIDC_OVERWRITE_REDIRECT_URI": config("REDIRECT_URI"),
         }
     )
 
-    oidc = OpenIDConnect(app)
+    oidc = AuthorisedOIDC(app)
 
 
 def require_login(dash_app):
@@ -62,14 +89,14 @@ def get_demo_species():
 @app.route("/api/samples_template")
 def get_samples_template():
     """return the samples template"""
-    df = pd.read_csv(data_path / "samples_template.csv", comment="#")
+    df = read_with_comments(data_path / "samples_template.csv")
     return df.to_json()
 
 
 @app.route("/api/species_template")
 def get_species_template():
     """return the species template"""
-    df = pd.read_csv(data_path / "species_template.csv", comment="#")
+    df = read_with_comments(data_path / "species_template.csv")
     return df.to_json()
 
 
