@@ -12,7 +12,7 @@ def footer() -> dbc.Row:
                 html.Div(
                     [
                         html.Div(
-                            "Version 0.23.4" + "\u2007" + "\u2007" + "\u00A9",
+                            "Version 0.23.6" + "\u2007" + "\u2007" + "\u00A9",
                             style={"font-size": "0.7em"},
                         ),
                         html.A(
