@@ -6,7 +6,7 @@ from functools import wraps
 
 import pandas as pd
 from decouple import config
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, request
 from flask_oidc import OpenIDConnect
 
 from project.authorise import is_authorised
@@ -44,7 +44,7 @@ class AuthorisedOIDC(OpenIDConnect):
             # initially the user must just be in CSIRO
             user = get_user()
             if not is_authorised(user):
-                return render_template("unauthorised.html", user=user)
+                return redirect("/unauthorised")
             return view_func(*args, **kwargs)
 
         return decorated
