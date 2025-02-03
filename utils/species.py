@@ -6,6 +6,7 @@ import logging
 import pandas as pd
 
 from scope.global_vars import data_path, species_columns, species_csv, species_df
+from utils.data import read_with_comments
 from utils.functions import (
     columns_from_df,
     get_sample_columns,
@@ -21,7 +22,7 @@ def get_species_df() -> pd.DataFrame:
     global species_df
     if species_df is None:
         logger.debug("reading second sample data")
-        species_df = pd.read_csv(data_path / species_csv)
+        species_df = read_with_comments(data_path / species_csv)
         # drop columns which are completely empty
         species_df.dropna(how="all", axis=1, inplace=True)
         # drop the first row as its a label

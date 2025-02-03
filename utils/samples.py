@@ -9,6 +9,7 @@ from xml.etree.ElementTree import ParseError
 import pandas as pd
 
 from scope.global_vars import data_path, samples_columns, samples_csv, samples_df
+from utils.data import read_with_comments
 from utils.functions import (
     columns_from_df,
     get_sample_columns,
@@ -31,7 +32,7 @@ def get_samples_df() -> pd.DataFrame:
     global samples_df
     if samples_df is None:
         logger.debug("reading sample data")
-        samples_df = pd.read_csv(data_path / samples_csv, dtype={"Sample ID": str})
+        samples_df = read_with_comments(data_path / samples_csv)
         samples_df = longlat(samples_df)
     return samples_df
 
