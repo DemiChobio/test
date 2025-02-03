@@ -1,10 +1,12 @@
 """Define a flask app to handle authentication for the dash app"""
 
+import json
 import logging
 import os
 from functools import wraps
 
 import pandas as pd
+from authlib.integrations.flask_oauth2 import current_token
 from decouple import config
 from flask import Flask, jsonify, render_template, request
 from flask_oidc import OpenIDConnect
@@ -72,6 +74,12 @@ def require_login(dash_app):
                 dash_app.server.view_functions[view_func] = oidc.require_login(
                     dash_app.server.view_functions[view_func]
                 )
+
+
+@app.route("/api")
+def my_api():
+    """get the API token"""
+    return json.dumps(f'Welcome {current_token["sub"]}')
 
 
 @app.route("/api/demo_samples")
