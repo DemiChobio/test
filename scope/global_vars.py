@@ -62,6 +62,8 @@ WD_PATH = os.path.join(SYS_PATH, "work")
 event = {"event": "click", "props": ["srcElement.className", "srcElement.innerText"]}
 
 # 2.4. User defined global vars -------------
+no_nav_pages = "Unauthorised"
+
 # Add global definitions here
 
 # define the two data frames used in this demo

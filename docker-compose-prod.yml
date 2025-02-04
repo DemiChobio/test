@@ -1,6 +1,6 @@
 services:
   tes:
-    image: ghcr.io/smcmahon67/tes:0.23.6
+    image: ghcr.io/smcmahon67/tes:0.24.2
     ports:
       - ${SERVER_PORT}:8000
     env_file:

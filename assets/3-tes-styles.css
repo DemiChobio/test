@@ -1,5 +1,6 @@
 :root {
     --footer-height: 35px;
+    --footer-background: #3f3f3f;
 }
 
 .dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner table {
@@ -77,10 +78,26 @@ input[type="button"],
 
 footer {
     height: var(--footer-height);
-    font-size: 0.5em;
+    line-height: var(--footer-height);
+    background-color: var(--footer-background);
+    color: whitesmoke;
 }
 
 /* define how a disabled upload box looks */
 .upload-disabled {
     background-color: #ead8d4;
+}
+
+/* Links
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+a.footer {
+    color: whitesmoke;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: small;
+}
+
+a.footer:hover {
+    color: #005c97;
+    text-decoration: underline;
 }

@@ -1,6 +1,7 @@
 {
     "cSpell.words": [
         "abhinavk",
+        "addopts",
         "alefragnani",
         "alexcvzz",
         "anyio",
@@ -84,6 +85,7 @@
         "nectarmagnum",
         "njpwerner",
         "njqdev",
+        "numsp",
         "objectclass",
         "oderwat",
         "offcanvas",
@@ -136,7 +138,7 @@
     "python.testing.pytestEnabled": true,
     "python.testing.pytestArgs": [
         "tests",
-        "--headless"
+        "--headless",
     ],
     "makefile.configureOnOpen": false,
     "sqlite.sqlite3": "/usr/bin/sqlite3",
