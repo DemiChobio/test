@@ -15,7 +15,7 @@
 # - \link scope.global_vars \endlink
 #
 # @section lay_bd_defs Body definitions
-# Definitions for the body contents. 
+# Definitions for the body contents.
 #
 # @subsection lay_bd_body Body content
 # Framework body contents.
@@ -36,8 +36,8 @@ import os
 
 # 1.1. Plotly dash imports --------------------
 import dash
+import dash_bootstrap_components as dbc
 from dash import html
-import dash_bootstrap_components as dbc    
 
 # 1.2. Local imports --------------------------
 # from utils import plotly_figs as pf
@@ -52,20 +52,18 @@ navlink_list = []
 
 # 2.2. Populate navlinks and page container ---
 for page in dash.page_registry.values():
-
-    page_path = page["relative_path"].rsplit(', ', 1)
+    if hasattr(gv, "no_nav_pages") and page["name"] in gv.no_nav_pages:
+        continue
+    page_path = page["relative_path"].rsplit(", ", 1)
     if len(page_path) == 1:
         page_path = page_path[0]
     else:
         page_path = page_path[1]
 
-    navlink_list.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href =  page_path)))
+    navlink_list.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href=page_path)))
 
 # ---------------------------------------------
-# 3. Body UI 
+# 3. Body UI
 # ---------------------------------------------
 
-body = html.Div(
-    dash.page_container
-)
-
+body = html.Div(dash.page_container)

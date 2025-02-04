@@ -24,9 +24,27 @@ layout = dbc.Container(
                 dbc.Col(class_name="col-4"),
                 dbc.Col(
                     dbc.Alert(
-                        (
-                            "The data shown on this page is for demonstration purposes"
-                            " only (link to license)."
+                        html.Table(
+                            html.Tr(
+                                [
+                                    html.Td(
+                                        (
+                                            "The data shown on this page is for "
+                                            "demonstration purposes only."
+                                        ),
+                                        style={"border-style": "none"},
+                                    ),
+                                    html.Td(
+                                        html.A(
+                                            "Disclaimer",
+                                            href="/disclaimer",
+                                        ),
+                                        style={"border-style": "none"},
+                                    ),
+                                ],
+                                className="table-primary",
+                            ),
+                            className="table",
                         ),
                         id="demo_alert",
                         color="primary",

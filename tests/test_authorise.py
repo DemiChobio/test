@@ -1,10 +1,11 @@
 """test the is_authorised function"""
-import os
+
 import sys
+
 from project.authorise import is_authorised
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, BASE_DIR)
+sys.path.insert(0, "/app")
+
 
 def test_is_authorised():
     """test the is_authorised function"""

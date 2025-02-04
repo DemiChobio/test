@@ -8,13 +8,24 @@ def footer() -> dbc.Row:
     """define a footer to appear in the app which shows the version"""
     return dbc.Row(
         dbc.Col(
-            html.Div(
-                children=html.Div(
-                    className="position-absolute bottom-0 end-0 fs-5",
-                    children="Version 0.23.6",
+            html.Footer(
+                html.Div(
+                    [
+                        html.Div(
+                            "Version 0.24.2" + "\u2007" + "\u2007" + "\u00A9",
+                            style={"font-size": "0.7em"},
+                        ),
+                        html.A(
+                            "2025 " + "\u2007" + "\u2007",
+                            href="https://www.csiro.au/en/about/Policies/Legal/Copyright",
+                            className="footer text-decoration-none",
+                        ),
+                    ],
+                    className="container-fluid d-flex justify-content-end",
                 ),
+                className="footer fixed-bottom",
             ),
-        )
+        ),
     )
 
 
