@@ -86,7 +86,7 @@ def update_species_samples_filtered(
     samples_df_json = add_reads_to_samples(
         samples_df_json, species_df_json, species_selected
     )
-    samples_df = pd.read_json(io.StringIO(samples_df_json))
+    samples_df = pd.read_json(io.StringIO(samples_df_json), dtype={"Sample ID": str})
     if "reads" in samples_df.columns:
         samples_df_filtered = samples_df[samples_df["reads"] > 0]
     else:
@@ -153,7 +153,9 @@ def display_species_samples(
     """define what happens when the map on the demo page is clicked"""
     if samples_temp_df_json is None:
         raise PreventUpdate
-    sample_df = update_date_column(pd.read_json(io.StringIO(samples_temp_df_json)))
+    sample_df = update_date_column(
+        pd.read_json(io.StringIO(samples_temp_df_json), dtype={"Sample ID": str})
+    )
     return sample_df["date"].min(), sample_df["date"].max()
 
 

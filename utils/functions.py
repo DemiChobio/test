@@ -7,6 +7,8 @@ from typing import Any, List
 
 import pandas as pd
 
+from utils.data import read_with_comments
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
@@ -38,7 +40,7 @@ def parse_contents(contents, filename, min_columns):
     try:
         if "csv" in filename:
             # Assume that the user uploaded a CSV file
-            df_upload = pd.read_csv(io.StringIO(decoded.decode("utf-8")), comment="#")
+            df_upload = read_with_comments(io.StringIO(decoded.decode("utf-8")))
         elif "xls" in filename:
             # Assume that the user uploaded an excel file
             df_upload = pd.read_excel(io.BytesIO(decoded), dtype={"Sample ID": str})

@@ -6,7 +6,7 @@ from functools import wraps
 
 import pandas as pd
 from decouple import config
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, request
 from flask_oidc import OpenIDConnect
 
 from project.authorise import is_authorised
@@ -16,6 +16,7 @@ from utils.data import (
     get_user,
     get_user_db_path,
     get_user_samples,
+    read_with_comments,
     write_user_samples,
     write_user_species,
 )
@@ -44,7 +45,7 @@ class AuthorisedOIDC(OpenIDConnect):
             # initially the user must just be in CSIRO
             user = get_user()
             if not is_authorised(user):
-                return render_template("unauthorised.html", user=user)
+                return redirect("/unauthorised")
             return view_func(*args, **kwargs)
 
         return decorated
@@ -88,14 +89,14 @@ def get_demo_species():
 @app.route("/api/samples_template")
 def get_samples_template():
     """return the samples template"""
-    df = pd.read_csv(data_path / "samples_template.csv", comment="#")
+    df = read_with_comments(data_path / "samples_template.csv")
     return df.to_json()
 
 
 @app.route("/api/species_template")
 def get_species_template():
     """return the species template"""
-    df = pd.read_csv(data_path / "species_template.csv", comment="#")
+    df = read_with_comments(data_path / "species_template.csv")
     return df.to_json()
 
 
