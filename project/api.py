@@ -8,7 +8,7 @@ from authlib.integrations.flask_oauth2 import current_token
 from flask import Response, jsonify, request
 
 from scope.global_vars import data_path, samples_columns, species_columns
-from utils.data import (
+from project.data import (
     db_cannot_be_read,
     get_user_db_path,
     get_user_samples,
@@ -16,9 +16,9 @@ from utils.data import (
     write_user_samples,
     write_user_species,
 )
-from utils.functions import check_columns
-from utils.samples import check_samples_data, get_samples_df
-from utils.species import check_species_data, get_species_df
+from project.functions import check_columns
+from project.samples import check_samples_data, get_samples_df
+from project.species import check_species_data, get_species_df
 
 from .flask_app import app
 

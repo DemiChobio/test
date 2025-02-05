@@ -12,7 +12,7 @@ from dash.exceptions import PreventUpdate
 from callbacks.callback_manager import CallbackManager
 from pages.samples import upload_container_disabled, upload_container_enabled
 from scope.global_vars import data_path
-from utils.data import (
+from project.data import (
     clear_databases,
     db_cannot_be_read,
     get_user_db_path,
@@ -21,13 +21,13 @@ from utils.data import (
     write_user_samples,
     write_user_species,
 )
-from utils.map import add_reads_to_samples, figure_from_df
-from utils.samples import (
+from project.map import add_reads_to_samples, figure_from_df
+from project.samples import (
     parse_samples_contents,
     update_a_samples_table,
     update_date_column,
 )
-from utils.species import parse_species_contents, update_species_data
+from project.species import parse_species_contents, update_species_data
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)

@@ -8,7 +8,7 @@ import plotly.express as px
 from plotly.graph_objs._figure import Figure
 
 from scope.global_vars import map_height
-from utils.samples import (
+from project.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
     different_species_in_sample,

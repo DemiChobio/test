@@ -31,8 +31,8 @@ import logging
 
 from dash import dcc, html
 
-from utils.samples import get_samples_df
-from utils.species import get_species_df
+from project.samples import get_samples_df
+from project.species import get_species_df
 
 log = logging.getLogger(__name__)
 

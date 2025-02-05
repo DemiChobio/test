@@ -9,8 +9,8 @@ from xml.etree.ElementTree import ParseError
 import pandas as pd
 
 from scope.global_vars import data_path, samples_columns, samples_csv, samples_df
-from utils.data import read_with_comments
-from utils.functions import (
+from project.data import read_with_comments
+from project.functions import (
     columns_from_df,
     get_sample_columns,
     parse_contents,

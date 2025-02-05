@@ -1,5 +1,6 @@
 """define some functions to be used in other parts of the app"""
 
+import os
 import base64
 import io
 import logging
@@ -7,7 +8,7 @@ from typing import Any, List
 
 import pandas as pd
 
-from utils.data import read_with_comments
+from project.data import read_with_comments
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
@@ -66,3 +67,7 @@ def check_columns(min_columns, df_upload):
                 f"columns {min_columns}"
             ),
         )
+
+def demo_peel() -> bool:
+    """return whether this is the Peel River demonstration version of this app"""
+    return os.getenv("DEMO_PEEL", "false") != "false"

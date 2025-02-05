@@ -69,10 +69,10 @@ import project.api
 from layout import reactive_data as rd
 from project.flask_app import app as flask_app
 from project.flask_app import require_login
+from project.server import get_debug, get_host, get_port
 
 # 1.2. Local imports -------------------------
 from scope import global_vars as gv
-from utils.server import get_debug, get_host, get_port
 
 # set up logging. The log level should be changed when going to production.
 # use reduced logging for a particular logger
