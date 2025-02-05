@@ -1,0 +1,10 @@
+resources:
+- ../../base
+namePrefix: peel-
+patches:
+- path: ingress-patch.yaml
+- path: env-configmap-patch.yaml
+labels:
+- includeSelectors: true
+  pairs:
+    io.kompose.service: peel-tes
