@@ -64,6 +64,11 @@ import dash_bootstrap_components as dbc
 # 1.1. Plotly dash imports -------------------
 from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
 
+# set the flavour
+from project.flavour import set_flavour
+
+set_flavour()
+
 # pylint: disable=unused-import
 import project.api
 from layout import reactive_data as rd
@@ -114,6 +119,7 @@ external_scripts = [
     "https://code.jquery.com/jquery-3.4.1.min.js",
     "https://www.csiro.au/themes/default/js/csirotab.min.js",
 ]
+
 
 # 2.3. Dash app -----------------------------
 app = Dash(

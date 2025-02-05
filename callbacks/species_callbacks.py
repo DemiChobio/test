@@ -10,6 +10,7 @@ from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
+from project.flavour import flavour
 from project.map import figure_from_df
 from project.samples import (
     add_reads_to_samples,
@@ -44,10 +45,10 @@ def update_species_samples_table(start_date, end_date, _timestamp, df_json):
 @cbmanager.callback(
     Output("species_map_graph", "figure"),
     Input("species_samples_to_map", "modified_timestamp"),
-    Input("species", "modified_timestamp"),
+    Input(flavour.species_data, "modified_timestamp"),
     Input("species_selected", "modified_timestamp"),
     State("species_samples_to_map", "data"),
-    State("species", "data"),
+    State(flavour.species_data, "data"),
     State("species_selected", "data"),
 )
 def update_species_map_graph(
@@ -66,11 +67,11 @@ def update_species_map_graph(
 @cbmanager.callback(
     Output("species_samples_filtered", "data"),
     Output("species_samples_to_map", "data"),
-    Input("samples", "modified_timestamp"),
+    Input(flavour.samples_data, "modified_timestamp"),
     Input("species_selected", "modified_timestamp"),
-    State("samples", "data"),
+    State(flavour.samples_data, "data"),
     State("species_selected", "data"),
-    State("species", "data"),
+    State(flavour.species_data, "data"),
 )
 def update_species_samples_filtered(
     _samples_timestamp,
@@ -101,11 +102,11 @@ def update_species_samples_filtered(
     Output("species_species_table", "columns"),
     Output("species_species_table", "data"),
     Input("site_selected", "modified_timestamp"),
-    Input("species", "modified_timestamp"),
-    Input("samples", "modified_timestamp"),
+    Input(flavour.species_data, "modified_timestamp"),
+    Input(flavour.samples_data, "modified_timestamp"),
     State("site_selected", "data"),
-    State("species", "data"),
-    State("samples", "data"),
+    State(flavour.species_data, "data"),
+    State(flavour.samples_data, "data"),
     prevent_initial_call=True,
 )
 def update_species_species_data(
@@ -124,8 +125,8 @@ def update_species_species_data(
 
 @cbmanager.callback(
     Output("species_species_table_parent", "style"),
-    Input("species", "modified_timestamp"),
-    State("species", "data"),
+    Input(flavour.species_data, "modified_timestamp"),
+    State(flavour.species_data, "data"),
 )
 def hide_species_data(_timestamp, df_json):
     """hide the species data table if the data is empty"""
