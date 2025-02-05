@@ -64,6 +64,8 @@ import dash_bootstrap_components as dbc
 # 1.1. Plotly dash imports -------------------
 from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, dcc, html
 
+# pylint: disable=unused-import
+import project.api
 from layout import reactive_data as rd
 from project.flask_app import app as flask_app
 from project.flask_app import require_login
