@@ -1,7 +1,6 @@
 """Define a flask app to handle authentication for the dash app"""
 
 import logging
-import os
 from functools import wraps
 
 from decouple import config
@@ -10,6 +9,7 @@ from flask_oidc import OpenIDConnect
 
 from project.authorise import is_authorised
 from project.data import get_user
+from project.flavour import flavour
 
 logger = logging.getLogger(__name__)
 
@@ -38,16 +38,8 @@ class AuthorisedOIDC(OpenIDConnect):
         return decorated
 
 
-def using_authentication():
-    """return whether we are going to use authentication based on environment variables"""
-    return (
-        os.getenv("DEBUG", "false") == "false"
-        and os.getenv("DEMO_PEEL", "false") == "false"
-    )
-
-
 # set up authentication if we are not debugging
-if using_authentication():
+if flavour.using_authentication:
     app.config.update(
         {
             "SECRET_KEY": config("SECRET_KEY"),
@@ -61,7 +53,7 @@ if using_authentication():
 
 def require_login(dash_app):
     """require a login for all views"""
-    if using_authentication():
+    if flavour.using_authentication:
         for view_func in dash_app.server.view_functions:
             if view_func.startswith(dash_app.config["url_base_pathname"]):
                 dash_app.server.view_functions[view_func] = oidc.require_login(

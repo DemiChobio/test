@@ -6,8 +6,10 @@ from dash import dash_table, dcc, html
 
 from layout.tes_layout import footer
 from scope import global_vars as gv
+from project.flavour import flavour
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/samples", order=2)
+if flavour.show_samples:
+    dash.register_page(__name__, title=gv.APP_NAME, path="/samples", order=2)
 
 upload_container_margins = "p-3 m-3"
 upload_container_enabled = f"text-bg-light {upload_container_margins}"

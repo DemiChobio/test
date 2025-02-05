@@ -1,7 +1,6 @@
 """define functions to be used with user data stored on the server"""
 
 import logging
-import os
 from io import StringIO
 from pathlib import Path
 
@@ -10,6 +9,7 @@ from dash import no_update
 from flask import g
 from sqlalchemy import create_engine, text
 
+from project.flavour import flavour
 from scope.global_vars import user_data
 
 logger = logging.getLogger(__name__)
@@ -19,7 +19,7 @@ logger.setLevel(logging.DEBUG)
 def get_user() -> str:
     """get the user name.  This is here to allow the authentication scheme to be
     changed."""
-    if os.getenv("DEBUG", "false") == "true":
+    if not flavour.using_authentication:
         return "debug"
     return g.oidc_user.profile.get("email")
 
@@ -99,6 +99,7 @@ def clear_databases():
     db_path = get_user_db_path()
     if db_path.exists():
         db_path.unlink()
+
 
 def read_with_comments(file_path_or_buffer):
     """read a csv file with comments. Comments are lines starting with #"""

@@ -8,11 +8,11 @@ from dash import html
 
 from layout.tes_layout import footer
 from scope import global_vars as gv
-from project.functions import demo_peel
+from project.flavour import flavour
 
 logger = logging.getLogger(__name__)
 
-if not demo_peel():
+if flavour.show_disclaimer:
     dash.register_page(__name__, title=gv.APP_NAME)
 
 layout = dbc.Container(

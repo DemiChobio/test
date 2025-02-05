@@ -1,28 +1,27 @@
 """define the demo page of the TES application"""
 
 import logging
-import os
+
 import dash
 import dash_bootstrap_components as dbc
 from dash import dash_table, dcc, html
 
 from layout.tes_layout import footer
-from scope import global_vars as gv
+from project.flavour import flavour
 from project.functions import columns_from_df, records_from_df
 from project.species import get_species_df
+from scope import global_vars as gv
 
 logger = logging.getLogger(__name__)
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
+dash.register_page(
+    __name__, title=gv.APP_NAME, path="/", order=1, name=flavour.demo_page_name
+)
 
-if os.getenv("DEMO_PEEL", "false") == "false":
-    header = "TES demonstration data"
-else:
-    header = "TES Peel River demonstration data"
 layout = dbc.Container(
     style={"min-height": "90vh", "min-width": "80vw"},
     children=[
-        dbc.Row(dbc.Col(html.H3(header, className="text-center"))),
+        dbc.Row(dbc.Col(html.H3(flavour.demo_header, className="text-center"))),
         dbc.Row(
             [
                 dbc.Col(class_name="col-4"),

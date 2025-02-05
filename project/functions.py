@@ -1,6 +1,5 @@
 """define some functions to be used in other parts of the app"""
 
-import os
 import base64
 import io
 import logging
@@ -67,7 +66,3 @@ def check_columns(min_columns, df_upload):
                 f"columns {min_columns}"
             ),
         )
-
-def demo_peel() -> bool:
-    """return whether this is the Peel River demonstration version of this app"""
-    return os.getenv("DEMO_PEEL", "false") != "false"
