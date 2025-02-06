@@ -22,7 +22,7 @@ class DebugFlavour(Flavour):
     using_authentication = False
 
 
-class DemoPeelFlavour(DebugFlavour):
+class DemoPeelFlavour(Flavour):
     """define version of the app just showing the demo data for the Peel River."""
 
     demo_page_name = "Samples"
