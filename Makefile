@@ -58,3 +58,7 @@ deploy-test:
 .PHONY: deploy-prod
 deploy-prod:
 	kubectl apply -k kubernetes/overlays/prod
+
+.PHONY: deploy-peel
+deploy-peel:
+	kubectl apply -k kubernetes/overlays/tes-peel
