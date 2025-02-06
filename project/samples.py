@@ -153,7 +153,7 @@ def add_reads_to_samples(samples_df_json, species_df_json, species_selected=None
     if len(species_selected) > 0:
         this_species_df = this_species_df.take(species_selected)
 
-    # fine the list of columns we will use from the species table to match the samples
+    # find the list of columns we will use from the species table to match the samples
     # table
     sample_cols = get_sample_columns(this_species_df, this_samples_df)
 

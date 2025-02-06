@@ -21,7 +21,7 @@ from project.data import (
     write_user_samples,
     write_user_species,
 )
-from project.map import add_reads_to_samples, figure_from_df
+from project.map import add_reads_to_samples, samples_map
 from project.samples import (
     parse_samples_contents,
     update_a_samples_table,
@@ -76,7 +76,7 @@ def update_samples_map_graph(
 ):
     """define what happens to the samples map when the demo samples data is changed"""
     samples_df_with_reads = add_reads_to_samples(samples_df_json, species_df_json)
-    return figure_from_df(samples_df_with_reads, species_df_json)
+    return samples_map(samples_df_with_reads, species_df_json)
 
 
 # update the species table on the samples page

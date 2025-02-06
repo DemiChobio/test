@@ -11,7 +11,7 @@ from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from project.flavour import flavour
-from project.map import figure_from_df
+from project.map import species_map
 from project.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
@@ -60,7 +60,7 @@ def update_species_map_graph(
     species_selected,
 ):
     """define what happens to the samples map when the demo samples data is changed"""
-    return figure_from_df(samples_df_json, species_df_json, species_selected, False)
+    return species_map(samples_df_json, species_df_json, species_selected)
 
 
 # update the filtered version of the species page samples table
