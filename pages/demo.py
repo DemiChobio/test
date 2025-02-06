@@ -22,43 +22,7 @@ layout = dbc.Container(
     style={"min-height": "90vh", "min-width": "80vw"},
     children=[
         dbc.Row(dbc.Col(html.H3(flavour.demo_header, className="text-center"))),
-        dbc.Row(
-            [
-                dbc.Col(class_name="col-4"),
-                dbc.Col(
-                    dbc.Alert(
-                        html.Table(
-                            html.Tr(
-                                [
-                                    html.Td(
-                                        (
-                                            "The data shown on this page is for "
-                                            "demonstration purposes only."
-                                        ),
-                                        style={"border-style": "none"},
-                                    ),
-                                    html.Td(
-                                        html.A(
-                                            "Disclaimer",
-                                            href="/disclaimer",
-                                        ),
-                                        style={"border-style": "none"},
-                                    ),
-                                ],
-                                className="table-primary",
-                            ),
-                            className="table",
-                        ),
-                        id="demo_alert",
-                        color="primary",
-                        dismissable=True,
-                        persistence=True,
-                    ),
-                    class_name="col-4",
-                ),
-                dbc.Col(class_name="col-5"),
-            ]
-        ),
+        flavour.disclaimer,
         dbc.Row(
             dbc.Col(dcc.Graph(id="demo_map_graph", responsive="auto"), width=12),
         ),

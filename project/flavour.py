@@ -3,6 +3,9 @@
 
 import os
 
+import dash_bootstrap_components as dbc
+from dash import html
+
 
 class Flavour:
     """define how an instance of the app behaves"""
@@ -15,6 +18,44 @@ class Flavour:
     samples_data = "samples"
     species_data = "species"
     species_header = "Species data"
+    disclaimer = dbc.Row(
+        [
+            dbc.Col(class_name="col-4"),
+            dbc.Col(
+                dbc.Alert(
+                    html.Table(
+                        html.Tr(
+                            [
+                                html.Td(
+                                    (
+                                        "The data shown on this page is for "
+                                        "demonstration purposes only."
+                                    ),
+                                    style={"border-style": "none"},
+                                ),
+                                html.Td(
+                                    html.A(
+                                        "Disclaimer",
+                                        href="/disclaimer",
+                                    ),
+                                    style={"border-style": "none"},
+                                ),
+                            ],
+                            className="table-primary",
+                        ),
+                        className="table",
+                    ),
+                    id="demo_alert",
+                    color="primary",
+                    dismissable=True,
+                    persistence=True,
+                ),
+                class_name="col-4",
+            ),
+            dbc.Col(class_name="col-5"),
+        ]
+    )
+
 
 class DebugFlavour(Flavour):
     """define how the app behaves in a debugging environment"""
@@ -32,15 +73,23 @@ class DemoPeelFlavour(Flavour):
     samples_data = "demo_samples"
     species_data = "demo_species"
     species_header = "Peel River demonstration data - species"
+    disclaimer = dbc.Row()
+
+class DebugDemoPeelFlavour(DemoPeelFlavour):
+    """a version of the demo peel flavour without authentication for debugging"""
+    using_authentication = False
 
 # cache the flavour used by the app
 flavour = None
+
 
 def set_flavour():
     """decide on flavour"""
     global flavour
 
-    if os.getenv("DEMO_PEEL", "false") != "false":
+    if os.getenv("DEBUG_DEMO_PEEL", "false") != "false":
+        flavour = DebugDemoPeelFlavour()
+    elif os.getenv("DEMO_PEEL", "false") != "false":
         flavour = DemoPeelFlavour()
     elif os.getenv("DEBUG", "false") != "false":
         flavour = DebugFlavour()

@@ -50,7 +50,7 @@
                 "SERVER_PORT": "8050",
                 "SERVER_HOST": "0.0.0.0",
                 "DASH_DEBUG": "True",
-                "DEMO_PEEL": "true"
+                "DEBUG_DEMO_PEEL": "true"
             },
             "jinja": true,
             "pythonArgs": [
