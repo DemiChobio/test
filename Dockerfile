@@ -36,6 +36,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen
 
 RUN mkdir -p /app/user_data
+RUN chown appuser /tmp/uv*.lock
 
 # set the user
 USER appuser
