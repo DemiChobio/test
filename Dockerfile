@@ -2,7 +2,6 @@
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
 
 # labels
-LABEL org.opencontainers.image.revision="0.25.2"
 LABEL org.opencontainers.image.source="https://bitbucket.csiro.au/scm/appliedgenomicsinitiative/tes.git"
 LABEL org.opencontainers.image.title="tes"
 
@@ -43,3 +42,6 @@ USER appuser
 
 # run the command in development mode
 CMD [ "uv", "run", "python", "./app.py" ]
+
+# label that will change a lot
+LABEL org.opencontainers.image.revision="0.25.2"
