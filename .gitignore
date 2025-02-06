@@ -30,5 +30,14 @@ clientsecrets.json
 .sqlite_history
 .lesshst
 openrc.sh
-kubernetes/config
-kubernetes/base/clientsecrets.json
+config
+clientsecrets.json
+bin
+.bash*
+.gitignore_global
+.osh-update
+.p10k.zsh
+.profile
+.sdirs
+.tmux.conf
+.zshrc
