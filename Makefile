@@ -17,6 +17,14 @@ build:
 up:
 	docker compose up -d
 
+.PHONY: selenium-up
+selenium-up:
+	docker compose up -d selenium
+
+.PHONY: selenium-down
+selenium-down:
+	docker compose selenium down
+
 .PHONY: test
 test:
 	docker compose exec tes uv run pytest --remote-url http://selenium:4444
