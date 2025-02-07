@@ -1,6 +1,6 @@
 services:
   tes:
-    image: ghcr.io/smcmahon67/tes:0.25.6
+    image: ghcr.io/smcmahon67/tes:0.25.7
     build:
       context: .
     ports:
