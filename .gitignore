@@ -22,7 +22,6 @@ clientsecrets.json
 .ssh
 .vscode-server
 .config
-.bash_history
 .gitconfig
 .pki
 .local
