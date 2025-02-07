@@ -53,7 +53,7 @@ def get_sidebar(prefix, df):
             display_format="D/M/YYYY",
         ),
         html.Button(
-            "Reset filters",
+            "Reset dates",
             id=f"{prefix}_reset_filters",
             className="my-3",
             n_clicks=0,
