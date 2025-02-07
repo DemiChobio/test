@@ -4,7 +4,7 @@ services:
     build:
       context: .
     ports:
-      - ${SERVER_PORT}:8050
+      - ${SERVER_PORT}:${SERVER_PORT}
     env_file:
       - .env
     restart: always
@@ -16,6 +16,4 @@ services:
     ports:
       - 4444:4444
       - 7900:7900
-    profiles:
-      - prod
-      - dev
+

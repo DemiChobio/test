@@ -1,0 +1,4 @@
+services:
+  tes:
+    environment:
+      DEBUG_DEMO_PEEL: "true"

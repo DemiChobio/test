@@ -95,3 +95,9 @@ def set_flavour():
         flavour = DebugFlavour()
     else:
         flavour = Flavour()
+
+def get_flavour():
+    """return the flavour"""
+    if flavour is None:
+        set_flavour()
+    return flavour

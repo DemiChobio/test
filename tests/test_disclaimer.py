@@ -15,13 +15,16 @@ def test_copyright(test_server, url):
     assert "\u00A9" in els[0].text
 
 
-def test_disclaimer_page(test_server, url):
+def test_disclaimer_page(test_server, url, test_flavour):
     """test the species page"""
-    test_server.driver.get(f"{url}/disclaimer")
-    test_server.wait_for_element("p")
-    # //*[@id="_pages_content"]/div/div[1]/div/div/div/p
-    els = test_server.driver.find_elements(
-        By.XPATH, "//div[contains(@class, 'card-body')]/p"
-    )
-    assert len(els) == 1
-    assert "CSIRO advises" in els[0].text
+    if not test_flavour.show_disclaimer:
+        assert True
+    else:
+        test_server.driver.get(f"{url}/disclaimer")
+        test_server.wait_for_element("p")
+        # //*[@id="_pages_content"]/div/div[1]/div/div/div/p
+        els = test_server.driver.find_elements(
+            By.XPATH, "//div[contains(@class, 'card-body')]/p"
+        )
+        assert len(els) == 1
+        assert "CSIRO advises" in els[0].text

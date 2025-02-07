@@ -27,9 +27,18 @@ selenium-down:
 
 .PHONY: test
 test:
+	docker compose down
+	docker compose up -d
 	docker compose exec tes uv run pytest --remote-url http://selenium:4444
 
-.PHONY: push
+.PHONY: test-peel
+test-peel:
+	docker compose -f docker-compose.yml -f docker-compose-peel.yml down
+	docker compose -f docker-compose.yml -f docker-compose-peel.yml up -d
+	docker compose -f docker-compose.yml -f docker-compose-peel.yml \
+		exec tes uv run pytest --remote-url http://selenium:4444
+
+PHONY: push
 push:
 	docker compose push tes
 

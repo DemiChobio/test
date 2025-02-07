@@ -12,7 +12,6 @@
             "env": {
                 "FLASK_DEBUG": "true",
                 "FLASK_ENV": "development",
-                "SERVER_PORT": "8050",
                 "SERVER_HOST": "0.0.0.0",
                 "DASH_DEBUG": "True",
                 "DEBUG": "true"
@@ -47,7 +46,6 @@
             "env": {
                 "FLASK_DEBUG": "true",
                 "FLASK_ENV": "development",
-                "SERVER_PORT": "8050",
                 "SERVER_HOST": "0.0.0.0",
                 "DASH_DEBUG": "True",
                 "DEBUG_DEMO_PEEL": "true"
