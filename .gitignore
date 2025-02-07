@@ -41,3 +41,4 @@ bin
 .tmux.conf
 .zshrc
 layout/tes_layout.py
+.oh-my-bash
