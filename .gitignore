@@ -40,3 +40,4 @@ bin
 .sdirs
 .tmux.conf
 .zshrc
+layout/tes_layout.py
