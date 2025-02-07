@@ -12,7 +12,7 @@ def footer() -> dbc.Row:
                 html.Div(
                     [
                         html.Div(
-                            "Version 0.24.2" + "\u2007" + "\u2007" + "\u00A9",
+                            "Version 0.25.7" + "\u2007" + "\u2007" + "\u00A9",
                             style={"font-size": "0.7em"},
                         ),
                         html.A(
@@ -53,7 +53,7 @@ def get_sidebar(prefix, df):
             display_format="D/M/YYYY",
         ),
         html.Button(
-            "Reset filters",
+            "Reset dates" if prefix == "species" else "Reset filters",
             id=f"{prefix}_reset_filters",
             className="my-3",
             n_clicks=0,

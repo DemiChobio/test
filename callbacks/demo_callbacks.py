@@ -8,14 +8,14 @@ from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
-from utils.map import figure_from_df
-from utils.samples import (
+from project.map import samples_map
+from project.samples import (
     add_reads_to_samples,
     get_samples_df,
     get_samples_df_with_date,
     update_a_samples_table,
 )
-from utils.species import get_species_df, update_species_data
+from project.species import get_species_df, update_species_data
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)
@@ -68,7 +68,7 @@ def update_demo_map_graph(
 ):
     """define what happens to the demo map when the demo samples data is changed"""
     df_samples_with_reads = add_reads_to_samples(df_samples_json, df_species_json)
-    return figure_from_df(df_samples_with_reads, df_species_json)
+    return samples_map(df_samples_with_reads, df_species_json)
 
 
 # update the demo species table

@@ -38,6 +38,24 @@
             "pythonArgs": [
                 "-Xfrozen_modules=off"
             ],
-        }
+        },
+        {
+            "name": "Debug Demo Peel",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "app.py",
+            "env": {
+                "FLASK_DEBUG": "true",
+                "FLASK_ENV": "development",
+                "SERVER_PORT": "8050",
+                "SERVER_HOST": "0.0.0.0",
+                "DASH_DEBUG": "True",
+                "DEBUG_DEMO_PEEL": "true"
+            },
+            "jinja": true,
+            "pythonArgs": [
+                "-Xfrozen_modules=off"
+            ],
+        },
     ]
 }

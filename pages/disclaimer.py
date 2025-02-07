@@ -8,10 +8,12 @@ from dash import html
 
 from layout.tes_layout import footer
 from scope import global_vars as gv
+from project.flavour import flavour
 
 logger = logging.getLogger(__name__)
 
-dash.register_page(__name__, title=gv.APP_NAME)
+if flavour.show_disclaimer:
+    dash.register_page(__name__, title=gv.APP_NAME)
 
 layout = dbc.Container(
     style={"min-height": "90vh", "min-width": "80vw"},

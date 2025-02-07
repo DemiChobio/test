@@ -5,6 +5,7 @@ import dash_bootstrap_components as dbc
 from dash import dash_table, dcc, html
 
 from layout.tes_layout import footer
+from project.flavour import flavour
 from scope import global_vars as gv
 
 dash.register_page(__name__, title=gv.APP_NAME, path="/species", order=3)
@@ -12,7 +13,7 @@ dash.register_page(__name__, title=gv.APP_NAME, path="/species", order=3)
 layout = dbc.Container(
     style={"min-height": "90vh", "min-width": "80vw"},
     children=[
-        dbc.Row(dbc.Col(html.H3("Species data", className="text-center"))),
+        dbc.Row(dbc.Col(html.H3(flavour.species_header, className="text-center"))),
         # with with an upload section
         dbc.Row(
             dbc.Col(dcc.Graph(id="species_map_graph", responsive="auto"), width=12)

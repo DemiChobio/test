@@ -1,0 +1,17 @@
+resources:
+- ../../base
+namePrefix: peel-
+patches:
+- path: ingress-patch.yaml
+- path: env-configmap-patch.yaml
+- path: deployment-patch.yaml
+labels:
+- includeSelectors: true
+  pairs:
+    io.kompose.service: peel-tes
+secretGenerator:
+- files:
+  - clientsecrets.json
+  name: clientsecrets
+  type: Opaque
+  behavior: merge

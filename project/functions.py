@@ -7,7 +7,7 @@ from typing import Any, List
 
 import pandas as pd
 
-from utils.data import read_with_comments
+from project.data import read_with_comments
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)

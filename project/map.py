@@ -7,12 +7,12 @@ import pandas as pd
 import plotly.express as px
 from plotly.graph_objs._figure import Figure
 
-from scope.global_vars import map_height
-from utils.samples import (
+from project.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
     different_species_in_sample,
 )
+from scope.global_vars import map_height
 
 # setup logging
 logger = logging.getLogger(__name__)
@@ -29,13 +29,13 @@ replica_categories = ["reads < replicas", "1-2", ">=3"]
 replica_colours = ["#d0163e", "#1689d0", "#16d038"]
 
 
-def figure_from_df(
-    this_df_json, this_species_df_json, species_selected=None, selectable=True
-) -> Figure:
-    """generate a map figure from samples and species data"""
-    if this_df_json is None or this_species_df_json is None:
+def default_map_shown(this_df_json, this_species_df_json):
+    """draw a default map if necessary"""
+    if this_df_json is not None and this_species_df_json is None:
+        return samples_only_map(this_df_json)
+    if this_df_json is None:
         logger.debug("Map will be default")
-        fig = px.scatter_mapbox(
+        return px.scatter_mapbox(
             pd.DataFrame(columns=["Latitude", "Longitude"]),
             lat="Latitude",
             lon="Longitude",
@@ -43,34 +43,36 @@ def figure_from_df(
             center={"lat": -25.2744, "lon": 133.7751},
             zoom=2,
         )
-    else:
+    return None
+
+
+def samples_only_map(this_df_json):
+    """show a map based on just the samples data"""
+    logger.debug("Only samples data")
+    this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
+    fig = px.scatter_mapbox(
+        this_df, lat="Latitude", lon="Longitude", custom_data=["Site name"]
+    )
+    fig.update_traces(hovertemplate="<b>%{customdata[0]}</b>")
+    return fig
+
+
+def samples_map(this_df_json, this_species_df_json, selectable=True) -> Figure:
+    """generate a map figure from samples and species data"""
+
+    fig = default_map_shown(this_df_json, this_species_df_json)
+    if fig is None:
         # add the total reads in a sample to the samples data frame
-        this_df_json = add_reads_to_samples(
-            this_df_json, this_species_df_json, species_selected
-        )
+        this_df_json = add_reads_to_samples(this_df_json, this_species_df_json)
         this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
         this_species_df = pd.read_json(io.StringIO(this_species_df_json))
-        if (
-            species_selected is not None
-            and "reads" in this_df.columns
-            and this_df["reads"].max() > 0
-        ):
-            logger.debug("Producing a species map")
-            # first filter out rows with no reads
-            this_df = cap_reads_and_add_log(this_df)
-            circle_col = "log reads"
-            circle_col_name = "reads"
-            hover_data_name = "Average reads"
-            # add the average of the reads
-            this_df = aggregate_replicas(this_df, [circle_col, circle_col_name])
-        else:
-            logger.debug("Producing a samples map")
-            circle_col = "Species count"
-            circle_col_name = circle_col
-            hover_data_name = circle_col_name
-            add_species_count(this_df, this_species_df)
-            # add the minimum of the species count
-            this_df = aggregate_replicas_with_minimum(this_df, [circle_col])
+        logger.debug("Producing a samples map")
+        circle_col = "Species count"
+        circle_col_name = circle_col
+        hover_data_name = circle_col_name
+        add_species_count(this_df, this_species_df)
+        # add the minimum of the species count
+        this_df = aggregate_replicas_with_minimum(this_df, [circle_col])
         add_colour(this_df)
         add_size(this_df, circle_col)
         fig = px.scatter_mapbox(
@@ -106,6 +108,66 @@ def figure_from_df(
     )
     if selectable:
         fig.update_layout(clickmode="event+select")
+    return fig
+
+
+def species_map(this_df_json, this_species_df_json, species_selected=None) -> Figure:
+    """generate a map figure from samples and species data"""
+    fig = default_map_shown(this_df_json, this_species_df_json)
+    if fig is None:
+        # add the total reads in a sample to the samples data frame
+        this_df_json = add_reads_to_samples(
+            this_df_json, this_species_df_json, species_selected
+        )
+        this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
+        if (
+            species_selected is not None and len(species_selected) > 0
+            and "reads" in this_df.columns
+            and this_df["reads"].max() > 0
+        ):
+            logger.debug("Producing a species map")
+            # first filter out rows with no reads
+            this_df = cap_reads_and_add_log(this_df)
+            circle_col = "log reads"
+            circle_col_name = "reads"
+            hover_data_name = "Average reads"
+            # add the average of the reads
+            this_df = aggregate_replicas(this_df, [circle_col, circle_col_name])
+            add_colour(this_df)
+            add_size(this_df, circle_col)
+            fig = px.scatter_mapbox(
+                this_df,
+                lat="Latitude",
+                lon="Longitude",
+                # define the data to use when a point is hovered over
+                custom_data=["Site name", circle_col_name, "_replicas", "reads"],
+                size="size",
+                size_max=(
+                    circle_min_unique
+                    if (this_df["size"] == circle_min).all()
+                    else circle_max
+                ),
+                color="replicas",
+                color_discrete_map=dict(zip(replica_categories, replica_colours)),
+                category_orders={"replicas": [">=3", "1-2", "reads < replicas"]},
+            )
+
+            # define what will appear when a point is hovered over
+            fig.update_traces(
+                hovertemplate=(
+                    "<b>%{customdata[0]}</b><br>"
+                    f"{hover_data_name}: "
+                    "%{customdata[1]:d}<br>"
+                    "Replicas: %{customdata[2]}<br>"
+                    "<extra></extra>"
+                )
+            )
+        else:
+            fig = samples_only_map(this_df_json)
+    fig.update_layout(
+        mapbox_style="open-street-map",
+        height=map_height,
+    )
     return fig
 
 

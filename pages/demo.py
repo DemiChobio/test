@@ -7,55 +7,22 @@ import dash_bootstrap_components as dbc
 from dash import dash_table, dcc, html
 
 from layout.tes_layout import footer
+from project.flavour import flavour
+from project.functions import columns_from_df, records_from_df
+from project.species import get_species_df
 from scope import global_vars as gv
-from utils.functions import columns_from_df, records_from_df
-from utils.species import get_species_df
 
 logger = logging.getLogger(__name__)
 
-dash.register_page(__name__, title=gv.APP_NAME, path="/", order=1)
+dash.register_page(
+    __name__, title=gv.APP_NAME, path="/", order=1, name=flavour.demo_page_name
+)
 
 layout = dbc.Container(
     style={"min-height": "90vh", "min-width": "80vw"},
     children=[
-        dbc.Row(dbc.Col(html.H3("TES demonstration data", className="text-center"))),
-        dbc.Row(
-            [
-                dbc.Col(class_name="col-4"),
-                dbc.Col(
-                    dbc.Alert(
-                        html.Table(
-                            html.Tr(
-                                [
-                                    html.Td(
-                                        (
-                                            "The data shown on this page is for "
-                                            "demonstration purposes only."
-                                        ),
-                                        style={"border-style": "none"},
-                                    ),
-                                    html.Td(
-                                        html.A(
-                                            "Disclaimer",
-                                            href="/disclaimer",
-                                        ),
-                                        style={"border-style": "none"},
-                                    ),
-                                ],
-                                className="table-primary",
-                            ),
-                            className="table",
-                        ),
-                        id="demo_alert",
-                        color="primary",
-                        dismissable=True,
-                        persistence=True,
-                    ),
-                    class_name="col-4",
-                ),
-                dbc.Col(class_name="col-5"),
-            ]
-        ),
+        dbc.Row(dbc.Col(html.H3(flavour.demo_header, className="text-center"))),
+        flavour.disclaimer,
         dbc.Row(
             dbc.Col(dcc.Graph(id="demo_map_graph", responsive="auto"), width=12),
         ),

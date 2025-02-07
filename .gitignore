@@ -22,7 +22,6 @@ clientsecrets.json
 .ssh
 .vscode-server
 .config
-.bash_history
 .gitconfig
 .pki
 .local
@@ -30,5 +29,16 @@ clientsecrets.json
 .sqlite_history
 .lesshst
 openrc.sh
-kubernetes/config
-kubernetes/base/clientsecrets.json
+config
+clientsecrets.json
+bin
+.bash*
+.gitignore_global
+.osh-update
+.p10k.zsh
+.profile
+.sdirs
+.tmux.conf
+.zshrc
+layout/tes_layout.py
+.oh-my-bash

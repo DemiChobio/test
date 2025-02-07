@@ -6,8 +6,8 @@ import logging
 import pandas as pd
 
 from scope.global_vars import data_path, species_columns, species_csv, species_df
-from utils.data import read_with_comments
-from utils.functions import (
+from project.data import read_with_comments
+from project.functions import (
     columns_from_df,
     get_sample_columns,
     parse_contents,
