@@ -179,16 +179,14 @@ def display_click_data_species(selected_rows, _timestamp, _n_clicks):
     Output("species_species_table", "selected_rows"),
     Input("species_reset_species", "n_clicks"),
     Input("species_show_all", "n_clicks"),
-    Input(flavour.species_data, "modified_timestamp"),
-    State(flavour.species_data, "data"),
+    State("species_species_table", "derived_virtual_data"),
 )
-def update_species_selection(
-    _n_clicks_reset, _n_clicks_show, _time_stamp, species_df_json
-):
+def update_species_selection(_n_clicks_reset, _n_clicks_show, selected_rows):
     """update the species selection"""
     if ctx.triggered_id == "species_show_all":
-        species_df = pd.read_json(io.StringIO(species_df_json))
-        return species_df.index
+        if selected_rows is None:
+            return [[]]
+        return list(range(len(selected_rows)))
     return []
 
 
