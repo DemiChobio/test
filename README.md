@@ -89,3 +89,146 @@ the `settings_example.ini` file to `settings.ini` and edit that.
 
 The repository includes settings and extensions recommendations for developing under
 vscode.
+
+## Running tests
+
+Currently testing can be done using docker containers on the system `ag.it.csiro.au`.
+From within the directory where the software is do
+
+```bash
+make test
+```
+
+The Peel River flavour of the app behaves a little differently so the test environment
+needs to be set up accordingly. Do
+
+```bash
+make test-peel
+```
+
+## Interacting with Kubernetes on Nectar
+
+The app is being deployed in the [Kubernetes](https://kubernetes.io/) container
+orchestration environment on the
+[Nectar](https://dashboard.rc.nectar.org.au/dashboard_home/) cloud.
+
+### Project membership
+
+The app is deployed in the UOM Genetic Adaptation Project. You will need to have access
+to this project to proceed.  Management of this project is out of scope of this
+documentation.
+
+### Access to openstack on Nectar
+
+Openstack is used to setup the Kubernetes environment. You first need to setup access
+to openstack.  To do this follow the instructions at
+<https://tutorials.rc.nectar.org.au/openstack-cli/04-credentials>.
+
+### Setup the Kubernetes environment
+
+```bash
+uv run openstack coe cluster config tes-cluster
+export KUBECONFIG=<path to file>/config
+```
+
+You can verify that you have access to the Kubernetes cluster by doing
+
+```bash
+kubectl get all
+```
+
+### Authenticate to docker repository
+
+This is needed to push new container images ready to be deployed.
+
+*this step needs to be updated with the right repository*
+
+```bash
+docker login <repository address>
+```
+
+### Deploying a new version of the app on Nectar
+
+The app is encapsulated in a container. It has a version number and needs to be built.
+
+#### Update the version of the app
+
+Make sure any changes with the git repository are checked in.  The following uses
+`bumpversion` tool. This takes as an argument the kind of change being made - major, minor
+or patch. e.g. if a small fix is made then the kind of change would be "patch".
+
+```bash
+uv run bumpversion patch
+git push
+```
+
+#### Build step
+
+This should be done whenever the version is updated and ready to be tested.
+
+```bash
+make build
+```
+
+#### Test step
+
+There are some built in tests to make sure some key things are working. Execute the
+tests by doing.
+
+```bash
+make test
+```
+
+#### Push the image
+
+Once the app has passed tests and is ready to be deployed on Nectar the new container
+version needs to be pushed to the server where it will run from.
+
+```bash
+make push
+```
+
+#### Deploy the image to the development instance
+
+The development instance is for development and should be the place to deploy to after
+any changes to the app.
+
+```bash
+make deploy
+```
+
+After this is done the the app can be accessed at
+<https://tes-dev.appliedgenomics.it.csiro.au/>.
+
+#### Deploy the image to the test instance
+
+Once you are happy that changes to the app are ready for others to look at you can
+deploy the app to the test environment.  This is done by doing
+
+```bash
+make deploy-test
+```
+
+At this stage others should be invited to make sure the changes are OK and are ready
+to be deployed to the production instance.
+
+This instance can be accessed at <https://tes-test.appliedgenomics.it.csiro.au/>.
+
+#### Deploy the image to production
+
+The production instance is meant to be best latest version of the app and is used by
+the end users.  Changes to this instance should only be done when stakeholders are ready.
+
+This can be accessed at <https://tes.appliedgenomics.csiro.au/>.
+
+```bash
+make deploy-prod
+```
+
+#### Deploy the Peel River demonstration flavour of the app
+
+```bash
+make deploy-peel
+```
+
+This can be accessed at <https://tes-peel.appliedgenomics.it.csiro.au/>.

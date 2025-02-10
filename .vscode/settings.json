@@ -66,6 +66,7 @@
         "jsynowiec",
         "keypair",
         "kompose",
+        "KUBECONFIG",
         "ldaps",
         "lesshst",
         "letsencrypt",
