@@ -1,3 +1,8 @@
+# define variables
+DOCKER_COMPOSE=docker compose
+BASE=-f docker-compose.yml
+PEEL=$(BASE) -f docker-compose-peel.yml
+
 .PHONY: gpr
 gpr:
 	git pull --rebase
@@ -11,57 +16,54 @@ requirements.txt:
 
 .PHONY: build
 build:
-	docker compose build
+	$(DOCKER_COMPOSE) build
 
 .PHONY: up
 up:
-	docker compose up -d
+	$(DOCKER_COMPOSE) up -d
 
 .PHONY: selenium-up
 selenium-up:
-	docker compose up -d selenium
+	$(DOCKER_COMPOSE) up -d selenium
 
 .PHONY: selenium-down
 selenium-down:
-	docker compose selenium down
+	$(DOCKER_COMPOSE) selenium down
 
 .PHONY: test
 test:
-	docker compose down
-	docker compose up -d
-	docker compose exec tes uv run pytest --remote-url http://selenium:4444
-
-.PHONY: test-peel
-test-peel:
-	docker compose -f docker-compose.yml -f docker-compose-peel.yml down
-	docker compose -f docker-compose.yml -f docker-compose-peel.yml up -d
-	docker compose -f docker-compose.yml -f docker-compose-peel.yml \
-		exec tes uv run pytest --remote-url http://selenium:4444
+	for flavour in "$(BASE)" "$(PEEL)"; do \
+		$(DOCKER_COMPOSE) $$flavour down; \
+		$(DOCKER_COMPOSE) $$flavour up -d; \
+		sleep 1; \
+		$(DOCKER_COMPOSE) $$flavour exec tes uv run pytest --remote-url \
+			http://selenium:4444; \
+	done
 
 PHONY: push
 push:
-	docker compose push tes
+	$(DOCKER_COMPOSE) push tes
 
 .PHONY: prod
 prod:
-	docker compose -f docker-compose-prod.yml up -d
+	$(DOCKER_COMPOSE) -f docker-compose-prod.yml up -d
 
 .PHONY: down
 down:
-	docker compose stop
-	docker compose rm -f
+	$(DOCKER_COMPOSE) stop
+	$(DOCKER_COMPOSE) rm -f
 
 .PHONY: shell
 shell:
-	docker compose exec tes bash
+	$(DOCKER_COMPOSE) exec tes bash
 
 .PHONY: root-shell
 root-shell:
-	docker compose exec -u 0 tes bash
+	$(DOCKER_COMPOSE) exec -u 0 tes bash
 
 .PHONY: logs
 logs:
-	docker compose logs -f
+	$(DOCKER_COMPOSE) logs -f
 
 # deploy to kubernetes. Note that this requires kubectl to be configured.
 .PHONY: deploy
