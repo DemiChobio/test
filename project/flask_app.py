@@ -4,7 +4,7 @@ import logging
 from functools import wraps
 
 from decouple import config
-from flask import Flask, redirect
+from flask import Flask, redirect, send_from_directory
 from flask_oidc import OpenIDConnect
 
 from project.authorise import is_authorised
@@ -49,6 +49,12 @@ if flavour.using_authentication:
     )
 
     oidc = AuthorisedOIDC(app)
+
+
+@app.route("/docs/<path:path>")
+def send_docs(path):
+    """serve the documentation"""
+    return send_from_directory("../docs/html", path)
 
 
 def require_login(dash_app):
