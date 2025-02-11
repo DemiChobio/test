@@ -44,4 +44,4 @@ USER appuser
 CMD [ "uv", "run", "python", "./app.py" ]
 
 # label that will change a lot
-LABEL org.opencontainers.image.revision="0.26.1"
+LABEL org.opencontainers.image.revision="0.26.2"
