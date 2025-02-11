@@ -3,6 +3,8 @@
 import dash_bootstrap_components as dbc
 from dash import dcc, html
 
+from project.flavour import flavour
+
 
 def footer() -> dbc.Container:
     """define a footer to appear in the app which shows the version"""
@@ -15,6 +17,9 @@ def footer() -> dbc.Container:
                             "Documentation",
                             href="/docs/index.html",
                             className="footer",
+                            # choose whether to show the documentation based on the
+                            # instance flavour
+                            hidden=not flavour.show_documentation,
                         )
                     ),
                     className="nav col-md-4 justify-content-start list-unstyled d-flex",
