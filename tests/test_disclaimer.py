@@ -9,8 +9,8 @@ def test_copyright(test_server, url):
     """make sure there is a copyright symbol in the footer"""
     test_server.driver.get(f"{url}/")
     test_server.wait_for_element("footer")
-    # //*[@id="_pages_content"]/div/div[9]/div/footer/div/div
-    els = test_server.driver.find_elements(By.XPATH, "//footer/div/div")
+    # //*[@id="_pages_content"]/div/div[9]/footer/ul[2]/li[1]/p
+    els = test_server.driver.find_elements(By.XPATH, "//footer/ul[2]/li[1]/p")
     assert len(els) == 1
     assert "\u00A9" in els[0].text
 
