@@ -123,6 +123,8 @@ def update_a_samples_table(df_json, site_name, start_date, end_date):
 def different_species_in_sample(sample, df):
     """given a species data frame and a location return the number of different
     species there"""
+    if sample not in df.columns:
+        return 0
     return len(df[pd.to_numeric(df[sample], errors="coerce").fillna(0).gt(0)])
 
 
