@@ -40,7 +40,6 @@
 
 
 from layout.tes_layout import get_sidebar
-from project.samples import get_samples_df_with_date
 
 # 1.0. Logging -------------------
 # import logging
@@ -53,4 +52,4 @@ from project.samples import get_samples_df_with_date
 
 
 # 2.1. Homepage sidebar -----------------
-sidebar = get_sidebar("demo", get_samples_df_with_date())
+sidebar = get_sidebar("demo")

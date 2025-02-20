@@ -56,7 +56,7 @@ from layout.tes_layout import get_sidebar
 
 
 # 2.1. Homepage sidebar -----------------
-sidebar = get_sidebar("samples", None)
+sidebar = get_sidebar("samples")
 sidebar += [
     html.Button(
         "Clear uploaded data", id="samples_clear_data", className="my-3", n_clicks=0
