@@ -1,6 +1,6 @@
 [project]
 name = "app"
-version = "0.25.8"
+version = "0.26.3"
 description = "Total Environment Surveillance"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -14,18 +14,21 @@ dependencies = [
     "dash-mantine-components==0.12.1",
     "dash[testing]",
     "gunicorn",
-    "bumpversion",
     "sqlalchemy",
     "flask-ldap3-login",
     "flask-login",
     "flask-sqlalchemy",
     "flask-oidc",
     "openpyxl>=3.1.5",
+    "authlib>=1.4.0",
+    "flask>=3.0.3",
+]
+[dependency-groups]
+dev = [
+    "bumpversion",
     "python-openstackclient>=7.2.1",
     "python-heatclient>=4.1.0",
     "python-magnumclient>=4.7.0",
-    "authlib>=1.4.0",
-    "flask>=3.0.3",
     "ipython>=8.31.0",
     "ipykernel>=6.29.5",
 ]

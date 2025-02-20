@@ -18,6 +18,7 @@ class Flavour:
     samples_data = "samples"
     species_data = "species"
     species_header = "Species data"
+    show_documentation = False
     disclaimer = dbc.Row(
         [
             dbc.Col(class_name="col-4"),
@@ -61,6 +62,7 @@ class DebugFlavour(Flavour):
     """define how the app behaves in a debugging environment"""
 
     using_authentication = False
+    show_documentation = True
 
 
 class DemoPeelFlavour(Flavour):
@@ -75,9 +77,12 @@ class DemoPeelFlavour(Flavour):
     species_header = "Peel River demonstration data - species"
     disclaimer = dbc.Row()
 
+
 class DebugDemoPeelFlavour(DemoPeelFlavour):
     """a version of the demo peel flavour without authentication for debugging"""
+
     using_authentication = False
+
 
 # cache the flavour used by the app
 flavour = None
@@ -95,6 +100,7 @@ def set_flavour():
         flavour = DebugFlavour()
     else:
         flavour = Flavour()
+
 
 def get_flavour():
     """return the flavour"""

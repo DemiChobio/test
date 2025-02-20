@@ -16,7 +16,22 @@ layout = dbc.Container(
         dbc.Row(dbc.Col(html.H3(flavour.species_header, className="text-center"))),
         # with with an upload section
         dbc.Row(
-            dbc.Col(dcc.Graph(id="species_map_graph", responsive="auto"), width=12)
+            dbc.Col(
+                dcc.Graph(
+                    id="species_map_graph",
+                    responsive="auto",
+                    config={
+                        "toImageButtonOptions": {
+                            "format": "svg",  # one of png, svg, jpeg, webp
+                            "filename": "species_plot",
+                            "width": 3288,
+                            "height": 1600,
+                            "scale": 1,  # Multiply title/legend/axis/canvas sizes by this factor
+                        }
+                    },
+                ),
+                width=12,
+            )
         ),
         dbc.Row(
             dbc.Col(

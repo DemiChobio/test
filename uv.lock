@@ -12,11 +12,10 @@ wheels = [
 
 [[package]]
 name = "app"
-version = "0.25.8"
+version = "0.26.3"
 source = { virtual = "." }
 dependencies = [
     { name = "authlib" },
-    { name = "bumpversion" },
     { name = "dash", extra = ["testing"] },
     { name = "dash-bootstrap-components" },
     { name = "dash-breakpoints" },
@@ -28,22 +27,26 @@ dependencies = [
     { name = "flask-oidc" },
     { name = "flask-sqlalchemy" },
     { name = "gunicorn" },
-    { name = "ipykernel" },
-    { name = "ipython" },
     { name = "openpyxl" },
     { name = "pandas" },
     { name = "python-decouple" },
     { name = "python-dotenv" },
+    { name = "sqlalchemy" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "bumpversion" },
+    { name = "ipykernel" },
+    { name = "ipython" },
     { name = "python-heatclient" },
     { name = "python-magnumclient" },
     { name = "python-openstackclient" },
-    { name = "sqlalchemy" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "authlib", specifier = ">=1.4.0" },
-    { name = "bumpversion" },
     { name = "dash", extras = ["testing"] },
     { name = "dash-bootstrap-components" },
     { name = "dash-breakpoints" },
@@ -55,16 +58,21 @@ requires-dist = [
     { name = "flask-oidc" },
     { name = "flask-sqlalchemy" },
     { name = "gunicorn" },
-    { name = "ipykernel", specifier = ">=6.29.5" },
-    { name = "ipython", specifier = ">=8.31.0" },
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pandas" },
     { name = "python-decouple" },
     { name = "python-dotenv" },
+    { name = "sqlalchemy" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "bumpversion" },
+    { name = "ipykernel", specifier = ">=6.29.5" },
+    { name = "ipython", specifier = ">=8.31.0" },
     { name = "python-heatclient", specifier = ">=4.1.0" },
     { name = "python-magnumclient", specifier = ">=4.7.0" },
     { name = "python-openstackclient", specifier = ">=7.2.1" },
-    { name = "sqlalchemy" },
 ]
 
 [[package]]
