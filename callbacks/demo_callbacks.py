@@ -12,8 +12,9 @@ from project.map import samples_map
 from project.samples import (
     add_reads_to_samples,
     get_samples_df,
-    get_samples_df_with_date,
+    samples_df_from_json,
     update_a_samples_table,
+    update_date_column,
 )
 from project.species import get_species_df, update_species_data
 
@@ -23,6 +24,37 @@ logger.setLevel(logging.DEBUG)
 # -------------------------------------------
 # 2. Callbacks
 # -------------------------------------------
+
+
+# update dates
+@cbmanager.callback(
+    Output("demo_start_date", "data"),
+    Output("demo_end_date", "data"),
+    Output("demo_date_picker", "min_date_allowed"),
+    Output("demo_date_picker", "max_date_allowed"),
+    # use demo reset filters here because it is in the same part as the date picker
+    Input("demo_reset_filters", "n_clicks"),
+    Input("demo_samples", "modified_timestamp"),
+    State("demo_samples", "data"),
+)
+def initialise_demo_dates(_n_clicks, _samples_timestamp, samples_df_json):
+    """Initialise the data picker based on the demo samples data"""
+    df = samples_df_from_json(samples_df_json)
+    update_date_column(df)
+    start_date = df["date"].min()
+    end_date = df["date"].max()
+    return start_date, end_date, start_date, end_date
+
+
+@cbmanager.callback(
+    Output("demo_date_picker", "start_date"),
+    Output("demo_date_picker", "end_date"),
+    Input("demo_start_date", "data"),
+    Input("demo_end_date", "data"),
+)
+def update_dates(start_date, end_date):
+    """update the date picker from the stored data"""
+    return start_date, end_date
 
 
 # update demo samples table
@@ -53,6 +85,7 @@ def update_demo_samples_table(
     Output("demo_map_graph", "figure"),
     Input("demo_samples", "modified_timestamp"),
     Input("demo_species", "modified_timestamp"),
+    # use demo reset clicks here because it in the same part as the demo map graph
     Input("demo_reset_clicks", "modified_timestamp"),
     State("demo_samples", "data"),
     State("demo_species", "data"),
@@ -97,28 +130,18 @@ def update_demo_species_data(
 # update demo filters
 @cbmanager.callback(
     Output("demo_site_selected", "data"),
-    Output("demo_date_picker", "start_date"),
-    Output("demo_date_picker", "end_date"),
     Input("demo_map_graph", "clickData"),
     Input("demo_reset_clicks", "modified_timestamp"),
     State("demo_reset_clicks", "data"),
-    State("demo_date_picker", "start_date"),
-    State("demo_date_picker", "end_date"),
     prevent_initial_call=True,
 )
-def display_demo_click_data_sample(
-    clickData, _timestamp, n_clicks, start_date, end_date
-) -> Any:
+def display_demo_click_data_sample(clickData, _timestamp, n_clicks) -> Any:
     """define what happens when the map on the demo page is clicked"""
     logger.debug("demo reset clicks %s", n_clicks)
     logger.debug("click data %s", clickData)
     if ctx.triggered_id == "demo_map_graph":
-        return clickData["points"][0]["customdata"][0], start_date, end_date
-    return (
-        "",
-        get_samples_df_with_date()["date"].min(),
-        get_samples_df_with_date()["date"].max(),
-    )
+        return clickData["points"][0]["customdata"][0]
+    return ""
 
 
 # update demo reset clicks

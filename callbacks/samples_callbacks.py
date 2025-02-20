@@ -1,17 +1,14 @@
 # pylint: disable=no-member
 """callbacks used for the samples page of the TES app"""
-import io
 import logging
 from typing import Any
 
-import pandas as pd
 from dash import ctx, dcc, no_update, set_props
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
 from callbacks.callback_manager import CallbackManager
 from pages.samples import upload_container_disabled, upload_container_enabled
-from scope.global_vars import data_path
 from project.data import (
     clear_databases,
     db_cannot_be_read,
@@ -24,10 +21,12 @@ from project.data import (
 from project.map import add_reads_to_samples, samples_map
 from project.samples import (
     parse_samples_contents,
+    samples_df_from_json,
     update_a_samples_table,
     update_date_column,
 )
 from project.species import parse_species_contents, update_species_data
+from scope.global_vars import data_path
 
 cbmanager = CallbackManager()
 logger = logging.getLogger(__name__)
@@ -36,6 +35,39 @@ logger.setLevel(logging.DEBUG)
 # -------------------------------------------
 # 2. Callbacks
 # -------------------------------------------
+
+
+# update dates
+@cbmanager.callback(
+    Output("samples_start_date", "data"),
+    Output("samples_end_date", "data"),
+    Output("samples_date_picker", "min_date_allowed"),
+    Output("samples_date_picker", "max_date_allowed"),
+    # use demo reset filters here because it is in the same part as the date picker
+    Input("samples_reset_filters", "n_clicks"),
+    Input("samples", "modified_timestamp"),
+    State("samples", "data"),
+)
+def initialise_demo_dates(_n_clicks, _samples_timestamp, samples_df_json):
+    """Initialise the data picker based on the samples data"""
+    if samples_df_json is None:
+        return no_update, no_update, no_update, no_update
+    df = samples_df_from_json(samples_df_json)
+    update_date_column(df)
+    start_date = df["date"].min()
+    end_date = df["date"].max()
+    return start_date, end_date, start_date, end_date
+
+
+@cbmanager.callback(
+    Output("samples_date_picker", "start_date"),
+    Output("samples_date_picker", "end_date"),
+    Input("samples_start_date", "data"),
+    Input("samples_end_date", "data"),
+)
+def update_dates(start_date, end_date):
+    """update the date picker from the stored data"""
+    return start_date, end_date
 
 
 # update samples page samples table
@@ -106,14 +138,10 @@ def update_samples_species_data(
 # update samples page filters
 @cbmanager.callback(
     Output("site_selected", "data"),
-    Output("samples_date_picker", "start_date"),
-    Output("samples_date_picker", "end_date"),
     Input("samples_map_graph", "clickData"),
     Input("samples_reset_clicks", "modified_timestamp"),
     Input("samples_temp", "modified_timestamp"),
     State("samples_reset_clicks", "data"),
-    State("samples_date_picker", "start_date"),
-    State("samples_date_picker", "end_date"),
     State("samples_temp", "data"),
     prevent_initial_call=True,
 )
@@ -122,27 +150,14 @@ def display_samples_click_data_sample(
     _samples_reset_clicks_timestamp,
     _samples_temp_timestamp,
     _n_clicks,
-    start_date,
-    end_date,
     samples_temp_df_json,
 ) -> Any:
     """define what happens when the map on the demo page is clicked"""
     if clickData is None and samples_temp_df_json is None:
         raise PreventUpdate
     if ctx.triggered_id == "samples_map_graph":
-        return (
-            clickData["points"][0]["customdata"][0],
-            start_date,
-            end_date,
-        )
-    sample_df = update_date_column(
-        pd.read_json(io.StringIO(samples_temp_df_json), dtype={"Sample ID": str})
-    )
-    return (
-        "",
-        sample_df["date"].min(),
-        sample_df["date"].max(),
-    )
+        return clickData["points"][0]["customdata"][0]
+    return ""
 
 
 # update samples page reset clicks
