@@ -2,10 +2,9 @@
 """callbacks used for the species page of the TES app"""
 import io
 import logging
-from typing import Any
 
 import pandas as pd
-from dash import ctx
+from dash import ctx, no_update
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
 
@@ -15,6 +14,7 @@ from project.map import species_map
 from project.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
+    samples_df_from_json,
     update_a_samples_table,
     update_date_column,
 )
@@ -25,6 +25,39 @@ logger = logging.getLogger(__name__)
 # -------------------------------------------
 # 2. Callbacks
 # -------------------------------------------
+
+
+# update dates
+@cbmanager.callback(
+    Output("species_start_date", "data"),
+    Output("species_end_date", "data"),
+    Output("species_date_picker", "min_date_allowed"),
+    Output("species_date_picker", "max_date_allowed"),
+    # use demo reset filters here because it is in the same part as the date picker
+    Input("species_reset_filters", "n_clicks"),
+    Input("species_samples_filtered", "modified_timestamp"),
+    State("species_samples_filtered", "data"),
+)
+def initialise_demo_dates(_n_clicks, _samples_timestamp, samples_df_json):
+    """Initialise the data picker based on the samples data"""
+    if samples_df_json is None:
+        return no_update, no_update, no_update, no_update
+    df = samples_df_from_json(samples_df_json)
+    update_date_column(df)
+    start_date = df["date"].min()
+    end_date = df["date"].max()
+    return start_date, end_date, start_date, end_date
+
+
+@cbmanager.callback(
+    Output("species_date_picker", "start_date"),
+    Output("species_date_picker", "end_date"),
+    Input("species_start_date", "data"),
+    Input("species_end_date", "data"),
+)
+def update_dates(start_date, end_date):
+    """update the date picker from the stored data"""
+    return start_date, end_date
 
 
 # update the species page samples table
@@ -133,31 +166,6 @@ def hide_species_data(_timestamp, df_json):
     if df_json is None:
         return {"display": "none"}
     return {"display": "flex"}
-
-
-# update the species page filters
-@cbmanager.callback(
-    Output("species_date_picker", "start_date"),
-    Output("species_date_picker", "end_date"),
-    Input("species_reset_clicks", "modified_timestamp"),
-    Input("species_samples_filtered", "modified_timestamp"),
-    State("species_reset_clicks", "data"),
-    State("species_samples_filtered", "data"),
-    prevent_initial_call=True,
-)
-def display_species_samples(
-    _species_reset_clicks_timestamp,
-    _species_samples_filtered_timestamp,
-    _n_clicks,
-    samples_temp_df_json,
-) -> Any:
-    """define what happens when the map on the demo page is clicked"""
-    if samples_temp_df_json is None:
-        raise PreventUpdate
-    sample_df = update_date_column(
-        pd.read_json(io.StringIO(samples_temp_df_json), dtype={"Sample ID": str})
-    )
-    return sample_df["date"].min(), sample_df["date"].max()
 
 
 # update what species is selected on the species page species table

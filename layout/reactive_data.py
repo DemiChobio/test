@@ -62,5 +62,9 @@ rdata = html.Div(
         dcc.Store(id="species_reset_clicks", data=0),
         dcc.Store(id="demo_start_date", storage_type="local"),
         dcc.Store(id="demo_end_date", storage_type="local"),
+        dcc.Store(id="samples_start_date", storage_type="local"),
+        dcc.Store(id="samples_end_date", storage_type="local"),
+        dcc.Store(id="species_start_date", storage_type="local"),
+        dcc.Store(id="species_end_date", storage_type="local"),
     ]
 )
