@@ -18,6 +18,7 @@ from project.data import (
     write_user_samples,
     write_user_species,
 )
+from project.flavour import flavour
 from project.map import add_reads_to_samples, samples_map
 from project.samples import (
     parse_samples_contents,
@@ -28,7 +29,25 @@ from project.samples import (
 from project.species import parse_species_contents, update_species_data
 from scope.global_vars import data_path
 
-cbmanager = CallbackManager()
+# define a callback manager that doesn't attach to the app for pages that don't get
+# registered
+
+
+class NoAppCallbackManager(CallbackManager):
+    """a callback manager that doesn't attach to the app"""
+
+    def attach_to_app(self, app):
+        """! Attach all callbacks function to the app
+        Input: app dash.Dash() object
+        Output: None
+        """
+
+
+if flavour.show_samples:
+    cbmanager = CallbackManager()
+else:
+    cbmanager = NoAppCallbackManager()
+
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
