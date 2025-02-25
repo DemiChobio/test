@@ -58,7 +58,7 @@ spec:
                 secretKeyRef:
                   key: SECRET_KEY
                   name: tes-secrets
-          image: ghcr.io/smcmahon67/tes:0.26.8
+          image: ghcr.io/smcmahon67/tes:0.27.0
           name: tes
           ports:
             - containerPort: 8050
