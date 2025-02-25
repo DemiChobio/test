@@ -2,6 +2,7 @@
 
 import io
 import logging
+import math
 
 import pandas as pd
 import plotly.express as px
@@ -11,6 +12,7 @@ from project.samples import (
     add_reads_to_samples,
     cap_reads_and_add_log,
     different_species_in_sample,
+    max_reads,
 )
 from scope.global_vars import map_height
 
@@ -23,6 +25,19 @@ circle_min = 1
 circle_min_unique = 8
 circle_max = 50
 circle_diff = circle_max - circle_min
+max_reads_log = math.log10(max_reads)
+
+# define the circle sizes based on the number of reads
+circles = {
+    "<1": circle_min,
+    "1-9": 10,
+    "10-99": 20,
+    "100-999": 30,
+    "1000-9999": 40,
+    ">=10000": circle_max,
+}
+circle_buckets = [-0.1, 1, 9, 99, 999, 9999, max_reads]
+
 
 # define the categories and colours of map circles
 replica_categories = ["reads < replicas", "1-2", ">=3"]
@@ -121,7 +136,8 @@ def species_map(this_df_json, this_species_df_json, species_selected=None) -> Fi
         )
         this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
         if (
-            species_selected is not None and len(species_selected) > 0
+            species_selected is not None
+            and len(species_selected) > 0
             and "reads" in this_df.columns
             and this_df["reads"].max() > 0
         ):
@@ -134,7 +150,7 @@ def species_map(this_df_json, this_species_df_json, species_selected=None) -> Fi
             # add the average of the reads
             this_df = aggregate_replicas(this_df, [circle_col, circle_col_name])
             add_colour(this_df)
-            add_size(this_df, circle_col)
+            add_categorised_size(this_df, "reads")
             fig = px.scatter_mapbox(
                 this_df,
                 lat="Latitude",
@@ -190,7 +206,22 @@ def add_size(this_df, col):
             lambda x: (x - min_count) / diff * circle_diff + circle_min
         )
 
-    # if any location has minimal reads according set that to the minimum size
+    set_size_of_minimal_reads(this_df)
+
+
+def add_categorised_size(this_df, col):
+    """get the size column based on the given column. Scale to max_reads reads"""
+    # add a column for the category
+    this_df["size category"] = pd.cut(
+        this_df[col], circle_buckets, labels=circles.keys()
+    )
+    # add the size based on the category
+    this_df["size"] = this_df["size category"].map(lambda x: circles[x])
+    set_size_of_minimal_reads(this_df)
+
+
+def set_size_of_minimal_reads(this_df):
+    """if any location has minimal reads according set that to the minimum size"""
     this_df.loc[this_df["replicas"] == replica_categories[0], "size"] = circle_min
 
 

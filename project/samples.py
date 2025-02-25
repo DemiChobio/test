@@ -19,6 +19,8 @@ from project.functions import (
 
 logger = logging.getLogger(__name__)
 
+# define the maximum number of reads we expect
+max_reads = 100000
 
 def update_date_column(df: pd.DataFrame) -> pd.DataFrame:
     """While moving a dataframe around it is necessary to reset the type of the date
@@ -183,14 +185,14 @@ def add_reads_to_samples(samples_df_json, species_df_json, species_selected=None
 
 
 def cap_reads_and_add_log(this_samples_df):
-    """cap the reads to 100000 and add a log column"""
+    """cap the reads to max_reads and add a log column"""
     # we might have got here just after uploading data
     if "reads" not in this_samples_df.columns:
         return this_samples_df
 
     logger.debug("Capping reads and calculating log of reads")
-    # cap the reads to 100000
-    this_samples_df.loc[this_samples_df["reads"] > 100000, "reads"] = 100000
+    # cap the reads to max_reads
+    this_samples_df.loc[this_samples_df["reads"] > max_reads, "reads"] = max_reads
 
     # fill the log reads column with zeros
     this_samples_df["log reads"] = 0.0
