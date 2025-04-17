@@ -17,7 +17,7 @@ from project.data import (
     write_user_species,
 )
 from project.functions import check_columns
-from project.samples import check_samples_data, get_samples_df
+from project.samples import check_samples_data
 from project.species import check_species_data, get_species_df
 
 from .flask_app import app

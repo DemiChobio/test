@@ -101,7 +101,7 @@ def update_a_samples_table(df_json, site_name, start_date, end_date):
     """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
-    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str})
+    df = samples_df_from_json(df_json)
 
     # add the date column
     df = update_date_column(df)
@@ -119,10 +119,17 @@ def update_a_samples_table(df_json, site_name, start_date, end_date):
 
     return columns_from_df(df), records_from_df(df)
 
+def samples_df_from_json(df_json):
+    """read a samples data frame from json data"""
+    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str})
+    return df
+
 
 def different_species_in_sample(sample, df):
     """given a species data frame and a location return the number of different
     species there"""
+    if sample not in df.columns:
+        return 0
     return len(df[pd.to_numeric(df[sample], errors="coerce").fillna(0).gt(0)])
 
 

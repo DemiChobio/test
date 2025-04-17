@@ -15,8 +15,9 @@ requirements.txt:
 	pip freeze > $@
 
 .PHONY: build
-build:
+build .built: .bumpversion.cfg Makefile
 	$(DOCKER_COMPOSE) build
+	touch .built
 
 .PHONY: up
 up:
@@ -31,7 +32,7 @@ selenium-down:
 	$(DOCKER_COMPOSE) selenium down
 
 .PHONY: test
-test:
+test .tested: .built
 	for flavour in "$(BASE)" "$(PEEL)"; do \
 		$(DOCKER_COMPOSE) $$flavour down; \
 		$(DOCKER_COMPOSE) $$flavour up -d; \
@@ -39,10 +40,13 @@ test:
 		$(DOCKER_COMPOSE) $$flavour exec tes uv run pytest --remote-url \
 			http://selenium:4444; \
 	done
+	$(DOCKER_COMPOSE) down
+	touch .tested
 
-PHONY: push
-push:
+.PHONY: push
+push .pushed: .tested
 	$(DOCKER_COMPOSE) push tes
+	touch .pushed
 
 .PHONY: prod
 prod:
@@ -67,17 +71,19 @@ logs:
 
 # deploy to kubernetes. Note that this requires kubectl to be configured.
 .PHONY: deploy
-deploy:
+deploy .dev_deployed: .pushed
 	kubectl apply -k kubernetes/base
+	touch .dev_deployed
 
 .PHONY: deploy-test
-deploy-test:
+deploy-test .test_deployed: .dev_deployed
 	kubectl apply -k kubernetes/overlays/test
+	touch .test_deployed
 
 .PHONY: deploy-prod
-deploy-prod:
+deploy-prod: .test_deployed
 	kubectl apply -k kubernetes/overlays/prod
 
 .PHONY: deploy-peel
-deploy-peel:
+deploy-peel: .test_deployed
 	kubectl apply -k kubernetes/overlays/tes-peel
