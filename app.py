@@ -1,5 +1,5 @@
 ##
-# @mainpage CSIRO branded Dash Application
+# @mainpage Total Environment Surveillance
 #
 # @section app_description Description
 # A dashboard web-application.
