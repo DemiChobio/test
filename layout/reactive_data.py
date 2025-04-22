@@ -10,9 +10,7 @@
 # @section reac_object Data stored
 # - Login data stores
 # - Global data stores
-#   - Platforms id (retrieved by senaps_reqs.request_platform_ids \endlink)
 #   - Deployment Location
-#   - Metadata (senaps_reqs.request_meta_data \endlink)
 # - Filtered data stores
 # - Current reactive values (from dropdown and click events)
 # - Recorded current platform/location change (triggers data update)

@@ -12,7 +12,7 @@
 # - dash_bootstrap_components
 #
 # @subsection lay_bd_imports_local Local imports
-# - \link scope.global_vars \endlink
+# - \link global_vars.py global_vars \endlink
 #
 # @section lay_bd_defs Body definitions
 # Definitions for the body contents.
@@ -20,7 +20,7 @@
 # @subsection lay_bd_body Body content
 # Framework body contents.
 #
-# @section lay_home_author Author(s)
+# @section lay_bd_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
 # - Date: 16/08/2021
 # - Last updated by: Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
@@ -39,7 +39,6 @@ import dash_bootstrap_components as dbc
 from dash import html
 
 # 1.2. Local imports --------------------------
-# from utils import plotly_figs as pf
 from scope import global_vars as gv
 
 # ---------------------------------------------

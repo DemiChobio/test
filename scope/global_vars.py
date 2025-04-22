@@ -3,7 +3,7 @@
 # @brief Global Variables
 # These global variables are static variables that are used throughout the scope of the framework.
 # @section gv_seanps Senaps
-# @section lay_frm_author Author(s)
+# @section gv_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
 # - Date: 25/02/2024
 # - Last updated by: Louise Ord

@@ -16,23 +16,26 @@
 # - dash, dash.dcc, dash.Dash, dash.html, dash.Input, dash.Output,
 #   dash.clientside_callback
 # - dash_bootstrap_components
-# @subsection
-# app_dep_loc Local imports
+# @subsection app_dep_loc Local imports
 # - scope \link global_vars \endlink
 #
 # @section app_environment App environment The following sections defines the style,
-# layout and callbacks of the the Dash application @subsection app_env_css External CSS
-# stylesheets @subsection app_env_java External JavaScript files
-# @subsection app_dash Dash
-# application @subsection app_callback Attach callbacks to app Callback function
-# definitions are separated into files associated with their purpose. Callbacks class
-# (\link callbacks.py \endlink) mimics the Dash callbacks decorators but it can be created
-# independently of and then attached to the app object. The code in this section makes
-# sure that the app uses all defined callbacks. All the callbacks for each page are
-# attached to the app(see \link callbacks.py \endlink)
+# layout and callbacks of the the Dash application
+# @subsection app_env_css External CSS stylesheets
+# @subsection app_env_java External JavaScript files
+# @subsection app_dash Dash application
+
+# @subsection app_callback Attach callbacks to app Callback function definitions are
+# separated into files associated with their purpose. Callbacks class (\link
+# callbacks::callback_manager::Callback \endlink) mimics the Dash callbacks decorators but
+# it can be created independently of and then attached to the app object. The code in this
+# section makes sure that the app uses all defined callbacks. All the callbacks for each
+# page are attached to the app(see \link callbacks.py \endlink)
 # - callbacks:
 #   - \link navbar_callbacks \endlink
-#   - \link plotly_callback \endlink @subsection app_lay Import app layout As with the
+#   - \link plotly_callback \endlink
+
+# @subsection app_lay Import app layout As with the
 # callbacks, layout components are saved in different files. The code in this section
 # combines these layouts to define the final app layout.
 # - layout:

@@ -1,7 +1,7 @@
-# TES
+# TES Application
 Total Environment Surveillance
 
-This uses a [[README Dash Framework|dash framework]].
+This uses a [dash framework](README_Dash_Framework.md).
 
 ## Important Disclaimer
 
@@ -57,7 +57,7 @@ The application is set to run in a [Docker](https://www.docker.com/) container a
 deployed on [Kubernetes](https://kubernetes.io/).
 
 You can run the application without Docker and Kubernetes from Python by setting the
-`DEBUG` environment variable. see [[#settings]]
+`DEBUG` environment variable. see [settings](#settings)
 
 ### On Mac or Linux
 
@@ -80,7 +80,7 @@ set DEBUG=true
 uv run python app.py
 ```
 
-## settings
+## settings {#settings}
 Settings for the app can be in environment variables or a `settings.ini` file. To update
 the settings either set an environment variable, put the settings in a `.env` file or copy
 the `settings_example.ini` file to `settings.ini` and edit that.

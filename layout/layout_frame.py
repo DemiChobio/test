@@ -10,8 +10,7 @@
 # - dash-bootstrap-components 0.3.0 or later
 # - dash_mantine_components
 # @subsection lay_frm_imports Local imports
-# - \link home.py \endlink
-# - \link example_page.py \endlink
+# - \link global_vars.py global_vars \endlink
 #
 # @section lay_frm_defs Page layout definitions
 # @subsection lay_frm_defs_s Python imports
