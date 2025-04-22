@@ -1,46 +1,47 @@
-##
-# @mainpage Total Environment Surveillance
+## @mainpage Total Environment Surveillance
 #
-# @section app_description Description
-# A dashboard web-application.
+# @section app_description Description The Total Environment Surveillance (TES) project,
+# distinct from the Applied Genomics Initiative (AGI), delivers a high-throughput genomic
+# assessment and diagnostics platform for routine biosecurity, environmental, and
+# agricultural samples, enhancing CSIRO's methodology to process hundreds of samples
+# rapidly with automated analytics and multi-species screening capabilities. It integrates
+# sequencing and assembly of unavailable genomes into an expanding modular database,
+# develops a retrospective evaluation module for enhanced risk assessment, and creates
+# compliance dossiers to ensure regulatory adherence.
 #
-##
-# @file app.py
-# @brief CSIRO branded web application definition
+## @file app.py @brief Total Environment Surveillance
 #
 # @section app_dependencies Libraries/Modules
 # @subsection app_dep_ Plotly dash imports
-# - dash, dash.dcc, dash.Dash, dash.html
+# - dash, dash.dcc, dash.Dash, dash.html, dash.Input, dash.Output,
+#   dash.clientside_callback
 # - dash_bootstrap_components
-# @subsection app_dep_loc Local imports
+# @subsection
+# app_dep_loc Local imports
 # - scope \link global_vars \endlink
 #
-# @section app_environment App environment
-# The following sections defines the style, layout and callbacks of the
-# the Dash application
-# @subsection app_env_css External CSS stylesheets
-# @subsection app_env_java External JavaScript files
-# @subsection app_dash Dash application
-# @subsection app_callback Attach callbacks to app
-# Callback function definitions are separated into files associated with their purpose.
-# Callbacks class (\link callbacks.py \endlink) mimics the Dash callbacks decorators
-# but it can be created independently of and then attached to the app object.
-# The code in this section makes sure that the app uses all defined callbacks.
-# All the callbacks for each page are attached to the app(see \link callbacks.py \endlink)
+# @section app_environment App environment The following sections defines the style,
+# layout and callbacks of the the Dash application @subsection app_env_css External CSS
+# stylesheets @subsection app_env_java External JavaScript files
+# @subsection app_dash Dash
+# application @subsection app_callback Attach callbacks to app Callback function
+# definitions are separated into files associated with their purpose. Callbacks class
+# (\link callbacks.py \endlink) mimics the Dash callbacks decorators but it can be created
+# independently of and then attached to the app object. The code in this section makes
+# sure that the app uses all defined callbacks. All the callbacks for each page are
+# attached to the app(see \link callbacks.py \endlink)
 # - callbacks:
 #   - \link navbar_callbacks \endlink
-#   - \link plotly_callback \endlink
-# @subsection app_lay Import app layout
-# As with the callbacks, layout components are saved in different files.
-# The code in this section combines these layouts to define the final app layout.
+#   - \link plotly_callback \endlink @subsection app_lay Import app layout As with the
+# callbacks, layout components are saved in different files. The code in this section
+# combines these layouts to define the final app layout.
 # - layout:
 #   - \link layout_frame \endlink
 #   - \link body \endlink
 #   - \link sidebar \endlink
 #   - \link layout_reactive_data \endlink
 #
-# @section app_connect Server connection
-# Connect to the local or remote server.
+# @section app_connect Server connection Connect to the local or remote server.
 #
 # @section app_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
@@ -67,6 +68,9 @@ from dash import ClientsideFunction, Dash, Input, Output, clientside_callback, d
 # set the flavour
 from project.flavour import set_flavour
 
+# 1.2. Local imports -------------------------
+from scope import global_vars as gv
+
 set_flavour()
 
 # pylint: disable=unused-import
@@ -75,9 +79,6 @@ from layout import reactive_data as rd
 from project.flask_app import app as flask_app
 from project.flask_app import require_login
 from project.server import get_debug, get_host, get_port
-
-# 1.2. Local imports -------------------------
-from scope import global_vars as gv
 
 # set up logging. The log level should be changed when going to production.
 # use reduced logging for a particular logger

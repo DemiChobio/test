@@ -87,3 +87,7 @@ deploy-prod: .test_deployed
 .PHONY: deploy-peel
 deploy-peel: .test_deployed
 	kubectl apply -k kubernetes/overlays/tes-peel
+
+.PHONY: docs
+docs: doxygen.conf
+	doxygen doxygen.conf

@@ -51,3 +51,4 @@ layout/tes_layout.py
 .test_deployed
 .gitignore
 .tested
+.ipython
