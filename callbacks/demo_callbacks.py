@@ -1,5 +1,19 @@
+"""! @brief callbacks used for the demo page of the TES app
+@file demo_callbacks.py
+@section libs Libraries/Modules
+- logging
+- typing
+- dash
+- dash.dependencies
+- dash.exceptions (link)
+- @link callback_manager.py callbacks.callback_manager @endlink
+- @link map.py project.map @endlink
+- @link samples.py project.samples @endlink
+- @link species.py project.species @endlink
+@section authors Author(s)
+- Created by Steve McMahon on 22/04/2025 .
+"""
 # pylint: disable=no-member
-"""callbacks used for the demo page of the TES app"""
 import logging
 from typing import Any
 
@@ -37,8 +51,17 @@ logger.setLevel(logging.DEBUG)
     Input("demo_samples", "modified_timestamp"),
     State("demo_samples", "data"),
 )
-def initialise_demo_dates(_n_clicks, _samples_timestamp, samples_df_json):
-    """Initialise the data picker based on the demo samples data"""
+def initialise_demo_dates(
+    _n_clicks: int, _samples_timestamp: str, samples_df_json: str
+):
+    """!
+    @brief Initialise the data picker based on the demo samples data
+
+    Parameters:
+        @param _n_clicks => click counter of the reset filter button
+        @param _samples_timestamp => timestamp of the samples table on the demo page
+        @param samples_df_json: the samples table on the demo page
+    """
     df = samples_df_from_json(samples_df_json)
     update_date_column(df)
     start_date = df["date"].min()
@@ -52,8 +75,15 @@ def initialise_demo_dates(_n_clicks, _samples_timestamp, samples_df_json):
     Input("demo_start_date", "data"),
     Input("demo_end_date", "data"),
 )
-def update_dates(start_date, end_date):
-    """update the date picker from the stored data"""
+def update_dates(start_date:str , end_date: str):
+    """!
+    @brief update the date picker from the stored data
+
+    Parameters :
+        @param start_date => date to start filtering data from
+        @param end_date => date to end filtering data to
+
+    """
     return start_date, end_date
 
 
@@ -69,14 +99,19 @@ def update_dates(start_date, end_date):
     State("demo_site_selected", "data"),
 )
 def update_demo_samples_table(
-    start_date,
-    end_date,
-    _Locations_timestamp,
-    _samples_selected_timestamp,
-    df_json,
-    site_name,
+    start_date: str,
+    end_date: str,
+    _Locations_timestamp: str,
+    _samples_selected_timestamp: str,
+    df_json: str,
+    site_name: str,
 ):
-    """define what happens when the demo samples data is changed"""
+    """!
+    @brief define what happens when the demo samples data is changed
+
+    Parameters:
+        @param start_date => 
+"""
     return update_a_samples_table(df_json, site_name, start_date, end_date)
 
 
@@ -99,7 +134,18 @@ def update_demo_map_graph(
     df_species_json,
     _reset_clicks,
 ):
-    """define what happens to the demo map when the demo samples data is changed"""
+    """!
+    @brief define what happens to the demo map when the demo samples data is changed
+
+    Parameters :
+        @param _samples_timestamp => [description]
+        @param _species_timestamp => [description]
+        @param _reset_clicks_timestamp => [description]
+        @param df_samples_json => [description]
+        @param df_species_json => [description]
+        @param _reset_clicks => [description]
+
+    """
     df_samples_with_reads = add_reads_to_samples(df_samples_json, df_species_json)
     return samples_map(df_samples_with_reads, df_species_json)
 
@@ -136,7 +182,17 @@ def update_demo_species_data(
     prevent_initial_call=True,
 )
 def display_demo_click_data_sample(clickData, _timestamp, n_clicks) -> Any:
-    """define what happens when the map on the demo page is clicked"""
+    """!
+    @brief define what happens when the map on the demo page is clicked
+
+    Parameters :
+        @param clickData => [description]
+        @param _timestamp => [description]
+        @param n_clicks => [description]
+    Returns :
+        @return Any => [description]
+
+    """
     logger.debug("demo reset clicks %s", n_clicks)
     logger.debug("click data %s", clickData)
     if ctx.triggered_id == "demo_map_graph":
@@ -160,7 +216,15 @@ def demo_reset_pressed(n_clicks):
     prevent_initial_call=True,
 )
 def download_samples_pressed(n_clicks) -> Any:
-    """download the demo data into an Excel workbook"""
+    """!
+    @brief download the demo data into an Excel workbook
+
+    Parameters :
+        @param n_clicks => [description]
+    Returns :
+        @return Any => [description]
+
+    """
     if n_clicks == 0:
         raise PreventUpdate
     df = get_samples_df().drop("date", axis=1)

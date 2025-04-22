@@ -90,4 +90,4 @@ deploy-peel: .test_deployed
 
 .PHONY: docs
 docs: Doxyfile
-	doxygen $<
+	doxygen -q $<

@@ -25,7 +25,7 @@ The following dependencies are required.
 - [python >= 3.12](https://www.python.org/downloads/)
 - [uv](https://docs.astral.sh/uv/getting -started/installation/)
 
-### clone the repository
+### Clone the repository
 
 On Windows 
 ```bash
@@ -38,20 +38,20 @@ For convenience if you set up ssh keys with bitbucket you could instead use ...
 git clone ssh://git@bitbucket.csiro.au:7999/appliedgenomicsinitiative/tes.git
 ```
 
-### set up the environment
+### Set up the environment
 
 ```bash
 cd tes
 uv sync
 ```
 
-## adding packages
+## Adding packages
 
 ```bash
 uv add package
 ```
 
-## run the application in DEBUG mode
+## Run the application in DEBUG mode
 
 The application is set to run in a [Docker](https://www.docker.com/) container and
 deployed on [Kubernetes](https://kubernetes.io/).
@@ -66,21 +66,21 @@ export DEBUG=true
 uv run python app.py
 ```
 
-### in Powershell on Windows
+### In Powershell on Windows
 
 ```
 $env:DEBUG = "true"
 uv run python app.py
 ```
 
-### in command prompt on Windows
+### In command prompt on Windows
 
 ```
 set DEBUG=true
 uv run python app.py
 ```
 
-## settings {#settings}
+## Settings {#settings}
 Settings for the app can be in environment variables or a `settings.ini` file. To update
 the settings either set an environment variable, put the settings in a `.env` file or copy
 the `settings_example.ini` file to `settings.ini` and edit that.

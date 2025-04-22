@@ -294,5 +294,7 @@
     "todo-tree.general.debug": false,
     "sqlite.logLevel": "DEBUG",
     "debugpy.debugJustMyCode": false,
-    "peacock.remoteColor": "#70529b"
+    "peacock.remoteColor": "#70529b",
+    "autodoxygen.language": "english",
+    "autodoxygen.author": "Steve McMahon"
 }
