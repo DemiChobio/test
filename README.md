@@ -141,7 +141,12 @@ kubectl get all
 
 This is needed to push new container images ready to be deployed.
 
-*this step needs to be updated with the right repository*
+*This step needs to be updated with the right repository. The repository used during
+development is now not available. The image address in the files
+- `kubernetes/base/tes-deployment.yaml`
+- `docker-compose.yml`
+- `docker-compose-prod.yml`
+needs to be updated.*
 
 ```bash
 docker login <repository address>
