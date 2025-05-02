@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.DEBUG)
 
 
-def columns_from_df(this_df: pd.DataFrame) -> List[str]:
+def columns_from_df(this_df: pd.DataFrame) -> List[dict[str, str]]:
     """generate a list of given data frame"""
     return [{"name": i, "id": i} for i in this_df.columns]
 
@@ -23,7 +23,9 @@ def records_from_df(this_df: pd.DataFrame) -> List[dict[Any, Any]]:
     return this_df.to_dict("records")
 
 
-def get_sample_columns(this_species_df, this_samples_df):
+def get_sample_columns(
+    this_species_df: pd.DataFrame, this_samples_df: pd.DataFrame
+) -> List[str]:
     """get the columns from a species table which are the samples"""
     return list(set(this_species_df.columns) & set(this_samples_df["Sample ID"]))
 

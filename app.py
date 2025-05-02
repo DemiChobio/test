@@ -62,6 +62,7 @@
 # Note that the locally defined layout and callbacks are defined after the page registry is declared
 import logging
 from logging.config import dictConfig
+from typing import List
 
 import dash_bootstrap_components as dbc
 
@@ -111,7 +112,7 @@ logging.getLogger("werkzeug").setLevel(logging.WARNING)
 # 2. App environment
 # -------------------------------------------
 # 2.1 External stylesheet
-external_stylesheets = [
+external_stylesheets: List[str] = [
     dbc.themes.BOOTSTRAP,
     "https://fonts.googleapis.com/css?family=Open+Sans",
     "https://fonts.googleapis.com/css?family=Montserrat",
@@ -119,7 +120,7 @@ external_stylesheets = [
 ]
 
 # 2.2. External JavaScript files ------------
-external_scripts = [
+external_scripts: List[str] = [
     "https://code.jquery.com/jquery-3.4.1.min.js",
     "https://www.csiro.au/themes/default/js/csirotab.min.js",
 ]
@@ -130,8 +131,8 @@ app = Dash(
     # __package__,
     __name__,
     use_pages=True,
-    external_stylesheets=external_stylesheets,
-    external_scripts=external_scripts,
+    external_stylesheets=external_stylesheets, # type: ignore
+    external_scripts=external_scripts, # type: ignore
     suppress_callback_exceptions=True,
     prevent_initial_callbacks=False,
     title=gv.APP_NAME,

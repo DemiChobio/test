@@ -263,6 +263,7 @@
         "traceorder",
         "typehint",
         "UNDOC",
+        "ungrouped",
         "unindexed",
         "urandom",
         "usepackage",
@@ -296,5 +297,11 @@
     "debugpy.debugJustMyCode": false,
     "peacock.remoteColor": "#70529b",
     "autodoxygen.language": "english",
-    "autodoxygen.author": "Steve McMahon"
+    "autodoxygen.author": "Steve McMahon",
+    "python.analysis.exclude": [
+        "**/.venv",
+        "**/.vscode",
+        "~/.vscode"
+    ],
+    "python.analysis.diagnosticMode": "openFilesOnly"
 }

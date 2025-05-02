@@ -4,11 +4,11 @@ import io
 import logging
 import math
 from datetime import datetime as dt
+from typing import Any, Dict, List, Tuple, Union
 from xml.etree.ElementTree import ParseError
 
 import pandas as pd
 
-from scope.global_vars import data_path, samples_columns, samples_csv, samples_df
 from project.data import read_with_comments
 from project.functions import (
     columns_from_df,
@@ -16,6 +16,7 @@ from project.functions import (
     parse_contents,
     records_from_df,
 )
+from scope.global_vars import data_path, samples_columns, samples_csv, samples_df
 
 logger = logging.getLogger(__name__)
 
@@ -97,11 +98,13 @@ def parse_samples_contents(contents, filename):
     return df_upload
 
 
-def update_a_samples_table(df_json, site_name, start_date, end_date):
+def update_a_samples_table(
+    df_json: str, site_name: str, start_date: str, end_date: str
+) -> Tuple[List[Dict[str, str]], List[Dict[Any, Any]]]:
     """define what happens when the samples data is changed"""
     if df_json is None:
         return [], []
-    df = samples_df_from_json(df_json)
+    df: pd.DataFrame = samples_df_from_json(df_json)
 
     # add the date column
     df = update_date_column(df)
@@ -119,6 +122,7 @@ def update_a_samples_table(df_json, site_name, start_date, end_date):
 
     return columns_from_df(df), records_from_df(df)
 
+
 def samples_df_from_json(df_json):
     """read a samples data frame from json data"""
     df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str})
@@ -133,7 +137,11 @@ def different_species_in_sample(sample, df):
     return len(df[pd.to_numeric(df[sample], errors="coerce").fillna(0).gt(0)])
 
 
-def add_reads_to_samples(samples_df_json, species_df_json, species_selected=None):
+def add_reads_to_samples(
+    samples_df_json: str,
+    species_df_json: str,
+    species_selected: Union[List[str], None] = None,
+) -> str:
     """add a reads column to the samples table"""
     if samples_df_json is None:
         return None

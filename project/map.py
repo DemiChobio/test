@@ -57,7 +57,7 @@ def samples_only_map(this_df_json):
     return fig
 
 
-def samples_map(this_df_json, this_species_df_json, selectable=True) -> Figure:
+def samples_map(this_df_json: str, this_species_df_json: str, selectable=True) -> Figure:
     """generate a map figure from samples and species data"""
 
     fig = default_map_shown(this_df_json, this_species_df_json)
@@ -171,14 +171,14 @@ def species_map(this_df_json, this_species_df_json, species_selected=None) -> Fi
     return fig
 
 
-def add_species_count(this_df, this_species_df):
+def add_species_count(this_df: pd.DataFrame, this_species_df: pd.DataFrame):
     """determine the species count"""
     this_df["Species count"] = this_df["Sample ID"].map(
         lambda x: different_species_in_sample(x, this_species_df)
     )
 
 
-def add_size(this_df, col):
+def add_size(this_df: pd.DataFrame, col: str):
     """get the size column based on the given column"""
     min_count = this_df[col].min()
     max_count = this_df[col].max()
@@ -211,7 +211,7 @@ def aggregate_replicas(this_df, cols):
     return df1
 
 
-def add_colour(this_df):
+def add_colour(this_df: pd.DataFrame):
     """add a colour column based on the number of replicas"""
     # set a default
     mask = this_df["reads"] < this_df["_replicas"]

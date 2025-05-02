@@ -2,10 +2,10 @@
 
 import io
 import logging
+from typing import Any, Dict, List, Tuple
 
 import pandas as pd
 
-from scope.global_vars import data_path, species_columns, species_csv, species_df
 from project.data import read_with_comments
 from project.functions import (
     columns_from_df,
@@ -13,6 +13,7 @@ from project.functions import (
     parse_contents,
     records_from_df,
 )
+from scope.global_vars import data_path, species_columns, species_csv, species_df
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +52,9 @@ def parse_species_contents(contents, filename, samples_df_json):
     return df_upload
 
 
-def update_species_data(species_df_json, site_name, samples_df_json):
+def update_species_data(
+    species_df_json: str, site_name: str, samples_df_json: str
+) -> Tuple[List[Dict[str, str]], List[Dict[Any, Any]]]:
     """define what happens when the demo species data is changed"""
     if species_df_json is None:
         return [], []

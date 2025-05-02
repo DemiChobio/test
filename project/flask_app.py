@@ -62,6 +62,6 @@ def require_login(dash_app):
     if flavour.using_authentication:
         for view_func in dash_app.server.view_functions:
             if view_func.startswith(dash_app.config["url_base_pathname"]):
-                dash_app.server.view_functions[view_func] = oidc.require_login(
+                dash_app.server.view_functions[view_func] = oidc.require_login( # type: ignore
                     dash_app.server.view_functions[view_func]
                 )

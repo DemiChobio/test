@@ -3,6 +3,7 @@
 import logging
 from io import StringIO
 from pathlib import Path
+from typing import Any, Union
 
 import pandas as pd
 from dash import no_update
@@ -54,7 +55,7 @@ def get_user_samples():
     return pd.read_sql_table("samples", get_db_string(db_path)).to_json()
 
 
-def get_user_species() -> pd.DataFrame:
+def get_user_species() -> Union[pd.DataFrame, Any]:
     """get user species data from a database if it exists"""
     db_path = get_user_db_path()
     engine = create_engine(get_db_string(db_path))
