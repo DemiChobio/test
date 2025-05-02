@@ -44,7 +44,7 @@
 # @section callback_author Author(s)
 # - Magda Guglielmo (IMT, Eveleigh) <magda.guglielmo@csiro.au>
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
-# - McMahon, Steve (He / Him) (IM&T, Black Mountain) <Steve.Mcmahon@csiro.au>
+# - Steve McMahon (IMT, Black Mountain) <Steve.Mcmahon@csiro.au>
 # - Based on: <a
 #   href="https://stackoverflow.com/questions/62102453/how-to-define-callbacks-in-separate-files-plotly-dash">
 #   Source Code Reference </a>

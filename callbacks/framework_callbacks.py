@@ -37,9 +37,10 @@
 #
 # @section framework_callback_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
+# - Steve McMahon (IMT, Black Mountain) <Steve.Mcmahon@csiro.au>
 # - Date: 16/08/2021
-# - Last updated by: Louise Ord
-# - Last update date: 17/07/2024
+# - Last updated by: Steve McMahon
+# - Last update date: 2025-05-02
 #
 # Copyright (c) 2021 CSIRO
 
@@ -135,7 +136,7 @@ def display_body(curr_path):
     """
 
     sb_unique = list(np.unique(list(filter(("Missing").__ne__, sb.sidebar_index))))
-    sb_style = np.repeat({"display": "none"}, len(sb_unique)).tolist()
+    sb_style = np.repeat({"display": "none"}, len(sb_unique)).tolist() # type: ignore
 
     i = 0
     toggle_style = {"display": "none"}

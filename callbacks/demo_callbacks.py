@@ -5,7 +5,7 @@
 - typing
 - dash
 - dash.dependencies
-- dash.exceptions (link)
+- dash.exceptions
 - @link callback_manager.py callbacks.callback_manager @endlink
 - @link map.py project.map @endlink
 - @link samples.py project.samples @endlink
@@ -13,13 +13,15 @@
 @section authors Author(s)
 - Created by Steve McMahon on 22/04/2025 .
 """
+
 # pylint: disable=no-member
 import logging
-from typing import Any
+from typing import Any, Dict, List, Tuple
 
 from dash import ctx, dcc
 from dash.dependencies import Input, Output, State
 from dash.exceptions import PreventUpdate
+from plotly.graph_objs._figure import Figure
 
 from callbacks.callback_manager import CallbackManager
 from project.map import samples_map
@@ -53,19 +55,25 @@ logger.setLevel(logging.DEBUG)
 )
 def initialise_demo_dates(
     _n_clicks: int, _samples_timestamp: str, samples_df_json: str
-):
+) -> Tuple[str, str, str, str]:
     """!
-    @brief Initialise the data picker based on the demo samples data
+    @brief Initialise the date picker based on the demo samples data
 
     Parameters:
-        @param _n_clicks => click counter of the reset filter button
+        @param _n_clicks => click counter of the reset filter button (not used in code)
         @param _samples_timestamp => timestamp of the samples table on the demo page
-        @param samples_df_json: the samples table on the demo page
+                                    (not used in code)
+        @param samples_df_json => the samples table on the demo page
+    Returns:
+        @return demo_start_date => a store of the date picker start date
+        @return demo_end_date => a store of the date picker end date
+        @return min_date_allowed => the minimum date allowed for the date picker
+        @return max_date_allowed => the maximum date allowed for the date picker
     """
     df = samples_df_from_json(samples_df_json)
     update_date_column(df)
-    start_date = df["date"].min()
-    end_date = df["date"].max()
+    start_date: str = df["date"].min()
+    end_date: str = df["date"].max()
     return start_date, end_date, start_date, end_date
 
 
@@ -75,14 +83,16 @@ def initialise_demo_dates(
     Input("demo_start_date", "data"),
     Input("demo_end_date", "data"),
 )
-def update_dates(start_date:str , end_date: str):
+def update_dates(start_date: str, end_date: str) -> Tuple[str, str]:
     """!
     @brief update the date picker from the stored data
 
     Parameters :
         @param start_date => date to start filtering data from
         @param end_date => date to end filtering data to
-
+    Returns:
+        @return start_date => the start date of the date picker
+        @return end_date => the end date of the date picker
     """
     return start_date, end_date
 
@@ -101,18 +111,28 @@ def update_dates(start_date:str , end_date: str):
 def update_demo_samples_table(
     start_date: str,
     end_date: str,
-    _Locations_timestamp: str,
-    _samples_selected_timestamp: str,
-    df_json: str,
+    _samples_timestamp: str,
+    _site_selected_timestamp: str,
+    samples_df_json: str,
     site_name: str,
-):
+) -> Tuple[List[Dict[str, str]], List[Dict[Any, Any]]]:
     """!
     @brief define what happens when the demo samples data is changed
 
     Parameters:
-        @param start_date => 
-"""
-    return update_a_samples_table(df_json, site_name, start_date, end_date)
+        @param start_date => date to start filtering data from
+        @param end_date => date to end filtering data to
+        @param _samples_timestamp => timestamp of the samples table on the demo page
+                                    (not used in code)
+        @param _site_selected_timestamp => the modified timestamp of the site selected
+                                    (not used in code)
+        @param samples_df_json => the samples table on the demo page
+        @param site_name => the site selected from the map
+    Returns:
+        @return columns => the columns of the onscreen samples table
+        @return data => the data of the onscreen samples table
+    """
+    return update_a_samples_table(samples_df_json, site_name, start_date, end_date)
 
 
 # update demo map
@@ -127,27 +147,31 @@ def update_demo_samples_table(
     State("demo_reset_clicks", "data"),
 )
 def update_demo_map_graph(
-    _samples_timestamp,
-    _species_timestamp,
-    _reset_clicks_timestamp,
-    df_samples_json,
-    df_species_json,
-    _reset_clicks,
-):
+    _samples_timestamp: str,
+    _species_timestamp: str,
+    _reset_clicks_timestamp: str,
+    samples_df_json: str,
+    species_df_json: str,
+    _reset_clicks: int,
+) -> Figure:
     """!
     @brief define what happens to the demo map when the demo samples data is changed
 
     Parameters :
-        @param _samples_timestamp => [description]
-        @param _species_timestamp => [description]
-        @param _reset_clicks_timestamp => [description]
-        @param df_samples_json => [description]
-        @param df_species_json => [description]
-        @param _reset_clicks => [description]
-
+        @param _samples_timestamp => the modified timestamp of the samples table on the
+                                    demo page (not used in code)
+        @param _species_timestamp => the modified timestamp of the species table on the
+                                    demo page (not used in code)
+        @param _reset_clicks_timestamp => the modified timestamp the reset clicks counter
+                                    on the demo page (not used in code)
+        @param samples_df_json => the samples table on the demo page
+        @param species_df_json => the species table on the demo page
+        @param _reset_clicks => the reset clicks counter on the demo page (not used in code)
+    Returns:
+        @return figure => the demo screen map
     """
-    df_samples_with_reads = add_reads_to_samples(df_samples_json, df_species_json)
-    return samples_map(df_samples_with_reads, df_species_json)
+    df_samples_with_reads = add_reads_to_samples(samples_df_json, species_df_json)
+    return samples_map(df_samples_with_reads, species_df_json)
 
 
 # update the demo species table
@@ -162,14 +186,30 @@ def update_demo_map_graph(
     State("demo_samples", "data"),
 )
 def update_demo_species_data(
-    _species_timestamp,
-    _site_selected_timestamp,
-    _samples_timestamp,
-    species_df_json,
-    site_name,
-    samples_df_json,
-):
-    """define what happens when the demo species data is changed"""
+    _species_timestamp: str,
+    _site_selected_timestamp: str,
+    _samples_timestamp: str,
+    species_df_json: str,
+    site_name: str,
+    samples_df_json: str,
+) -> Tuple[List[Dict[str, str]], List[Dict[Any, Any]]]:
+    """!
+    @brief update the demo page species table when the demo species data is changed
+
+    Parameters:
+        @param _species_timestamp => the modified timestamp of the species table on the
+                                    demo page (not used in code)
+        @param _site_selected_timestamp => the modified timestamp of the site selected
+                                    (not used in code)
+        @param _samples_timestamp => the modified timestamp of the samples table on the
+                                    demo page (not used in code)
+        @param species_df_json => the species table on the demo page
+        @param site_name => the site selected from the map
+        @param samples_df_json => the samples table on the demo page
+    Returns:
+        @return columns => the columns of the onscreen species table
+        @return data => the data of the onscreen species table
+    """
     return update_species_data(species_df_json, site_name, samples_df_json)
 
 
@@ -181,17 +221,16 @@ def update_demo_species_data(
     State("demo_reset_clicks", "data"),
     prevent_initial_call=True,
 )
-def display_demo_click_data_sample(clickData, _timestamp, n_clicks) -> Any:
+def display_demo_click_data_sample(clickData, _timestamp, n_clicks) -> str:
     """!
     @brief define what happens when the map on the demo page is clicked
 
     Parameters :
-        @param clickData => [description]
-        @param _timestamp => [description]
-        @param n_clicks => [description]
+        @param clickData => a data dictionary with information about a click on the map
+        @param _timestamp => the modified timestamp of the reset clicks data store
+        @param n_clicks => the number of reset clicks
     Returns :
-        @return Any => [description]
-
+        @return data => the name of the site selected on the map
     """
     logger.debug("demo reset clicks %s", n_clicks)
     logger.debug("click data %s", clickData)
@@ -204,8 +243,15 @@ def display_demo_click_data_sample(clickData, _timestamp, n_clicks) -> Any:
 @cbmanager.callback(
     Output("demo_reset_clicks", "data"), Input("demo_reset_filters", "n_clicks")
 )
-def demo_reset_pressed(n_clicks):
-    """deal with the reset button being pressed"""
+def demo_reset_pressed(n_clicks) -> int:
+    """!
+    @brief deal with the reset button being pressed
+
+    Parameters:
+        @param n_clicks => the number of times the reset button has been clicked
+    Returns:
+        @return data => stores the number of clicks in the reset clicks data store
+    """
     return n_clicks
 
 
@@ -220,10 +266,9 @@ def download_samples_pressed(n_clicks) -> Any:
     @brief download the demo data into an Excel workbook
 
     Parameters :
-        @param n_clicks => [description]
+        @param n_clicks => the number of times the download samples button has been pressed
     Returns :
-        @return Any => [description]
-
+        @return data => A CSV file of the samples data to send to the download samples widget
     """
     if n_clicks == 0:
         raise PreventUpdate
@@ -239,7 +284,14 @@ def download_samples_pressed(n_clicks) -> Any:
     prevent_initial_call=True,
 )
 def download_species_pressed(n_clicks) -> Any:
-    """download the demo data into an Excel workbook"""
+    """!
+    @brief download the demo data into an Excel workbook
+
+    Parameters:
+        @param n_clicks => the number of times the download species button has been pressed
+    Returns:
+        @return data => A CSV file of the species data to send to the download species widget
+    """
     if n_clicks == 0:
         raise PreventUpdate
     df = get_species_df()
