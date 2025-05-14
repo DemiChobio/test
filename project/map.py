@@ -2,6 +2,7 @@
 
 import io
 import logging
+from typing import List, Union
 
 import pandas as pd
 import plotly.express as px
@@ -57,7 +58,9 @@ def samples_only_map(this_df_json):
     return fig
 
 
-def samples_map(this_df_json: str, this_species_df_json: str, selectable=True) -> Figure:
+def samples_map(
+    this_df_json: str, this_species_df_json: str, selectable=True
+) -> Figure:
     """generate a map figure from samples and species data"""
 
     fig = default_map_shown(this_df_json, this_species_df_json)
@@ -111,7 +114,11 @@ def samples_map(this_df_json: str, this_species_df_json: str, selectable=True) -
     return fig
 
 
-def species_map(this_df_json, this_species_df_json, species_selected=None) -> Figure:
+def species_map(
+    this_df_json: str,
+    this_species_df_json: str,
+    species_selected: Union[List[str], None] = None,
+) -> Figure:
     """generate a map figure from samples and species data"""
     fig = default_map_shown(this_df_json, this_species_df_json)
     if fig is None:
@@ -121,7 +128,8 @@ def species_map(this_df_json, this_species_df_json, species_selected=None) -> Fi
         )
         this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
         if (
-            species_selected is not None and len(species_selected) > 0
+            species_selected is not None
+            and len(species_selected) > 0
             and "reads" in this_df.columns
             and this_df["reads"].max() > 0
         ):
