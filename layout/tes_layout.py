@@ -1,4 +1,12 @@
-"""define functions used in the layout of the TES app"""
+"""! @brief define functions used in the layout of the TES app
+@file tes_layout.py
+@section libs Librairies/Modules
+- dash_bootstrap_components
+- dash
+- @link flavour.py project.flavour @endlink
+@section authors Author(s)
+- Created by Steve McMahon on 14/05/2025 .
+"""
 
 import dash_bootstrap_components as dbc
 from dash import dcc, html
@@ -28,7 +36,7 @@ def footer() -> dbc.Container:
                     [
                         html.Li(
                             html.P(
-                                "Version 0.26.8" + "\u2007" + "\u2007" + "\u00A9",
+                                "Version 0.26.8" + "\u2007" + "\u2007" + "\u00a9",
                                 style={"font-size": "small"},
                             ),
                         ),
