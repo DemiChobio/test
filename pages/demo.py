@@ -1,4 +1,18 @@
-"""define the demo page of the TES application"""
+"""! @brief define the demo page of the TES application
+@file demo.py
+@section demo_libs Libraries/Modules
+- logging
+- dash
+- dash_bootstrap_components
+- dash
+- @link tes_layout.py layout.tes_layout @endlink
+- @link flavour.py project.flavour @endlink
+- @link functions.py project.functions @endlink
+- @link species.py project.species @endlink
+- @link global_vars.py scope.global_vars @endlink
+@section demo_authors Author(s)
+- Created by Steve McMahon on 14/05/2025 .
+"""
 
 import logging
 

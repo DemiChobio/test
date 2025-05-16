@@ -1,10 +1,10 @@
 """! @brief define functions used in the layout of the TES app
 @file tes_layout.py
-@section libs Librairies/Modules
+@section tes_layout_libs Librairies/Modules
 - dash_bootstrap_components
 - dash
 - @link flavour.py project.flavour @endlink
-@section authors Author(s)
+@section tes_layout_authors Author(s)
 - Created by Steve McMahon on 14/05/2025 .
 """
 

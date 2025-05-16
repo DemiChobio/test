@@ -1,6 +1,6 @@
 """! @brief callbacks used for the species page of the TES app
 @file species_callbacks.py
-@section libs Libraries/Modules
+@section species_callbacks_libs Libraries/Modules
 - io
 - logging
 - pandas
@@ -12,7 +12,7 @@
 - @link map.py project.map @endlink
 - @link project/samples.py project.samples @endlink
 - @link project/species.py project.species @endlink
-@section authors Author(s)
+@section species_callbacks_authors Author(s)
 - Created by Steve McMahon on 13/05/2025 .
 """
 
