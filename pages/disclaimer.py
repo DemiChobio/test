@@ -1,4 +1,16 @@
-"""define the demo page of the TES application"""
+"""! @brief define the demo page of the TES application
+@file disclaimer.py
+@section disclaimer_libs Libraries/Modules
+- logging
+- dash
+- dash_bootstrap_components
+- dash
+- @link tes_layout.py layout.tes_layout @endlink
+- @link global_vars.py scope.global_vars @endlink
+- @link flavour.py project.flavour @endlink
+@section disclaimer_authors Author(s)
+- Created by Steve McMahon on 14/05/2025 .
+"""
 
 import logging
 
@@ -7,8 +19,8 @@ import dash_bootstrap_components as dbc
 from dash import html
 
 from layout.tes_layout import footer
-from scope import global_vars as gv
 from project.flavour import flavour
+from scope import global_vars as gv
 
 logger = logging.getLogger(__name__)
 
