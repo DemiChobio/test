@@ -1,14 +1,26 @@
+"""! @brief define how an instance of the app behaves
+@file flavour.py
+@section flavour_libs Libraries/Modules
+- os
+- dash_bootstrap_components
+- dash
+@section flavour_authors Author(s)
+- Created by Steve McMahon on 16/05/2025 .
+"""
+
 # pylint: disable=too-few-public-methods
-"""define how an instance of the app behaves"""
 
 import os
+from typing import Union
 
 import dash_bootstrap_components as dbc
 from dash import html
 
 
 class Flavour:
-    """define how an instance of the app behaves"""
+    """!
+    @brief define how an instance of the app behaves
+    """
 
     using_authentication = True
     demo_page_name = "Demo"
@@ -59,14 +71,24 @@ class Flavour:
 
 
 class DebugFlavour(Flavour):
-    """define how the app behaves in a debugging environment"""
+    """!
+    @brief define how the app behaves in a debugging environment
+
+    ## Inheritances :
+        - Implements Flavour
+    """
 
     using_authentication = False
     show_documentation = True
 
 
 class DemoPeelFlavour(Flavour):
-    """define version of the app just showing the demo data for the Peel River."""
+    """!
+    @brief define version of the app just showing the demo data for the Peel River.
+
+    ## Inheritances :
+        - Implements Flavour
+    """
 
     demo_page_name = "Samples"
     demo_header = "Peel River demonstration data - samples"
@@ -79,7 +101,12 @@ class DemoPeelFlavour(Flavour):
 
 
 class DebugDemoPeelFlavour(DemoPeelFlavour):
-    """a version of the demo peel flavour without authentication for debugging"""
+    """!
+    @brief a version of the demo peel flavour without authentication for debugging
+
+    ## Inheritances :
+        - Implements DemoPeelFlavour
+    """
 
     using_authentication = False
 
@@ -89,7 +116,9 @@ flavour = None
 
 
 def set_flavour():
-    """decide on flavour"""
+    """!
+    @brief decide on the flavour to use
+    """
     global flavour
 
     if os.getenv("DEBUG_DEMO_PEEL", "false") != "false":
@@ -102,8 +131,10 @@ def set_flavour():
         flavour = Flavour()
 
 
-def get_flavour():
-    """return the flavour"""
+def get_flavour() -> Union[Flavour, None]:
+    """!
+    @brief return the flavour being used
+    """
     if flavour is None:
         set_flavour()
     return flavour
