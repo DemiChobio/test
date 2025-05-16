@@ -1,4 +1,20 @@
-"""define the API interface"""
+"""! @brief define the API interface
+@file api.py
+@section api_libs Libraries/Modules
+- json
+- logging
+- pandas
+- authlib.integrations.flask_oauth2
+- flask
+- @link global_vars.py scope.global_vars @endlink
+- @link data.py project.data @endlink
+- @link functions.py project.functions @endlink
+- @link samples.py project.samples @endlink
+- @link species.py project.species @endlink
+- @link flask_app.py project.flask_app @endlink
+@section api_authors Author(s)
+- Created by Steve McMahon on 16/05/2025 .
+"""
 
 import json
 import logging
@@ -7,7 +23,6 @@ import pandas as pd
 from authlib.integrations.flask_oauth2 import current_token
 from flask import Response, jsonify, request
 
-from scope.global_vars import data_path, samples_columns, species_columns
 from project.data import (
     db_cannot_be_read,
     get_user_db_path,
@@ -16,18 +31,23 @@ from project.data import (
     write_user_samples,
     write_user_species,
 )
+from project.flask_app import app
 from project.functions import check_columns
 from project.samples import check_samples_data
 from project.species import check_species_data, get_species_df
-
-from .flask_app import app
+from scope.global_vars import data_path, samples_columns, species_columns
 
 logger = logging.getLogger(__name__)
 
 
 @app.route("/api")
 def my_api():
-    """get the API token"""
+    """!
+    @brief get the API token
+
+    Returns:
+        @return str => current_token
+    """
     try:
         msg = current_token["sub"]
     except TypeError:
@@ -37,10 +57,12 @@ def my_api():
 
 @app.route("/api/demo_samples")
 def get_demo_samples():
-    """return the demo samples data"""
-    # return Response(
-    #     response=get_samples_df().to_json(), status=200, mimetype="application/json"
-    # )
+    """!
+    @brief return the demo samples data
+
+    Returns:
+        @return str => json of the demo samples data
+    """
     return Response(
         response=json.dumps("test"), status=200, mimetype="application/json"
     )
@@ -48,27 +70,47 @@ def get_demo_samples():
 
 @app.route("/api/demo_species")
 def get_demo_species():
-    """return the demo species data"""
+    """!
+    @brief return the demo species data
+
+    Returns:
+        @return str => json of the demo species data
+    """
     return get_species_df().to_json()
 
 
 @app.route("/api/samples_template")
 def get_samples_template():
-    """return the samples template"""
+    """!
+    @brief return the samples template
+
+    Returns:
+        @return str => json of the samples template data
+    """
     df = read_with_comments(data_path / "samples_template.csv")
     return df.to_json()
 
 
 @app.route("/api/species_template")
 def get_species_template():
-    """return the species template"""
+    """!
+    @brief return the species template
+
+    Returns:
+        @return json of the species template data
+    """
     df = read_with_comments(data_path / "species_template.csv")
     return df.to_json()
 
 
 @app.route("/api/samples", methods=["POST"])
 def post_samples():
-    """define an endpoint to allow samples data to be uploaded"""
+    """!
+    @brief define an endpoint to allow samples data to be uploaded
+
+    Parameters:
+        json => uploaded json of samples data
+    """
     df = pd.DataFrame(request.get_json())
     check_columns(samples_columns, df)
     df = check_samples_data(df)
@@ -78,7 +120,12 @@ def post_samples():
 
 @app.route("/api/species", methods=["POST"])
 def post_species():
-    """define an endpoint to allow species data to be uploaded"""
+    """!
+    @brief define an endpoint to allow species data to be uploaded
+
+    Parameters:
+        json => uploaded json of species data
+    """
     df = pd.DataFrame(request.get_json())
     check_columns(species_columns, df)
     # read in any samples data if any
