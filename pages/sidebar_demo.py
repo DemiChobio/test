@@ -1,4 +1,4 @@
-"""
+"""!
 @file sidebar_demo.py
 @brief Creates the html layout for demo page sidebar.
 
