@@ -1,31 +1,20 @@
-##
-# @file sidebar.py
-# @brief Creates the html layout for Homepage sidebar.
-#
-# @section lay_samples_dependencies Libraries/Modules
-# @subsection lay_samples_imports_logging Logging imports
-# - import logging
-#
-# @subsection lay_samples_imports_plotly Plotly dash imports
-# - dash
-# - from dash import html
-# - dash_bootstrap_components as dbc
-#
-# @subsection lay_samples_imports_local Local imports
-# - \link global_vars.py \endlink
-#
-# @section lay_samples_sidebar Homepage sidebar content
-# Placeholders for the homepage.
-#
-# @subsection lay_samples_sidebar_1 Homepage sidebar
-# Homepage sidebar.
-#
-# @section lay_samples_author Author(s)
-# - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
-# - Date: 16/08/2021
-# - Last updated by: Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
-# - Last update date: 25/02/2024
-# Copyright: CSIRO 2024
+"""!
+@file sidebar_samples.py
+@brief Creates the html layout for samples page sidebar.
+
+@section sidebar_samples_dependencies Libraries/Modules
+@subsection sidebar_samples_imports_plotly Plotly dash imports
+- from dash import html
+@subsection sidebar_samples_imports_local Local imports
+- @link tes_layout.py layout.tes_layout @endlink
+
+@section sidebar_samples_author Author(s)
+- Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
+- Date: 16/08/2021
+- Last updated by: Steve McMahon
+- Last update date: 2025-05-16
+Copyright: CSIRO 2024
+"""
 
 # -------------------------------------------
 # 1. Libraries/Modules

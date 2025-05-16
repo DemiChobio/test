@@ -1,4 +1,16 @@
-"""define functions that operate on species data"""
+"""! @brief define functions that operate on species data
+@file species.py
+@section species_libs Libraries/Modules
+- io
+- logging
+- typing
+- pandas
+- @link data.py @endlink
+- project.functions (link)
+- scope.global_vars (link)
+@section species_authors Author(s)
+- Created by Steve McMahon on 16/05/2025 .
+"""
 
 import io
 import logging

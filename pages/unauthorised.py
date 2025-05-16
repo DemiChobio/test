@@ -1,4 +1,15 @@
-"""define the demo page of the TES application"""
+"""! @brief define the page shown when there is unauthorised access
+@file unauthorised.py
+@section unauthorised_libs Libraries/Modules
+- logging
+- dash
+- dash_bootstrap_components
+- dash
+- @link tes_layout.py layout.tes_layout @endlink
+- @link global_vars.py scope.global_vars @endlink
+@section unauthorised_authors Author(s)
+- Created by Steve McMahon on 16/05/2025 .
+"""
 
 import logging
 

@@ -1,4 +1,15 @@
-"""define the data page"""
+"""! @brief define the species page
+@file species.py
+@section species_page_libs Libraries/Modules
+- dash
+- dash_bootstrap_components
+- dash
+- @link tes_layout.py layout.tes_layout @endlink
+- @link flavour.py project.flavour @endlink
+- @link global_vars.py scope.global_vars @endlink
+@section species_page_authors Author(s)
+- Created by Steve McMahon on 16/05/2025 .
+"""
 
 import dash
 import dash_bootstrap_components as dbc
