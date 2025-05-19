@@ -125,7 +125,7 @@ def update_a_samples_table(
 
 def samples_df_from_json(df_json):
     """read a samples data frame from json data"""
-    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str})
+    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str}) # type: ignore
     return df
 
 
