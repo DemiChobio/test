@@ -1,4 +1,17 @@
-"""define functions related to the maps"""
+"""! @brief define functions related to the maps
+@file map.py
+@section map_libs Libraries/Modules
+- io
+- logging
+- typing
+- pandas
+- plotly.express
+- plotly.graph_objs._figure
+- @link samples.py project.samples @endlink
+- @link global_vars.py scope.global_vars @endlink
+@section map_authors Author(s)
+- Created by Steve McMahon on 19/05/2025 .
+"""
 
 import io
 import logging
@@ -30,8 +43,19 @@ replica_categories = ["reads < replicas", "1-2", ">=3"]
 replica_colours = ["#d0163e", "#1689d0", "#16d038"]
 
 
-def default_map_shown(this_df_json, this_species_df_json):
-    """draw a default map if necessary"""
+def default_map_shown(
+    this_df_json: str, this_species_df_json: str
+) -> Union[Figure, None]:
+    """!
+    @brief draw a default map if necessary
+
+    Parameters :
+        @param this_df_json => the json of the samples table to map
+        @param this_species_df_json => the json of the species table to be used in the map
+
+    Returns: :
+        @return pd.DataFrame => the map to display
+    """
     if this_df_json is not None and this_species_df_json is None:
         return samples_only_map(this_df_json)
     if this_df_json is None:
@@ -47,10 +71,18 @@ def default_map_shown(this_df_json, this_species_df_json):
     return None
 
 
-def samples_only_map(this_df_json):
-    """show a map based on just the samples data"""
+def samples_only_map(this_df_json: str) -> Figure:
+    """!
+    @brief show a map based on just the samples data
+
+    Parameters:
+        @param this_df_json : str => the samples data to display
+
+    Returns:
+        @return the samples only map figure
+    """
     logger.debug("Only samples data")
-    this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})
+    this_df = pd.read_json(io.StringIO(this_df_json), dtype={"Sample ID": str})  # type: ignore
     fig = px.scatter_mapbox(
         this_df, lat="Latitude", lon="Longitude", custom_data=["Site name"]
     )
@@ -59,9 +91,19 @@ def samples_only_map(this_df_json):
 
 
 def samples_map(
-    this_df_json: str, this_species_df_json: str, selectable=True
+    this_df_json: str, this_species_df_json: str, selectable: bool = True
 ) -> Figure:
-    """generate a map figure from samples and species data"""
+    """!
+    @brief generate a map figure from samples and species data
+
+    Parameters :
+        @param this_df_json : str => the samples data to display
+        @param this_species_df_json : str => the species data to display
+        @param selectable = True => whether the map points are selectable or not
+    Returns :
+        @return Figure => the map figure to display
+
+    """
 
     fig = default_map_shown(this_df_json, this_species_df_json)
     if fig is None:
@@ -119,7 +161,17 @@ def species_map(
     this_species_df_json: str,
     species_selected: Union[List[str], None] = None,
 ) -> Figure:
-    """generate a map figure from samples and species data"""
+    """!
+    @brief generate a map figure from samples and species data
+
+    Parameters :
+        @param this_df_json : str => the samples data to display
+        @param this_species_df_json : str => the species data to display
+        @param species_selected : List[str] or None => the species selected to display on
+                                                        the map
+    Returns :
+        @return Figure => the map figure to display
+    """
     fig = default_map_shown(this_df_json, this_species_df_json)
     if fig is None:
         # add the total reads in a sample to the samples data frame
@@ -180,14 +232,26 @@ def species_map(
 
 
 def add_species_count(this_df: pd.DataFrame, this_species_df: pd.DataFrame):
-    """determine the species count"""
+    """!
+    @brief determine the species count
+
+    Parameters :
+        @param this_df : pd.DataFrame => the samples data frame to add the species count to
+        @param this_species_df : pd.DataFrame => the species data frame to use for the count
+    """
     this_df["Species count"] = this_df["Sample ID"].map(
         lambda x: different_species_in_sample(x, this_species_df)
     )
 
 
 def add_size(this_df: pd.DataFrame, col: str):
-    """get the size column based on the given column"""
+    """!
+    @brief get the size column based on the given column
+
+    Parameters :
+        @param this_df : pd.DataFrame => the samples data frame to add the size column to
+        @param col : str => the column to use for the size calculation
+    """
     min_count = this_df[col].min()
     max_count = this_df[col].max()
     diff = max_count - min_count
@@ -202,9 +266,16 @@ def add_size(this_df: pd.DataFrame, col: str):
     this_df.loc[this_df["replicas"] == replica_categories[0], "size"] = circle_min
 
 
-def aggregate_replicas(this_df, cols):
-    """aggregate the samples at a location and on a date and produce number of replicas
-    and averages for the columns given"""
+def aggregate_replicas(this_df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+    """!
+    @brief aggregate the samples at a location and on a date and produce number of replicas
+    and averages for the columns given
+
+    Parameters :
+        @param this_df => the samples data frame to aggregate
+        @param cols => the columns to aggregate
+
+    """
     logger.debug("Aggregating samples at a location")
     grouped_df = this_df.groupby(
         ["Site name", "Latitude", "Longitude", "Collection date"], as_index=False
@@ -220,7 +291,12 @@ def aggregate_replicas(this_df, cols):
 
 
 def add_colour(this_df: pd.DataFrame):
-    """add a colour column based on the number of replicas"""
+    """!
+    @brief add a colour column based on the number of replicas
+
+    Parameters :
+        @param this_df : pd.DataFrame => the samples data frame to add the colour column to
+    """
     # set a default
     mask = this_df["reads"] < this_df["_replicas"]
     this_df.loc[
@@ -235,9 +311,18 @@ def add_colour(this_df: pd.DataFrame):
     ]
 
 
-def aggregate_replicas_with_minimum(this_df, cols):
-    """aggregate the samples at a location and on a date and produce number of replicas
-    and minium for the columns given"""
+def aggregate_replicas_with_minimum(
+    this_df: pd.DataFrame, cols: list[str]
+) -> pd.DataFrame:
+    """!
+    @brief aggregate the samples at a location and on a date and produce number of replicas
+    and minium for the columns given
+
+    Parameters :
+        @param this_df => the samples data frame to aggregate
+        @param cols => the columns to aggregate
+
+    """
     grouped_df = this_df.groupby(
         ["Site name", "Latitude", "Longitude", "Collection date"], as_index=False
     )
