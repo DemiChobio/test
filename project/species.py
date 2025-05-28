@@ -6,8 +6,8 @@
 - typing
 - pandas
 - @link data.py @endlink
-- project.functions (link)
-- scope.global_vars (link)
+- @link functions.py project.functions @endlink
+- @link global_vars.py scope.global_vars @endlink
 @section species_authors Author(s)
 - Created by Steve McMahon on 16/05/2025 .
 """
@@ -31,7 +31,12 @@ logger = logging.getLogger(__name__)
 
 
 def get_species_df() -> pd.DataFrame:
-    """return the data frame generating if necessary"""
+    """!
+    @brief return the species data frame reading it if necessary
+
+    Returns : 
+        @return pd.DataFrame => the species data frame
+    """
     global species_df
     if species_df is None:
         logger.debug("reading second sample data")
@@ -43,8 +48,16 @@ def get_species_df() -> pd.DataFrame:
     return species_df
 
 
-def check_species_data(df_upload, samples_df_json):
-    """verify the species data uploaded"""
+def check_species_data(df_upload: pd.DataFrame, samples_df_json: str) -> None:
+    """!
+    @brief verify the species data uploaded
+
+    Parameters :
+        @param df_upload : pd.DataFrame => the dataframe to check
+        @param samples_df_json : str => the samples data in json format
+
+    @exception ValueError raised if no sample columns are found in the dataframe
+    """
     this_samples_df = pd.read_json(
         io.StringIO(samples_df_json), dtype={"Sample ID": str}
     )
@@ -57,8 +70,19 @@ def check_species_data(df_upload, samples_df_json):
         )
 
 
-def parse_species_contents(contents, filename, samples_df_json):
-    """parse an uploaded species file"""
+def parse_species_contents(
+    contents: str, filename: str, samples_df_json: str
+) -> pd.DataFrame:
+    """!
+    @brief parse an uploaded species file
+
+    Parameters : 
+        @param contents : str => the contents of the uploaded file
+        @param filename : str => the name of the uploaded file
+        @param samples_df_json : str => [description] the samples data in json format
+    Returns : 
+        @return pd.DataFrame => the parsed species data
+    """
     df_upload = parse_contents(contents, filename, species_columns)
     check_species_data(df_upload, samples_df_json)
     return df_upload
@@ -67,7 +91,17 @@ def parse_species_contents(contents, filename, samples_df_json):
 def update_species_data(
     species_df_json: str, site_name: str, samples_df_json: str
 ) -> Tuple[List[Dict[str, str]], List[Dict[Any, Any]]]:
-    """define what happens when the demo species data is changed"""
+    """!
+    @brief define what happens when the demo species data is changed
+
+    Parameters :
+        @param species_df_json : str => the species data in json format
+        @param site_name : str => the name of the site to filter by
+        @param samples_df_json : str => the samples data in json format
+    Returns :
+        @return Tuple[List[Dict[str, str]], List[Dict[Any, Any]]] => a tuple containing
+            the columns and records for the species data table
+    """
     if species_df_json is None:
         return [], []
     df = pd.read_json(io.StringIO(species_df_json))
