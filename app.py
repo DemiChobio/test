@@ -21,30 +21,23 @@
 #
 # @section app_environment App environment The following sections defines the style,
 # layout and callbacks of the the Dash application
-# @subsection app_env_css External CSS stylesheets
-# @subsection app_env_java External JavaScript files
-# @subsection app_dash Dash application
-
-# @subsection app_callback Attach callbacks to app Callback function definitions are
-# separated into files associated with their purpose. Callbacks class (\link
-# callbacks::callback_manager::Callback \endlink) mimics the Dash callbacks decorators but
-# it can be created independently of and then attached to the app object. The code in this
-# section makes sure that the app uses all defined callbacks. All the callbacks for each
-# page are attached to the app(see \link callbacks.py \endlink)
-# - callbacks:
-#   - \link navbar_callbacks \endlink
-#   - \link plotly_callback \endlink
-
-# @subsection app_lay Import app layout As with the
-# callbacks, layout components are saved in different files. The code in this section
-# combines these layouts to define the final app layout.
+# @subsection app_callback Attach callbacks to app
+# Callback function definitions are separated into files associated with their purpose.
+# Callbacks class (\link callback_manager.py \endlink) mimics the Dash callbacks decorators
+# but it can be created independently of and then attached to the app object.
+# The code in this section makes sure that the app uses all defined callbacks.
+# All the callbacks for each page are attached to the app(see \link callback_manager.py \endlink)
+# @subsection app_lay Import app layout
+# As with the callbacks, layout components are saved in different files.
+# The code in this section combines these layouts to define the final app layout.
 # - layout:
 #   - \link layout_frame \endlink
 #   - \link body \endlink
 #   - \link sidebar \endlink
-#   - \link layout_reactive_data \endlink
+#   - \link reactive_data \endlink
 #
-# @section app_connect Server connection Connect to the local or remote server.
+# @section app_connect Server connection
+# Connect to the local or remote server.
 #
 # @section app_author Author(s)
 # - Louise Ord (IMT, Eveleigh) <louise.ord@csiro.au>
