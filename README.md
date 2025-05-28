@@ -237,3 +237,22 @@ make deploy-peel
 ```
 
 This can be accessed at <https://tes-peel.appliedgenomics.it.csiro.au/>.
+
+## Technical documentation
+
+The app uses Doxygen and content in the source files to generate a set of technical
+documents.
+
+### Generate or update the documentation
+
+This relies on the application "doxygen" being installed. Do
+
+```bash
+make docs
+```
+
+### Access the documentation from the app
+
+The documentation is available in html format. Though no page link is provided in the app
+at the moment (May 2025) the documentation can be accessed via the app with
+`/docs/index.html` added to the base URL.
