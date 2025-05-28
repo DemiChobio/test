@@ -36,7 +36,7 @@ def footer() -> dbc.Container:
                     [
                         html.Li(
                             html.P(
-                                "Version 0.26.8" + "\u2007" + "\u2007" + "\u00a9",
+                                "Version 0.27.0" + "\u2007" + "\u2007" + "\u00a9",
                                 style={"font-size": "small"},
                             ),
                         ),

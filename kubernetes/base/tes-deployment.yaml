@@ -58,7 +58,7 @@ spec:
                 secretKeyRef:
                   key: SECRET_KEY
                   name: tes-secrets
-          image: <change_me>/tes:0.26.8
+          image: <change_me>/tes:0.27.0
           name: tes
           ports:
             - containerPort: 8050
