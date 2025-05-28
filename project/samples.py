@@ -1,4 +1,19 @@
-"""define functions to operate on samples data"""
+"""! @brief define functions to operate on samples data
+@file samples.py
+@section project_samples_libs Libraries/Modules
+- io
+- logging
+- math
+- datetime
+- typing
+- xml.etree.ElementTree
+- pandas
+- @link data.py project.data @endlink
+- @link functions.py project.functions @endlink
+- @link global_vars.py scope.global_vars @endlink
+@section project_samples_authors Author(s)
+- Created by Steve McMahon on 26/05/2025 .
+"""
 
 import io
 import logging
@@ -22,14 +37,27 @@ logger = logging.getLogger(__name__)
 
 
 def update_date_column(df: pd.DataFrame) -> pd.DataFrame:
-    """While moving a dataframe around it is necessary to reset the type of the date
-    column"""
+    """!
+    @brief While moving a dataframe around it is necessary to reset the type of the date
+    column
+
+    Parameters :
+        @param df : pd.DataFrame => dataframe to update the date column in
+    Returns :
+        @return pd.DataFrame => dataframe with the date column updated
+
+    """
     df["date"] = pd.to_datetime(df["Collection date"], dayfirst=True)
     return df
 
 
 def get_samples_df() -> pd.DataFrame:
-    """return the sample data frame generating if necessary"""
+    """!
+    @brief return the sample data frame generating if necessary
+
+    Returns :
+        @return pd.DataFrame => the samples data frame
+    """
     global samples_df
     if samples_df is None:
         logger.debug("reading sample data")
@@ -39,15 +67,26 @@ def get_samples_df() -> pd.DataFrame:
 
 
 def get_samples_df_with_date() -> pd.DataFrame:
-    """return a version of the samples data frame with a date column"""
+    """!
+    @brief return a version of the samples data frame with a date column
+
+    Returns :
+        @return pd.DataFrame => the samples data frame with a date column added
+    """
     df = get_samples_df()
     update_date_column(df)
     return df
 
 
-# def function for long/lat data
-def longlat(this_df) -> pd.DataFrame:
-    """create the latitude and longitude columns"""
+def longlat(this_df: pd.DataFrame) -> pd.DataFrame:
+    """!
+    @brief create the latitude and longitude columns
+
+    Parameters :
+        @param this_df : pd.DataFrame => dataframe to process
+    Returns :
+        @return pd.DataFrame => dataframe with latitude and longitude columns added
+    """
     this_df["Latitude"] = this_df["Latitude"].apply(process_coords)
     # Remove any rows with invalid lat/lon values
     this_df = this_df.dropna(subset=["Latitude", "Longitude"])
@@ -60,8 +99,15 @@ def longlat(this_df) -> pd.DataFrame:
     return this_df
 
 
-def check_samples_data(df_upload):
-    """verify the samples data uploaded"""
+def check_samples_data(df_upload: pd.DataFrame) -> pd.DataFrame:
+    """!
+    @brief verify the samples data uploaded
+
+    Parameters :
+        @param df_upload : pd.DataFrame => dataframe to check
+    Returns :
+        @return pd.DataFrame => the checked dataframe
+    """
     # try converting the Collection date column
     logger.debug("Checking samples data")
     try:
@@ -77,22 +123,37 @@ def check_samples_data(df_upload):
     return df_upload
 
 
-# Convert 'S' coordinates to negative and remove trailing letter
-def process_coords(coord) -> float | None:
-    """process the coordinates converting S coordinates to negative"""
+def process_coords(coord: Union[str, float, int]) -> float | None:
+    """!
+    @brief process the coordinates converting S coordinates to negative
+
+    Parameters :
+        @param coord : str | float | int => coordinate to process
+    """
     try:
-        if isinstance(coord, float):
-            return coord
-        if coord[-1] == "S":
-            return -float(coord[:-1])
-        # assuming all other coords are 'N'
-        return float(coord[:-1])
+        if isinstance(coord, (float, int)):
+            return float(coord)
+        if isinstance(coord, str):
+            if coord[-1] == "S":
+                return -float(coord[:-1])
+            # assuming all other coords are 'N'
+            return float(coord[:-1])
+        raise ValueError(f"Invalid coordinate type: {type(coord)}")
     except ValueError as e:
         raise ValueError(f"Couldn't convert coordinate'{coord}'") from e
 
 
-def parse_samples_contents(contents, filename):
-    """parse an uploaded samples file"""
+def parse_samples_contents(contents: str, filename: str) -> pd.DataFrame:
+    """!
+    @brief parse an uploaded samples file
+
+    Parameters :
+        @param contents : str => the contents of the uploaded file
+        @param filename : str => the name of the uploaded file
+    Returns :
+        @return pd.DataFrame => the parsed samples data frame
+
+    """
     df_upload = parse_contents(contents, filename, samples_columns)
     df_upload = check_samples_data(df_upload)
     return df_upload
@@ -101,7 +162,18 @@ def parse_samples_contents(contents, filename):
 def update_a_samples_table(
     df_json: str, site_name: str, start_date: str, end_date: str
 ) -> Tuple[List[Dict[str, str]], List[Dict[Any, Any]]]:
-    """define what happens when the samples data is changed"""
+    """!
+    @brief define what happens when the samples data is changed
+
+    Parameters :
+        @param df_json : str => the samples data in json format
+        @param site_name : str => the name of the site to filter by
+        @param start_date : str => the start date to filter by
+        @param end_date : str => the end date to filter by
+    Returns :
+        @return Tuple[List[Dict[str, str]], List[Dict[Any, Any]]] => a tuple containing
+            the columns and records for the samples data table
+    """
     if df_json is None:
         return [], []
     df: pd.DataFrame = samples_df_from_json(df_json)
@@ -123,15 +195,31 @@ def update_a_samples_table(
     return columns_from_df(df), records_from_df(df)
 
 
-def samples_df_from_json(df_json):
-    """read a samples data frame from json data"""
-    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str}) # type: ignore
+def samples_df_from_json(df_json: str) -> pd.DataFrame:
+    """!
+    @brief read a samples data frame from json data
+
+    Parameters :
+        @param df_json : str => the samples data in json format
+    Returns :
+        @return pd.DataFrame => the samples data frame
+
+    """
+    df = pd.read_json(io.StringIO(df_json), dtype={"Sample ID": str})  # type: ignore
     return df
 
 
-def different_species_in_sample(sample, df):
-    """given a species data frame and a location return the number of different
-    species there"""
+def different_species_in_sample(sample: str, df: pd.DataFrame) -> int:
+    """!
+    @brief given a species data frame and a location return the number of different
+    species there
+
+    Parameters :
+        @param sample : str => the name of the sample to check
+        @param df : pd.DataFrame => the species data frame
+    Returns :
+        @return int => the number of different species in the sample
+    """
     if sample not in df.columns:
         return 0
     return len(df[pd.to_numeric(df[sample], errors="coerce").fillna(0).gt(0)])
@@ -142,7 +230,18 @@ def add_reads_to_samples(
     species_df_json: str,
     species_selected: Union[List[str], None] = None,
 ) -> str:
-    """add a reads column to the samples table"""
+    """!
+    @brief add a reads column to the samples table
+
+    Parameters :
+        @param samples_df_json : str => the samples data in json format
+        @param species_df_json : str => the species data in json format
+        @param species_selected : str | None => list of species to select or None
+
+    Returns :
+        @return str => the samples data with reads column added in json format
+
+    """
     if samples_df_json is None:
         return None
 
@@ -190,8 +289,16 @@ def add_reads_to_samples(
     return this_samples_df.to_json()
 
 
-def cap_reads_and_add_log(this_samples_df):
-    """cap the reads to 100000 and add a log column"""
+def cap_reads_and_add_log(this_samples_df: pd.DataFrame) -> pd.DataFrame:
+    """!
+    @brief cap the reads to 100000 and add a log column
+
+    Parameters :
+        @param this_samples_df : pd.DataFrame => the samples data frame to process
+
+    Returns :
+        @return pd.DataFrame => the samples data frame with capped reads and a log column
+    """
     # we might have got here just after uploading data
     if "reads" not in this_samples_df.columns:
         return this_samples_df
