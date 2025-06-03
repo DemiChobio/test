@@ -60,6 +60,11 @@ for page in dash.page_registry.values():
 
     navlink_list.append(dbc.NavItem(dbc.NavLink(f"{page['name']}", href=page_path)))
 
+# add a navbar link for the documentation
+navlink_list.append(
+    dbc.NavItem(dbc.NavLink("Docs", href="/docs/index.html", external_link=True))
+)
+
 # ---------------------------------------------
 # 3. Body UI
 # ---------------------------------------------
