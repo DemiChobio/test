@@ -2,6 +2,7 @@
 DOCKER_COMPOSE=docker compose
 BASE=-f docker-compose.yml
 PEEL=$(BASE) -f docker-compose-peel.yml
+export COMPOSE_BAKE true
 
 .PHONY: gpr
 gpr:
@@ -15,7 +16,7 @@ requirements.txt:
 	pip freeze > $@
 
 .PHONY: build
-build .built: .bumpversion.cfg Makefile
+build .built: .bumpversion.cfg Makefile docs
 	$(DOCKER_COMPOSE) build
 	touch .built
 
@@ -88,6 +89,6 @@ deploy-prod: .test_deployed
 deploy-peel: .test_deployed
 	kubectl apply -k kubernetes/overlays/tes-peel
 
-.PHONY: docs
 docs: Doxyfile
 	doxygen $<
+	chmod -R a+rX docs
